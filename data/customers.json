@@ -1,13 +1,56 @@
 [
   {
     "phone": "2025550104",
-    "first_name": "Eleanor",
-    "last_name": "Vance",
-    "email": "eleanor.vance@fictional-demo.test",
-    "address": "420 Mockingbird Lane",
-    "city": "Washington",
-    "state": "DC",
-    "zip": "20001",
+    "candidates": [
+      {
+        "candidate_id": "CND-0104-A",
+        "first_name": "Eleanor",
+        "last_name": "Vance",
+        "age": 68,
+        "phone": "2025550104",
+        "email": "eleanor.vance@fictional-demo.test",
+        "source": "Core CRM",
+        "lookup_reference": "REF-CRM-90812",
+        "addresses": [
+          {
+            "address_id": "ADDR-0104-A1",
+            "street": "420 Mockingbird Lane",
+            "city": "Washington",
+            "state": "DC",
+            "zip": "20001",
+            "is_primary": true
+          },
+          {
+            "address_id": "ADDR-0104-A2",
+            "street": "144 Potomac Vista Apt 3B",
+            "city": "Washington",
+            "state": "DC",
+            "zip": "20007",
+            "is_primary": false
+          }
+        ]
+      },
+      {
+        "candidate_id": "CND-0104-B",
+        "first_name": "Eleanor",
+        "last_name": "Vance-Smith",
+        "age": 72,
+        "phone": "2025550104",
+        "email": "e.vancesmith@fictional-demo.test",
+        "source": "Legacy Carrier Records",
+        "lookup_reference": "REF-LEG-44102",
+        "addresses": [
+          {
+            "address_id": "ADDR-0104-B1",
+            "street": "88 Constitution Ave NW",
+            "city": "Washington",
+            "state": "DC",
+            "zip": "20004",
+            "is_primary": true
+          }
+        ]
+      }
+    ],
     "agent_name": "Demo Agent",
     "agent_id": "AGT-001",
     "campaign": "Medicare Advantage Demo",
@@ -15,14 +58,99 @@
     "call_reference": "CALL-2026-0104"
   },
   {
+    "phone": "2025550144",
+    "candidates": [
+      {
+        "candidate_id": "CND-0144-A",
+        "first_name": "Thomas",
+        "last_name": "Frisby",
+        "age": 72,
+        "phone": "2025550144",
+        "email": "thomas.frisby.a@fictional-demo.test",
+        "source": "Core CRM",
+        "lookup_reference": "REF-CRM-90812",
+        "addresses": [
+          {
+            "address_id": "ADDR-0144-A1",
+            "street": "1204 Pebble Beach Blvd",
+            "city": "Sun City Center",
+            "state": "FL",
+            "zip": "33573",
+            "is_primary": true
+          }
+        ]
+      },
+      {
+        "candidate_id": "CND-0144-B",
+        "first_name": "Johnnie",
+        "last_name": "Frisby",
+        "age": 74,
+        "phone": "2025550144",
+        "email": "johnnie.frisby.b@fictional-demo.test",
+        "source": "Legacy Carrier Records",
+        "lookup_reference": "REF-LEG-44102",
+        "addresses": [
+          {
+            "address_id": "ADDR-0144-B1",
+            "street": "47200 Highway 12",
+            "city": "Buxton",
+            "state": "NC",
+            "zip": "27920",
+            "is_primary": true
+          }
+        ]
+      },
+      {
+        "candidate_id": "CND-0144-C",
+        "first_name": "Thomas",
+        "last_name": "Frisby",
+        "age": 73,
+        "phone": "2025550144",
+        "email": "thomas.frisby.c@fictional-demo.test",
+        "source": "Regional Provider Registry",
+        "lookup_reference": "REF-RPR-55219",
+        "addresses": [
+          {
+            "address_id": "ADDR-0144-C1",
+            "street": "710 Oakfield Drive Apt 4",
+            "city": "Brandon",
+            "state": "FL",
+            "zip": "33510",
+            "is_primary": true
+          }
+        ]
+      }
+    ],
+    "agent_name": "Demo Agent",
+    "agent_id": "AGT-001",
+    "campaign": "Medicare Advantage Demo",
+    "transfer_line": "Line 4 - East Intake",
+    "call_reference": "CALL-2026-0144"
+  },
+  {
     "phone": "2025550105",
-    "first_name": "Marcus",
-    "last_name": "Holloway",
-    "email": "marcus.holloway@fictional-demo.test",
-    "address": "742 Evergreen Terrace",
-    "city": "Silver Spring",
-    "state": "MD",
-    "zip": "20901",
+    "candidates": [
+      {
+        "candidate_id": "CND-0105-A",
+        "first_name": "Marcus",
+        "last_name": "Holloway",
+        "age": 66,
+        "phone": "2025550105",
+        "email": "marcus.holloway@fictional-demo.test",
+        "source": "State Eligibility Exchange",
+        "lookup_reference": "REF-SEE-11029",
+        "addresses": [
+          {
+            "address_id": "ADDR-0105-A1",
+            "street": "742 Evergreen Terrace",
+            "city": "Silver Spring",
+            "state": "MD",
+            "zip": "20901",
+            "is_primary": true
+          }
+        ]
+      }
+    ],
     "agent_name": "Sarah Connor",
     "agent_id": "AGT-042",
     "campaign": "Medicare Supplement Demo",
@@ -31,13 +159,20 @@
   },
   {
     "phone": "2025550106",
-    "first_name": "Arthur",
-    "last_name": "Dent",
-    "email": "arthur.dent@fictional-demo.test",
-    "address": "",
-    "city": "",
-    "state": "",
-    "zip": "",
+    "candidates": [
+      {
+        "candidate_id": "CND-0106-A",
+        "first_name": "Arthur",
+        "last_name": "Dent",
+        "age": 70,
+        "phone": "2025550106",
+        "email": "arthur.dent@fictional-demo.test",
+        "source": "Regional Provider Registry",
+        "lookup_reference": "REF-RPR-30491",
+        "is_partial": true,
+        "addresses": []
+      }
+    ],
     "agent_name": "Demo Agent",
     "agent_id": "AGT-001",
     "campaign": "Medicare Part D Demo",
@@ -52,13 +187,56 @@
   },
   {
     "phone": "2025550108",
-    "first_name": "Clara",
-    "last_name": "Oswald",
-    "email": "clara.oswald@fictional-demo.test",
-    "address": "100 Baker Street NW",
-    "city": "Washington",
-    "state": "DC",
-    "zip": "20002",
+    "candidates": [
+      {
+        "candidate_id": "CND-0108-A",
+        "first_name": "Clara",
+        "last_name": "Oswald",
+        "age": 69,
+        "phone": "2025550108",
+        "email": "clara.oswald@fictional-demo.test",
+        "source": "Core CRM",
+        "lookup_reference": "REF-CRM-88120",
+        "addresses": [
+          {
+            "address_id": "ADDR-0108-A1",
+            "street": "100 Baker Street NW",
+            "city": "Washington",
+            "state": "DC",
+            "zip": "20002",
+            "is_primary": true
+          },
+          {
+            "address_id": "ADDR-0108-A2",
+            "street": "55 TARDIS Way",
+            "city": "Bethesda",
+            "state": "MD",
+            "zip": "20814",
+            "is_primary": false
+          }
+        ]
+      },
+      {
+        "candidate_id": "CND-0108-B",
+        "first_name": "Clarissa",
+        "last_name": "Oswald",
+        "age": 65,
+        "phone": "2025550108",
+        "email": "clarissa.o@fictional-demo.test",
+        "source": "Regional Lead Index",
+        "lookup_reference": "REF-RLI-77192",
+        "addresses": [
+          {
+            "address_id": "ADDR-0108-B1",
+            "street": "304 Rose Hill Rd",
+            "city": "Alexandria",
+            "state": "VA",
+            "zip": "22310",
+            "is_primary": true
+          }
+        ]
+      }
+    ],
     "agent_name": "Demo Agent",
     "agent_id": "AGT-001",
     "campaign": "Medicare Dual Special Needs",
@@ -67,13 +245,28 @@
   },
   {
     "phone": "2025550109",
-    "first_name": "Garrus",
-    "last_name": "Vakarian",
-    "email": "garrus.v@fictional-demo.test",
-    "address": "818 Citadel Way",
-    "city": "Arlington",
-    "state": "VA",
-    "zip": "22201",
+    "candidates": [
+      {
+        "candidate_id": "CND-0109-A",
+        "first_name": "Garrus",
+        "last_name": "Vakarian",
+        "age": 67,
+        "phone": "2025550109",
+        "email": "garrus.v@fictional-demo.test",
+        "source": "Core CRM",
+        "lookup_reference": "REF-CRM-92311",
+        "addresses": [
+          {
+            "address_id": "ADDR-0109-A1",
+            "street": "818 Citadel Way",
+            "city": "Arlington",
+            "state": "VA",
+            "zip": "22201",
+            "is_primary": true
+          }
+        ]
+      }
+    ],
     "agent_name": "Demo Agent",
     "agent_id": "AGT-001",
     "campaign": "Medicare Advantage Demo",
@@ -82,152 +275,32 @@
   },
   {
     "phone": "2025550110",
-    "first_name": "Diana",
-    "last_name": "Prince",
-    "email": "diana.prince@fictional-demo.test",
-    "address": "1200 Gateway Blvd Apt 4B",
-    "city": "Alexandria",
-    "state": "VA",
-    "zip": "22314",
+    "candidates": [
+      {
+        "candidate_id": "CND-0110-A",
+        "first_name": "Diana",
+        "last_name": "Prince",
+        "age": 75,
+        "phone": "2025550110",
+        "email": "diana.prince@fictional-demo.test",
+        "source": "Themyscira Senior Care Index",
+        "lookup_reference": "REF-TSC-10022",
+        "addresses": [
+          {
+            "address_id": "ADDR-0110-A1",
+            "street": "1200 Gateway Blvd Apt 4B",
+            "city": "Alexandria",
+            "state": "VA",
+            "zip": "22314",
+            "is_primary": true
+          }
+        ]
+      }
+    ],
     "agent_name": "Bruce Wayne",
     "agent_id": "AGT-007",
     "campaign": "Medicare Supplement Demo",
     "transfer_line": "Line 5 - Senior Care",
     "call_reference": "CALL-2026-0110"
-  },
-  {
-    "phone": "2025550111",
-    "first_name": "Miles",
-    "last_name": "Morales",
-    "email": "miles.m@fictional-demo.test",
-    "address": "550 Brooklyn Heights Dr",
-    "city": "Bethesda",
-    "state": "MD",
-    "zip": "20814",
-    "agent_name": "Peter Parker",
-    "agent_id": "AGT-099",
-    "campaign": "Medicare Advantage Demo",
-    "transfer_line": "Line 2 - MidAtlantic",
-    "call_reference": "CALL-2026-0111"
-  },
-  {
-    "phone": "2025550112",
-    "first_name": "Wanda",
-    "last_name": "Maximoff",
-    "email": "wanda.m@fictional-demo.test",
-    "address": "28 Westview Terrace",
-    "city": "Washington",
-    "state": "DC",
-    "zip": "20003",
-    "agent_name": "Vision Synth",
-    "agent_id": "AGT-101",
-    "campaign": "Medicare Part D Demo",
-    "transfer_line": "Line 1 - Priority",
-    "call_reference": "CALL-2026-0112"
-  },
-  {
-    "phone": "2025550113",
-    "first_name": "Sam",
-    "last_name": "Wilson",
-    "email": "sam.wilson@fictional-demo.test",
-    "address": "334 Delacroix Ave",
-    "city": "Rockville",
-    "state": "MD",
-    "zip": "20850",
-    "agent_name": "Demo Agent",
-    "agent_id": "AGT-001",
-    "campaign": "Medicare Dual Special Needs",
-    "transfer_line": "Line 3 - Special Needs",
-    "call_reference": "CALL-2026-0113"
-  },
-  {
-    "phone": "2025550114",
-    "first_name": "James",
-    "last_name": "Holden",
-    "email": "james.holden@fictional-demo.test",
-    "address": "900 Rocinante Way",
-    "city": "Fairfax",
-    "state": "VA",
-    "zip": "22030",
-    "agent_name": "Naomi Nagata",
-    "agent_id": "AGT-055",
-    "campaign": "Medicare Advantage Demo",
-    "transfer_line": "Line 4 - East Intake",
-    "call_reference": "CALL-2026-0114"
-  },
-  {
-    "phone": "2025550115",
-    "first_name": "Dana",
-    "last_name": "Scully",
-    "email": "dana.scully@fictional-demo.test",
-    "address": "1404 FBI Headquarters Rd",
-    "city": "Washington",
-    "state": "DC",
-    "zip": "20535",
-    "agent_name": "Fox Mulder",
-    "agent_id": "AGT-013",
-    "campaign": "Medicare Supplement Demo",
-    "transfer_line": "Line 5 - Senior Care",
-    "call_reference": "CALL-2026-0115"
-  },
-  {
-    "phone": "2025550116",
-    "first_name": "Beverly",
-    "last_name": "Crusher",
-    "email": "dr.crusher@fictional-demo.test",
-    "address": "1701 Starfleet Blvd",
-    "city": "Falls Church",
-    "state": "VA",
-    "zip": "22041",
-    "agent_name": "Jean-Luc Picard",
-    "agent_id": "AGT-170",
-    "campaign": "Medicare Advantage Demo",
-    "transfer_line": "Line 2 - MidAtlantic",
-    "call_reference": "CALL-2026-0116"
-  },
-  {
-    "phone": "2025550117",
-    "first_name": "Theodore",
-    "last_name": "Twombly",
-    "email": "theo.t@fictional-demo.test",
-    "address": "404 Hologram Ave Apt 12",
-    "city": "Washington",
-    "state": "DC",
-    "zip": "20005",
-    "agent_name": "Demo Agent",
-    "agent_id": "AGT-001",
-    "campaign": "Medicare Part D Demo",
-    "transfer_line": "Line 1 - Priority",
-    "call_reference": "CALL-2026-0117"
-  },
-  {
-    "phone": "2025550118",
-    "first_name": "Riley",
-    "last_name": "Andersen",
-    "email": "riley.andersen@fictional-demo.test",
-    "address": "77 Joy & Sadness Court",
-    "city": "Gaithersburg",
-    "state": "MD",
-    "zip": "20877",
-    "agent_name": "Joy Mind",
-    "agent_id": "AGT-008",
-    "campaign": "Medicare Advantage Demo",
-    "transfer_line": "Line 4 - East Intake",
-    "call_reference": "CALL-2026-0118"
-  },
-  {
-    "phone": "2025550119",
-    "first_name": "Elliot",
-    "last_name": "Alderson",
-    "email": "elliot.a@fictional-demo.test",
-    "address": "217 E Coney Island Way",
-    "city": "Washington",
-    "state": "DC",
-    "zip": "20009",
-    "agent_name": "Demo Agent",
-    "agent_id": "AGT-001",
-    "campaign": "Medicare Supplement Demo",
-    "transfer_line": "Line 2 - MidAtlantic",
-    "call_reference": "CALL-2026-0119"
   }
 ]
