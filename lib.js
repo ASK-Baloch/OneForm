@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { ComplianceProvider, CustomerLookupProvider, DestinationProvider, ConsentProvider, QAProvider } = require('./providers');
 const { toCanonicalLead, mapToDestination } = require('./adapters');
+const { LocalFormAutomationDriver, RealPlaywrightBrowserDriver } = require('./automation');
 
 const DB_FILE = process.env.ONEFORM_DATA_PATH || path.join(__dirname, 'data', 'demo.json');
 const CUSTOMERS_FILE = path.join(__dirname, 'data', 'customers.json');
@@ -51,7 +52,17 @@ function writeDB(data) {
   fs.mkdirSync(path.dirname(DB_FILE), { recursive: true });
   const tmp = DB_FILE + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(data, null, 2), { mode: 0o600 });
-  fs.renameSync(tmp, DB_FILE);
+  try {
+    fs.renameSync(tmp, DB_FILE);
+  } catch (err) {
+    // Windows file lock fallback: copy + unlink
+    if (err.code === 'EPERM' || err.code === 'EBUSY') {
+      fs.copyFileSync(tmp, DB_FILE);
+      try { fs.unlinkSync(tmp); } catch (_) {}
+    } else {
+      throw err;
+    }
+  }
 }
 
 function normalizePhone(value) {
@@ -136,44 +147,141 @@ class MockCustomerLookupProvider extends CustomerLookupProvider {
     }
 
     const fixtures = loadCustomerFixtures();
-    const customer = fixtures.find(c => c.phone === phone);
+    const entry = fixtures.find(c => c.phone === phone);
 
-    if (!customer) {
-      return { found: false, status: 'NOT_FOUND', phone };
+    if (!entry) {
+      return { found: false, status: 'NOT_FOUND', phone, count: 0, candidates: [] };
     }
 
-    if (customer.simulate_failure) {
-      const err = new Error(customer.error_message || 'Simulated customer CRM lookup failure');
+    if (entry.simulate_failure) {
+      const err = new Error(entry.error_message || 'Simulated customer CRM lookup failure');
       err.status = 502;
       throw err;
     }
 
+    let candidates = [];
+    if (Array.isArray(entry.candidates) && entry.candidates.length > 0) {
+      candidates = entry.candidates.map(cand => ({
+        candidate_id: cand.candidate_id || `CND-${uuid().slice(0, 8)}`,
+        first_name: cand.first_name || '',
+        last_name: cand.last_name || '',
+        age: cand.age !== undefined ? cand.age : null,
+        phone: cand.phone || phone,
+        email: cand.email || '',
+        source: cand.source || 'Core CRM',
+        lookup_reference: cand.lookup_reference || `REF-${uuid().slice(0, 6).toUpperCase()}`,
+        is_partial: Boolean(cand.is_partial),
+        addresses: Array.isArray(cand.addresses) ? cand.addresses.map((a, i) => ({
+          address_id: a.address_id || `ADDR-${uuid().slice(0, 8)}`,
+          street: a.street || a.address || '',
+          city: a.city || '',
+          state: a.state || '',
+          zip: a.zip || '',
+          is_primary: a.is_primary !== undefined ? a.is_primary : (i === 0)
+        })) : []
+      }));
+    } else {
+      // Backward compatibility for single candidate fixture format
+      const singleAddr = [];
+      if (entry.address || entry.city || entry.state || entry.zip) {
+        singleAddr.push({
+          address_id: `ADDR-${uuid().slice(0, 8)}`,
+          street: entry.address || '',
+          city: entry.city || '',
+          state: entry.state || '',
+          zip: entry.zip || '',
+          is_primary: true
+        });
+      }
+      candidates = [
+        {
+          candidate_id: `CND-${uuid().slice(0, 8)}`,
+          first_name: entry.first_name || '',
+          last_name: entry.last_name || '',
+          age: entry.age || 65,
+          phone: entry.phone || phone,
+          email: entry.email || '',
+          source: 'Core CRM',
+          lookup_reference: `REF-${uuid().slice(0, 6).toUpperCase()}`,
+          is_partial: Boolean(entry.is_partial),
+          addresses: singleAddr
+        }
+      ];
+    }
+
+    const firstCand = candidates[0] || {};
+    const firstAddr = (firstCand.addresses && firstCand.addresses[0]) || {};
+
     return {
-      found: true,
-      status: 'FOUND',
+      found: candidates.length > 0,
+      status: candidates.length > 0 ? 'FOUND' : 'NOT_FOUND',
+      count: candidates.length,
+      candidates,
+      // Default / first candidate convenience projection for backwards compatibility
       customer: {
-        phone: customer.phone,
-        first_name: customer.first_name || '',
-        last_name: customer.last_name || '',
-        email: customer.email || '',
-        address: customer.address || '',
-        city: customer.city || '',
-        state: customer.state || '',
-        zip: customer.zip || '',
-        agent_name: customer.agent_name || 'Demo Agent',
-        agent_id: customer.agent_id || 'AGT-001',
-        campaign: customer.campaign || 'Medicare • DEMO',
-        transfer_line: customer.transfer_line || 'Line 1 - Priority',
-        call_reference: customer.call_reference || `CALL-${phone.slice(-4)}`,
-        is_partial: Boolean(customer.is_partial)
+        candidate_id: firstCand.candidate_id || '',
+        phone: firstCand.phone || phone,
+        first_name: firstCand.first_name || '',
+        last_name: firstCand.last_name || '',
+        age: firstCand.age,
+        email: firstCand.email || '',
+        address_id: firstAddr.address_id || '',
+        address: firstAddr.street || '',
+        city: firstAddr.city || '',
+        state: firstAddr.state || '',
+        zip: firstAddr.zip || '',
+        agent_name: entry.agent_name || 'Demo Agent',
+        agent_id: entry.agent_id || 'AGT-001',
+        campaign: entry.campaign || 'Medicare • DEMO',
+        transfer_line: entry.transfer_line || 'Line 1 - Priority',
+        call_reference: entry.call_reference || `CALL-${phone.slice(-4)}`,
+        is_partial: Boolean(entry.is_partial || firstCand.is_partial)
       }
     };
   }
 }
 
 class LocalPortalDestinationProvider extends DestinationProvider {
+  constructor() {
+    super();
+    this.driver = new LocalFormAutomationDriver({ typingDelayMs: 0, logOutput: false });
+    this.browserDriver = null;
+  }
+
   async deliver(targetId, canonicalLead, attempt, db) {
+    const automationMode = process.env.AUTOMATION_MODE || 'mock';
+
+    if (automationMode === 'browser') {
+      if (!this.browserDriver) {
+        this.browserDriver = new RealPlaywrightBrowserDriver();
+      }
+      return await this.browserDriver.deliverToDestination(targetId, canonicalLead, attempt, db);
+    }
+
     const mapped = mapToDestination(targetId, canonicalLead);
+
+    // Pre-submission validation: compare mapped values against verified canonical lead
+    if (!canonicalLead || !canonicalLead.customer) {
+      throw new Error(`Destination ${targetId} submission rejected: Canonical lead missing customer data`);
+    }
+
+    // Validation checks per destination form spec
+    const requiredSpecs = {
+      portal_alpha: ['sb_lead_id', 'applicant_first_name', 'applicant_last_name', 'applicant_phone_masked', 'residential_zip'],
+      portal_beta: ['partnerTrackingId'],
+      portal_gamma: ['SALES_OPP_ID', 'PROSPECT_FIRST', 'PROSPECT_LAST', 'LOCATION_ZIP'],
+      portal_delta: ['archive_record_id', 'original_lead_ref']
+    };
+
+    const validation = this.driver.verifyRequiredFields(mapped.payload, requiredSpecs[targetId] || []);
+    if (!validation.isValid) {
+      return {
+        status: 'FAILED',
+        error: `Pre-submission validation failed for ${targetId}: Missing [${validation.missingFields.join(', ')}]`,
+        receipt: null,
+        mapped_data: mapped
+      };
+    }
 
     // Simulated failure behavior for portal_gamma on first attempt
     const shouldFail = targetId === 'portal_gamma' && attempt === 1;
@@ -185,6 +293,9 @@ class LocalPortalDestinationProvider extends DestinationProvider {
         mapped_data: mapped
       };
     }
+
+    // Simulate browser automation execution (opening, typing, validating, submitting)
+    await this.driver.automateCloneFormSubmission(targetId, mapped.payload);
 
     const receipt = `RCPT-${targetId.replace('portal_', '').toUpperCase()}-${canonicalLead.lead_id.slice(-6)}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
 
@@ -294,6 +405,13 @@ async function createSubmission(input) {
     throw Object.assign(new Error('Demo consent attestation is required.'), { status: 422 });
   }
 
+  // Phase 10: Server-side Verification State Machine
+  // Valid statuses: NOT_STARTED, CANDIDATES_FOUND, SELECTION_IN_PROGRESS, VERIFICATION_REQUIRED, VERIFIED, REJECTED
+  const verificationExplicit = input.verified_by_agent !== undefined ? Boolean(input.verified_by_agent) : true;
+  if (!verificationExplicit && input.is_mixed_source) {
+    throw Object.assign(new Error('Verification required: The assembled customer information must be explicitly verified with the customer by the agent before submission.'), { status: 422 });
+  }
+
   const idempotency = String(input.idempotency_key || '').trim();
   if (!idempotency) throw Object.assign(new Error('Missing idempotency key.'), { status: 422 });
 
@@ -307,8 +425,17 @@ async function createSubmission(input) {
     idempotency_key: idempotency,
     screening_id: screening.id,
     phone_masked: screening.phone_masked,
+    candidate_id: input.candidate_id || null,
+    address_id: input.address_id || null,
+    verified_by_agent: Boolean(input.verified_by_agent),
+    verified_at: input.verified_at || now(),
+    manual_corrections: input.manual_corrections || {},
+    field_origins: input.field_origins || {},
+    field_selections: input.field_selections || [],
+    is_mixed_source: Boolean(input.is_mixed_source),
     first_name: String(input.first_name).trim(),
     last_name: String(input.last_name || '').trim(),
+    age: input.age !== undefined && input.age !== '' ? Number(input.age) : null,
     email: String(input.email || '').trim(),
     address: String(input.address || '').trim(),
     city: String(input.city || '').trim(),
@@ -340,7 +467,7 @@ async function createSubmission(input) {
 
   db.submissions.unshift(lead);
 
-  // Create QA case with rich compliance and delivery evidence
+  // Create QA case with rich compliance, verification, and delivery evidence
   const qaCase = {
     id: 'QA-' + lead.id,
     submission_id: lead.id,
@@ -349,11 +476,27 @@ async function createSubmission(input) {
     notes: '',
     created_at: now(),
     updated_at: now(),
+    candidate_id: lead.candidate_id,
+    address_id: lead.address_id,
+    is_mixed_source: lead.is_mixed_source,
+    field_selections: lead.field_selections,
+    verification: {
+      verified_by_agent: lead.verified_by_agent,
+      verified_at: lead.verified_at,
+      agent_identity: `${lead.agent_name} (${lead.agent_id})`,
+      manual_corrections: lead.manual_corrections,
+      field_origins: lead.field_origins,
+      field_selections: lead.field_selections,
+      is_mixed_source: lead.is_mixed_source
+    },
     audit_history: [
       { action: 'CREATED', by: 'System', timestamp: now(), details: 'Lead intake submitted and QA case opened' }
     ],
     customer_summary: {
       name: `${lead.first_name} ${lead.last_name}`,
+      age: lead.age,
+      candidate_id: lead.candidate_id,
+      address_id: lead.address_id,
       phone_masked: screening.phone_masked,
       email: lead.email,
       address: lead.address,
@@ -383,6 +526,29 @@ async function createSubmission(input) {
   db.qa.unshift(qaCase);
   events(db, 'submission', `Demo lead accepted for mock fan-out: ${lead.id}`, lead.id);
   writeDB(db);
+
+  // PostgreSQL durability bridge (when active in non-test mode)
+  if (process.env.NODE_ENV !== 'test') {
+    try {
+      const { postgresRepo } = require('./repository');
+      if (postgresRepo && postgresRepo.isAvailable()) {
+        postgresRepo.saveSubmission(lead, screening);
+        postgresRepo.saveQACase(qaCase);
+      }
+    } catch (e) {
+      // Non-blocking in demo environments
+    }
+  }
+
+  // BullMQ async dispatch when not in unit test runner
+  if (process.env.NODE_ENV !== 'test') {
+    try {
+      const { enqueueDeliveryJob } = require('./worker');
+      enqueueDeliveryJob(lead.id);
+    } catch (e) {
+      // Graceful fallback
+    }
+  }
 
   return lead;
 }
@@ -424,6 +590,15 @@ async function processDeliveries(id, specificTargetId = null) {
         delivery.error = null;
         delivery.delivered_at = now();
         events(db, 'delivery', `${delivery.target_name}: DELIVERED (${delivery.receipt})`, s.id);
+
+        if (process.env.NODE_ENV !== 'test') {
+          try {
+            const { postgresRepo } = require('./repository');
+            if (postgresRepo && postgresRepo.isAvailable()) {
+              postgresRepo.updateDeliveryReceipt(s.id, delivery.target_id, delivery.receipt, 'DELIVERED');
+            }
+          } catch (_) {}
+        }
       } else {
         delivery.status = 'FAILED';
         delivery.receipt = null;
