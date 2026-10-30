@@ -15,7 +15,7 @@ class CustomerLookupProvider {
   /**
    * @param {string} phone
    * @param {object} screeningContext
-   * @returns {Promise<{found: boolean, customer?: object, error?: string, is_partial?: boolean}>}
+   * @returns {Promise<{found: boolean, candidates: Array<object>, count: number, customer?: object, error?: string, is_partial?: boolean}>}
    */
   async lookup(phone, screeningContext) {
     throw new Error('CustomerLookupProvider.lookup() must be implemented');
