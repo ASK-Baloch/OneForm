@@ -144,6 +144,8 @@ function resetIntake() {
     selectedCandidateId: null,
     selectedAddressId: null,
     expandedAddresses: {},
+    selectionHistory: [],
+    lastConfirmedData: null,
     isPartial: false,
     verifiedByAgent: false,
     verifiedAt: null,
@@ -406,9 +408,20 @@ function renderIntake() {
                   <span class="spinner"></span> Querying customer lookup service for candidate matches on ${esc(s.phone_masked)}...
                 </div>
               ` : intake.lookupStatus === 'FOUND' ? `
-                <div class="notice green">
-                  <strong>✓ Found ${intake.candidates.length} customer candidate${intake.candidates.length === 1 ? '' : 's'}</strong>
-                  <div>Click any individual field value to select it, or click "Select All From This Record". Mix-and-match fields as verified with the caller.</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.25);border-radius:var(--radius-sm);margin-bottom:12px;flex-wrap:wrap;gap:10px">
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#2563eb;color:#fff;font-size:11px;font-weight:bold">✓</span>
+                    <strong style="color:var(--text-white);font-size:13.5px">${intake.candidates.length} customer match${intake.candidates.length === 1 ? '' : 'es'} found</strong>
+                    <span class="tiny" style="color:var(--text-muted)">· Phone: <code>${esc(s.phone_masked)}</code></span>
+                  </div>
+                  <div class="selection-toolbar">
+                    <button type="button" class="btn-toolbar" id="btnUndoSelection" onclick="undoSelection()" ${(!intake.selectionHistory || intake.selectionHistory.length === 0) ? 'disabled' : ''} title="Undo last field selection">
+                      ↩ Undo
+                    </button>
+                    <button type="button" class="btn-toolbar btn-danger" onclick="clearAllSelections()" title="Reset all selected customer values">
+                      ✕ Clear All
+                    </button>
+                  </div>
                 </div>
               ` : intake.lookupStatus === 'NOT_FOUND' ? `
                 <div class="notice">
@@ -426,228 +439,371 @@ function renderIntake() {
               ` : ''}
             </div>
 
-            <!-- TWO-COLUMN WORKFLOW: LEFT = LOOKUP RESULTS, RIGHT = FINAL CUSTOMER INFORMATION -->
+            <!-- TWO-COLUMN WORKFLOW: LEFT = LOOKUP RESULTS (55%), RIGHT = FINAL CUSTOMER INFORMATION (45%) -->
             <div class="modern-lookup-grid">
               
-              <!-- LEFT COLUMN: CUSTOMER LOOKUP RESULTS & CLICKABLE FIELD VALUES -->
+              <!-- LEFT COLUMN: CANDIDATE RECORDS -->
               <div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                  <h3 style="color:var(--text-white);font-size:14px">Available Customer Records (${intake.candidates.length})</h3>
-                  <small style="color:var(--text-muted)">Click any value to populate</small>
+                  <h3 style="color:var(--text-white);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Candidate Records (${intake.candidates.length})</h3>
+                  <small style="color:var(--text-muted)">Click field tile to select</small>
                 </div>
 
                 ${intake.candidates.length > 0 ? intake.candidates.map((cand, idx) => {
                   const candLetter = String.fromCharCode(65 + idx);
                   const isRecordFullySelected = intake.selectedCandidateId === cand.candidate_id;
+
+                  const isFirstSelected = intake.formData.first_name === cand.first_name && intake.fieldProvenance.first_name?.source_candidate_id === cand.candidate_id;
+                  const isLastSelected = intake.formData.last_name === cand.last_name && intake.fieldProvenance.last_name?.source_candidate_id === cand.candidate_id;
+                  const isAgeSelected = cand.age !== null && cand.age !== undefined && String(intake.formData.age) === String(cand.age) && intake.fieldProvenance.age?.source_candidate_id === cand.candidate_id;
+                  const isEmailSelected = cand.email && intake.formData.email === cand.email && intake.fieldProvenance.email?.source_candidate_id === cand.candidate_id;
+
                   return `
-                    <div class="candidate-card-v2" id="cand_card_${esc(cand.candidate_id)}">
-                      <div class="candidate-header">
-                        <div>
-                          <strong style="color:var(--text-white);font-size:14px">Record ${candLetter} — </strong>
-                          <button type="button" class="val-btn ${intake.formData.first_name === cand.first_name && intake.fieldProvenance.first_name?.source_candidate_id === cand.candidate_id ? 'selected-val' : ''}" 
-                            title="Click to select First Name"
-                            onclick="selectIndividualField('first_name', '${esc(cand.first_name)}', '${esc(cand.candidate_id)}')">
-                            ${esc(cand.first_name)}
-                          </button>
-                          <button type="button" class="val-btn ${intake.formData.last_name === cand.last_name && intake.fieldProvenance.last_name?.source_candidate_id === cand.candidate_id ? 'selected-val' : ''}" 
-                            title="Click to select Last Name"
-                            onclick="selectIndividualField('last_name', '${esc(cand.last_name)}', '${esc(cand.candidate_id)}')">
-                            ${esc(cand.last_name)}
-                          </button>
-                          <span class="badge-source" style="margin-left:6px">${esc(cand.source || 'CRM')}</span>
+                    <div class="candidate-card-v2 ${isRecordFullySelected ? 'candidate-active' : ''}" id="cand_card_${esc(cand.candidate_id)}">
+                      <!-- HEADER -->
+                      <div class="candidate-header-v2">
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                          <span class="candidate-badge-tag">RECORD ${candLetter}</span>
+                          <strong style="color:var(--text-white);font-size:14px">${esc(cand.first_name)} ${esc(cand.last_name)}</strong>
+                          <span class="badge-source">${esc(cand.source || 'CRM')}</span>
                         </div>
                         <div>
-                          <button type="button" class="btn secondary sm" style="font-size:11px;padding:3px 8px" onclick="selectAllFromRecord('${esc(cand.candidate_id)}')">
-                            Select All From Record ${candLetter}
+                          <button type="button" class="btn secondary sm" style="font-size:11px;font-weight:600;padding:4px 10px;border-color:rgba(59,130,246,0.3)" onclick="selectAllFromRecord('${esc(cand.candidate_id)}')">
+                            Use Entire Record ${candLetter}
                           </button>
                         </div>
                       </div>
 
-                      <div class="candidate-fields-row">
-                        <span>Reported Age:</span>
-                        ${cand.age !== null && cand.age !== undefined ? `
-                          <button type="button" class="val-btn ${String(intake.formData.age) === String(cand.age) && intake.fieldProvenance.age?.source_candidate_id === cand.candidate_id ? 'selected-val' : ''}" 
-                            title="Click to select Age"
-                            onclick="selectIndividualField('age', '${esc(cand.age)}', '${esc(cand.candidate_id)}')">
-                            ${esc(cand.age)}
-                          </button>
-                        ` : '<span class="tiny" style="color:var(--text-muted)">N/A</span>'}
+                      <!-- MAIN IDENTITY TILES -->
+                      <div class="field-tiles-grid">
+                        <!-- First Name Tile -->
+                        <button type="button" class="field-tile-btn val-btn ${isFirstSelected ? 'selected-val tile-selected' : ''}"
+                          title="Select First Name: ${esc(cand.first_name)}"
+                          aria-label="Select First Name ${esc(cand.first_name)}"
+                          onclick="selectIndividualField('first_name', '${esc(cand.first_name)}', '${esc(cand.candidate_id)}')">
+                          <div class="tile-info">
+                            <span class="tile-label">First Name</span>
+                            <span class="tile-val">${esc(cand.first_name)}</span>
+                          </div>
+                          <span class="tile-icon" aria-hidden="true">${isFirstSelected ? '✓' : '+'}</span>
+                        </button>
 
+                        <!-- Last Name Tile -->
+                        <button type="button" class="field-tile-btn val-btn ${isLastSelected ? 'selected-val tile-selected' : ''}"
+                          title="Select Last Name: ${esc(cand.last_name)}"
+                          aria-label="Select Last Name ${esc(cand.last_name)}"
+                          onclick="selectIndividualField('last_name', '${esc(cand.last_name)}', '${esc(cand.candidate_id)}')">
+                          <div class="tile-info">
+                            <span class="tile-label">Last Name</span>
+                            <span class="tile-val">${esc(cand.last_name)}</span>
+                          </div>
+                          <span class="tile-icon" aria-hidden="true">${isLastSelected ? '✓' : '+'}</span>
+                        </button>
+
+                        <!-- Age Tile -->
+                        ${cand.age !== null && cand.age !== undefined ? `
+                          <button type="button" class="field-tile-btn val-btn ${isAgeSelected ? 'selected-val tile-selected' : ''}"
+                            title="Select Age: ${esc(cand.age)}"
+                            aria-label="Select Age ${esc(cand.age)}"
+                            onclick="selectIndividualField('age', '${esc(cand.age)}', '${esc(cand.candidate_id)}')">
+                            <div class="tile-info">
+                              <span class="tile-label">Reported Age</span>
+                              <span class="tile-val">${esc(cand.age)} yrs</span>
+                            </div>
+                            <span class="tile-icon" aria-hidden="true">${isAgeSelected ? '✓' : '+'}</span>
+                          </button>
+                        ` : `
+                          <div class="field-tile-btn" style="opacity:0.4;cursor:default">
+                            <div class="tile-info">
+                              <span class="tile-label">Reported Age</span>
+                              <span class="tile-val">N/A</span>
+                            </div>
+                          </div>
+                        `}
+
+                        <!-- Email Tile -->
                         ${cand.email ? `
-                          <span style="margin-left:8px">Email:</span>
-                          <button type="button" class="val-btn ${intake.formData.email === cand.email && intake.fieldProvenance.email?.source_candidate_id === cand.candidate_id ? 'selected-val' : ''}" 
-                            title="Click to select Email"
+                          <button type="button" class="field-tile-btn val-btn ${isEmailSelected ? 'selected-val tile-selected' : ''}"
+                            title="Select Email: ${esc(cand.email)}"
+                            aria-label="Select Email ${esc(cand.email)}"
                             onclick="selectIndividualField('email', '${esc(cand.email)}', '${esc(cand.candidate_id)}')">
-                            ${esc(cand.email)}
+                            <div class="tile-info">
+                              <span class="tile-label">Email Address</span>
+                              <span class="tile-val">${esc(cand.email)}</span>
+                            </div>
+                            <span class="tile-icon" aria-hidden="true">${isEmailSelected ? '✓' : '+'}</span>
                           </button>
                         ` : ''}
                       </div>
 
-                      <!-- ADDRESSES FOR THIS RECORD -->
-                      <div style="margin-top:10px">
-                        <small style="color:var(--text-muted);font-weight:600">Available Addresses (${(cand.addresses || []).length}):</small>
-                        ${(cand.addresses || []).map((addr, aIdx) => `
-                          <div class="address-box-v2">
-                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-                              <span class="tiny" style="font-weight:700;color:var(--text-muted)">Address ${aIdx + 1} ${addr.is_primary ? '(Primary)' : ''}</span>
-                              <button type="button" class="btn secondary sm" style="font-size:10.5px;padding:2px 7px" onclick="selectEntireAddress('${esc(cand.candidate_id)}', '${esc(addr.address_id)}')">
-                                Select Entire Address
-                              </button>
+                      <!-- ADDRESS SECTION -->
+                      <div style="margin-top:12px">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                          <small style="color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.4px">
+                            Addresses (${(cand.addresses || []).length})
+                          </small>
+                        </div>
+
+                        ${(cand.addresses || []).map((addr, aIdx) => {
+                          const isAddrExpanded = intake.expandedAddresses[`${cand.candidate_id}_${addr.address_id}`] !== false;
+                          const isStreetSelected = intake.formData.address === addr.street && intake.fieldProvenance.address?.source_address_id === addr.address_id;
+                          const isCitySelected = intake.formData.city === addr.city && intake.fieldProvenance.city?.source_address_id === addr.address_id;
+                          const isStateSelected = intake.formData.state === addr.state && intake.fieldProvenance.state?.source_address_id === addr.address_id;
+                          const isZipSelected = intake.formData.zip === addr.zip && intake.fieldProvenance.zip?.source_address_id === addr.address_id;
+                          const isEntireAddrSelected = isStreetSelected && isCitySelected && isStateSelected && isZipSelected;
+
+                          return `
+                            <div class="address-collapsible-card ${isEntireAddrSelected ? 'active-addr' : ''} ${isAddrExpanded ? 'expanded' : ''}">
+                              <div class="address-collapsible-header">
+                                <div style="display:flex;align-items:center;gap:8px">
+                                  <button type="button" class="linkish" style="font-size:12px;font-weight:700;color:var(--text-white)" onclick="toggleExpandAddresses('${esc(cand.candidate_id)}', '${esc(addr.address_id)}')">
+                                    ${isAddrExpanded ? '▼' : '▶'} Address ${aIdx + 1} ${addr.is_primary ? '<span class="tiny" style="color:#60a5fa">(Primary)</span>' : ''}
+                                  </button>
+                                  <span class="tiny" style="color:var(--text-muted)">${esc(addr.city)}, ${esc(addr.state)}</span>
+                                </div>
+                                <button type="button" class="btn secondary sm" style="font-size:10.5px;padding:3px 8px" onclick="selectEntireAddress('${esc(cand.candidate_id)}', '${esc(addr.address_id)}')">
+                                  Use Entire Address
+                                </button>
+                              </div>
+
+                              ${isAddrExpanded ? `
+                                <div class="address-collapsible-body">
+                                  <!-- Street Component -->
+                                  <button type="button" class="field-tile-btn val-btn ${isStreetSelected ? 'selected-val tile-selected' : ''}"
+                                    title="Select Street: ${esc(addr.street)}"
+                                    aria-label="Select Street ${esc(addr.street)}"
+                                    onclick="selectIndividualField('address', '${esc(addr.street)}', '${esc(cand.candidate_id)}', '${esc(addr.address_id)}')">
+                                    <div class="tile-info">
+                                      <span class="tile-label">Street</span>
+                                      <span class="tile-val">${esc(addr.street)}</span>
+                                    </div>
+                                    <span class="tile-icon" aria-hidden="true">${isStreetSelected ? '✓' : '+'}</span>
+                                  </button>
+
+                                  <!-- City Component -->
+                                  <button type="button" class="field-tile-btn val-btn ${isCitySelected ? 'selected-val tile-selected' : ''}"
+                                    title="Select City: ${esc(addr.city)}"
+                                    aria-label="Select City ${esc(addr.city)}"
+                                    onclick="selectIndividualField('city', '${esc(addr.city)}', '${esc(cand.candidate_id)}', '${esc(addr.address_id)}')">
+                                    <div class="tile-info">
+                                      <span class="tile-label">City</span>
+                                      <span class="tile-val">${esc(addr.city)}</span>
+                                    </div>
+                                    <span class="tile-icon" aria-hidden="true">${isCitySelected ? '✓' : '+'}</span>
+                                  </button>
+
+                                  <!-- State Component -->
+                                  <button type="button" class="field-tile-btn val-btn ${isStateSelected ? 'selected-val tile-selected' : ''}"
+                                    title="Select State: ${esc(addr.state)}"
+                                    aria-label="Select State ${esc(addr.state)}"
+                                    onclick="selectIndividualField('state', '${esc(addr.state)}', '${esc(cand.candidate_id)}', '${esc(addr.address_id)}')">
+                                    <div class="tile-info">
+                                      <span class="tile-label">State</span>
+                                      <span class="tile-val">${esc(addr.state)}</span>
+                                    </div>
+                                    <span class="tile-icon" aria-hidden="true">${isStateSelected ? '✓' : '+'}</span>
+                                  </button>
+
+                                  <!-- ZIP Component -->
+                                  <button type="button" class="field-tile-btn val-btn ${isZipSelected ? 'selected-val tile-selected' : ''}"
+                                    title="Select ZIP: ${esc(addr.zip)}"
+                                    aria-label="Select ZIP ${esc(addr.zip)}"
+                                    onclick="selectIndividualField('zip', '${esc(addr.zip)}', '${esc(cand.candidate_id)}', '${esc(addr.address_id)}')">
+                                    <div class="tile-info">
+                                      <span class="tile-label">ZIP</span>
+                                      <span class="tile-val">${esc(addr.zip)}</span>
+                                    </div>
+                                    <span class="tile-icon" aria-hidden="true">${isZipSelected ? '✓' : '+'}</span>
+                                  </button>
+                                </div>
+                              ` : ''}
                             </div>
-                            <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">
-                              <button type="button" class="val-btn ${intake.formData.address === addr.street && intake.fieldProvenance.address?.source_address_id === addr.address_id ? 'selected-val' : ''}" 
-                                title="Click to select Street Only"
-                                onclick="selectIndividualField('address', '${esc(addr.street)}', '${esc(cand.candidate_id)}', '${esc(addr.address_id)}')">
-                                ${esc(addr.street)}
-                              </button>
-                              <button type="button" class="val-btn ${intake.formData.city === addr.city && intake.fieldProvenance.city?.source_address_id === addr.address_id ? 'selected-val' : ''}" 
-                                title="Click to select City Only"
-                                onclick="selectIndividualField('city', '${esc(addr.city)}', '${esc(cand.candidate_id)}', '${esc(addr.address_id)}')">
-                                ${esc(addr.city)}
-                              </button>
-                              <button type="button" class="val-btn ${intake.formData.state === addr.state && intake.fieldProvenance.state?.source_address_id === addr.address_id ? 'selected-val' : ''}" 
-                                title="Click to select State Only"
-                                onclick="selectIndividualField('state', '${esc(addr.state)}', '${esc(cand.candidate_id)}', '${esc(addr.address_id)}')">
-                                ${esc(addr.state)}
-                              </button>
-                              <button type="button" class="val-btn ${intake.formData.zip === addr.zip && intake.fieldProvenance.zip?.source_address_id === addr.address_id ? 'selected-val' : ''}" 
-                                title="Click to select ZIP Only"
-                                onclick="selectIndividualField('zip', '${esc(addr.zip)}', '${esc(cand.candidate_id)}', '${esc(addr.address_id)}')">
-                                ${esc(addr.zip)}
-                              </button>
-                            </div>
-                          </div>
-                        `).join('')}
+                          `;
+                        }).join('')}
                       </div>
                     </div>
                   `;
                 }).join('') : '<div class="empty"><b>No candidate records available</b></div>'}
               </div>
 
-              <!-- RIGHT COLUMN: FINAL CUSTOMER INFORMATION & AGENT VERIFICATION -->
+              <!-- RIGHT COLUMN: FINAL CUSTOMER INFORMATION (STICKY PANEL) -->
               <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                  <h3 style="color:var(--text-white);font-size:14px">Final Customer Information</h3>
-                  <span class="verification-status-pill ${intake.verifiedByAgent ? 'verified' : 'unverified'}">
-                    ${intake.verifiedByAgent ? '✓ CUSTOMER VERIFIED' : '◷ UNVERIFIED'}
-                  </span>
-                </div>
-
-                ${isMixedSource() ? `
-                  <div class="mixed-source-banner">
-                    <span style="font-size:16px">⚠️</span>
+                <div class="final-customer-panel">
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.06)">
                     <div>
-                      <strong>Mixed-Source Selection Detected</strong>
-                      <div class="tiny" style="margin-top:2px">
-                        Fields have been selected from multiple distinct records. Combining fields from different candidates does not establish caller identity. You must explicitly review every field with the customer.
+                      <h3 style="color:var(--text-white);font-size:14px;margin:0">Final Customer Information</h3>
+                      <small style="color:var(--text-muted);font-size:11px">Review assembled values before confirmation</small>
+                    </div>
+                    <span class="verification-status-pill ${intake.verifiedByAgent ? 'verified' : 'unverified'}">
+                      ${intake.verifiedByAgent ? '✓ CUSTOMER VERIFIED' : '◷ UNVERIFIED'}
+                    </span>
+                  </div>
+
+                  ${isMixedSource() ? `
+                    <div class="mixed-source-banner">
+                      <span style="font-size:16px">⚠️</span>
+                      <div>
+                        <strong>Mixed-Source Selection Detected</strong>
+                        <div class="tiny" style="margin-top:2px">
+                          Information selected from multiple customer records. Verify these details with the caller.
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ` : ''}
+                  ` : ''}
 
-                ${isAddressInconsistent() ? `
-                  <div class="notice amber" style="margin-top:10px;font-size:11.5px">
-                    <strong>Address Inconsistency Warning:</strong> City, state, or ZIP originate from different addresses or records. Verify full physical address with the caller.
-                  </div>
-                ` : ''}
+                  ${isAddressInconsistent() ? `
+                    <div class="notice amber" style="margin-top:10px;font-size:11.5px">
+                      <strong>Address Inconsistency Warning:</strong> City, state, or ZIP originate from different addresses. Verify full physical address with the caller.
+                    </div>
+                  ` : ''}
 
-                <form id="customerForm" style="margin-top:12px">
-                  <div class="grid-form">
-                    <div class="field">
-                      <label>First Name * ${renderOriginBadge('first_name')}</label>
-                      <input name="first_name" id="f_first_name" value="${esc(fd.first_name)}" placeholder="Jane" ${isCleared ? '' : 'disabled'} required />
+                  <form id="customerForm" style="margin-top:10px">
+                    <!-- SECTION 1: IDENTITY -->
+                    <div class="form-section-title">
+                      <span>1. Identity</span>
+                      <small style="color:var(--text-muted);font-weight:normal">* Required</small>
                     </div>
-                    <div class="field">
-                      <label>Last Name * ${renderOriginBadge('last_name')}</label>
-                      <input name="last_name" id="f_last_name" value="${esc(fd.last_name)}" placeholder="Doe" ${isCleared ? '' : 'disabled'} required />
+                    <div class="grid-form" style="grid-template-columns:1fr 1fr;gap:10px">
+                      <div class="field">
+                        <label>First Name * ${renderOriginBadge('first_name')}</label>
+                        <div class="input-field-wrap">
+                          <input name="first_name" id="f_first_name" value="${esc(fd.first_name)}" placeholder="Jane" ${isCleared ? '' : 'disabled'} required />
+                          ${fd.first_name ? `<button type="button" class="field-action-clear" onclick="clearIndividualField('first_name')" title="Clear first name">✕</button>` : ''}
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label>Last Name * ${renderOriginBadge('last_name')}</label>
+                        <div class="input-field-wrap">
+                          <input name="last_name" id="f_last_name" value="${esc(fd.last_name)}" placeholder="Doe" ${isCleared ? '' : 'disabled'} required />
+                          ${fd.last_name ? `<button type="button" class="field-action-clear" onclick="clearIndividualField('last_name')" title="Clear last name">✕</button>` : ''}
+                        </div>
+                      </div>
+                      <div class="field" style="grid-column:span 2">
+                        <label>Reported Age / DOB ${renderOriginBadge('age')}</label>
+                        <div class="input-field-wrap">
+                          <input name="age" id="f_age" type="number" value="${esc(fd.age)}" placeholder="65" ${isCleared ? '' : 'disabled'} />
+                          ${fd.age ? `<button type="button" class="field-action-clear" onclick="clearIndividualField('age')" title="Clear age">✕</button>` : ''}
+                        </div>
+                      </div>
                     </div>
-                    <div class="field">
-                      <label>Reported Age / DOB ${renderOriginBadge('age')}</label>
-                      <input name="age" id="f_age" type="number" value="${esc(fd.age)}" placeholder="65" ${isCleared ? '' : 'disabled'} />
-                    </div>
-                    <div class="field">
-                      <label>Email Address ${renderOriginBadge('email')}</label>
-                      <input name="email" id="f_email" type="email" value="${esc(fd.email)}" placeholder="jane.doe@example.com" ${isCleared ? '' : 'disabled'} />
-                    </div>
-                    <div class="field">
-                      <label>Street Address ${renderOriginBadge('address')}</label>
-                      <input name="address" id="f_address" value="${esc(fd.address)}" placeholder="123 Main St" ${isCleared ? '' : 'disabled'} />
-                    </div>
-                    <div class="field">
-                      <label>City ${renderOriginBadge('city')}</label>
-                      <input name="city" id="f_city" value="${esc(fd.city)}" placeholder="Washington" ${isCleared ? '' : 'disabled'} />
-                    </div>
-                    <div class="field">
-                      <label>State ${renderOriginBadge('state')}</label>
-                      <input name="state" id="f_state" value="${esc(fd.state)}" placeholder="DC" maxlength="30" ${isCleared ? '' : 'disabled'} />
-                    </div>
-                    <div class="field">
-                      <label>ZIP Code * (5 Digits) ${renderOriginBadge('zip')}</label>
-                      <input name="zip" id="f_zip" value="${esc(fd.zip)}" placeholder="20001" maxlength="5" pattern="[0-9]{5}" ${isCleared ? '' : 'disabled'} required />
-                    </div>
-                    <div class="field">
-                      <label>Campaign ${renderOriginBadge('campaign')}</label>
-                      <input name="campaign" id="f_campaign" value="${esc(fd.campaign)}" ${isCleared ? '' : 'disabled'} />
-                    </div>
-                    <div class="field">
-                      <label>Inbound Transfer Line ${renderOriginBadge('transfer_line')}</label>
-                      <input name="transfer_line" id="f_transfer_line" value="${esc(fd.transfer_line)}" ${isCleared ? '' : 'disabled'} />
-                    </div>
-                    <div class="field">
-                      <label>Call Session Reference ${renderOriginBadge('call_reference')}</label>
-                      <input name="call_reference" id="f_call_reference" value="${esc(fd.call_reference)}" placeholder="CALL-2026-XXXX" ${isCleared ? '' : 'disabled'} />
-                    </div>
-                    <div class="field">
-                      <label>Agent Name *</label>
-                      <input name="agent_name" id="f_agent_name" value="${esc(fd.agent_name)}" ${isCleared ? '' : 'disabled'} required />
-                    </div>
-                    <div class="field">
-                      <label>Agent ID *</label>
-                      <input name="agent_id" id="f_agent_id" value="${esc(fd.agent_id)}" ${isCleared ? '' : 'disabled'} required />
-                    </div>
-                  </div>
 
-                  <!-- FIELD PROVENANCE SUMMARY TABLE -->
-                  <div style="margin-top:14px;background:var(--bg-card-subtle);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:8px 12px">
-                    <small style="font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px">Field Provenance Audit</small>
-                    <table class="provenance-table">
-                      <thead>
-                        <tr>
-                          <th>Field</th>
-                          <th>Value</th>
-                          <th>Source Record</th>
-                          <th>Method</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        ${['first_name', 'last_name', 'age', 'address', 'city', 'state', 'zip'].map(f => {
-                          const prov = intake.fieldProvenance[f] || {};
-                          return `
-                            <tr>
-                              <td><strong>${esc(f)}</strong></td>
-                              <td>${esc(intake.formData[f] || '—')}</td>
-                              <td><code>${esc(prov.source_candidate_id || (intake.editedFields[f] ? 'MANUAL' : 'DEFAULT'))}</code></td>
-                              <td><span class="tiny">${esc(prov.selection_method || (intake.editedFields[f] ? 'EDIT' : 'NONE'))}</span></td>
-                            </tr>
-                          `;
-                        }).join('')}
-                      </tbody>
-                    </table>
-                  </div>
+                    <!-- SECTION 2: CONTACT -->
+                    <div class="form-section-title">
+                      <span>2. Contact</span>
+                    </div>
+                    <div class="grid-form" style="grid-template-columns:1fr;gap:10px">
+                      <div class="field">
+                        <label>Email Address ${renderOriginBadge('email')}</label>
+                        <div class="input-field-wrap">
+                          <input name="email" id="f_email" type="email" value="${esc(fd.email)}" placeholder="jane.doe@example.com" ${isCleared ? '' : 'disabled'} />
+                          ${fd.email ? `<button type="button" class="field-action-clear" onclick="clearIndividualField('email')" title="Clear email">✕</button>` : ''}
+                        </div>
+                      </div>
+                    </div>
 
-                  <!-- VERIFICATION & CONSENT CHECKBOXES -->
-                  <div style="margin-top:14px;border-top:1px solid var(--border-subtle);padding-top:12px">
-                    <label class="checkline" style="margin-bottom:8px">
-                      <input type="checkbox" id="verifyCheck" ${intake.verifiedByAgent ? 'checked' : ''} ${isCleared ? '' : 'disabled'} />
-                      <span><strong>Agent Verification:</strong> I confirm that I have reviewed all assembled customer details directly with the caller.</span>
-                    </label>
+                    <!-- SECTION 3: ADDRESS -->
+                    <div class="form-section-title">
+                      <span>3. Address</span>
+                      <small style="color:var(--text-muted);font-weight:normal">* ZIP Required</small>
+                    </div>
+                    <div class="grid-form" style="grid-template-columns:1fr 1fr;gap:10px">
+                      <div class="field" style="grid-column:span 2">
+                        <label>Street Address ${renderOriginBadge('address')}</label>
+                        <div class="input-field-wrap">
+                          <input name="address" id="f_address" value="${esc(fd.address)}" placeholder="123 Main St" ${isCleared ? '' : 'disabled'} />
+                          ${fd.address ? `<button type="button" class="field-action-clear" onclick="clearIndividualField('address')" title="Clear address">✕</button>` : ''}
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label>City ${renderOriginBadge('city')}</label>
+                        <div class="input-field-wrap">
+                          <input name="city" id="f_city" value="${esc(fd.city)}" placeholder="Washington" ${isCleared ? '' : 'disabled'} />
+                          ${fd.city ? `<button type="button" class="field-action-clear" onclick="clearIndividualField('city')" title="Clear city">✕</button>` : ''}
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label>State ${renderOriginBadge('state')}</label>
+                        <div class="input-field-wrap">
+                          <input name="state" id="f_state" value="${esc(fd.state)}" placeholder="DC" maxlength="30" ${isCleared ? '' : 'disabled'} />
+                          ${fd.state ? `<button type="button" class="field-action-clear" onclick="clearIndividualField('state')" title="Clear state">✕</button>` : ''}
+                        </div>
+                      </div>
+                      <div class="field" style="grid-column:span 2">
+                        <label>ZIP Code * (5 Digits) ${renderOriginBadge('zip')}</label>
+                        <div class="input-field-wrap">
+                          <input name="zip" id="f_zip" value="${esc(fd.zip)}" placeholder="20001" maxlength="5" pattern="[0-9]{5}" ${isCleared ? '' : 'disabled'} required />
+                          ${fd.zip ? `<button type="button" class="field-action-clear" onclick="clearIndividualField('zip')" title="Clear ZIP">✕</button>` : ''}
+                        </div>
+                      </div>
+                    </div>
 
-                    <label class="checkline">
-                      <input type="checkbox" id="consentCheck" ${fd.consent_attested ? 'checked' : ''} ${isCleared ? '' : 'disabled'} />
-                      <span><strong>Consent Attestation:</strong> Customer provided affirmative consent for plan review.</span>
-                    </label>
-                  </div>
-                </form>
+                    <!-- SECTION 4: CALL & AGENT METADATA -->
+                    <div class="form-section-title">
+                      <span>4. Call & Agent Information</span>
+                    </div>
+                    <div class="grid-form" style="grid-template-columns:1fr 1fr;gap:10px">
+                      <div class="field">
+                        <label>Agent Name *</label>
+                        <input name="agent_name" id="f_agent_name" value="${esc(fd.agent_name)}" ${isCleared ? '' : 'disabled'} required />
+                      </div>
+                      <div class="field">
+                        <label>Agent ID *</label>
+                        <input name="agent_id" id="f_agent_id" value="${esc(fd.agent_id)}" ${isCleared ? '' : 'disabled'} required />
+                      </div>
+                      <div class="field">
+                        <label>Campaign</label>
+                        <input name="campaign" id="f_campaign" value="${esc(fd.campaign)}" ${isCleared ? '' : 'disabled'} />
+                      </div>
+                      <div class="field">
+                        <label>Transfer Line</label>
+                        <input name="transfer_line" id="f_transfer_line" value="${esc(fd.transfer_line)}" ${isCleared ? '' : 'disabled'} />
+                      </div>
+                    </div>
+
+                    <!-- PROMINENT CONFIRM CUSTOMER DETAILS ACTION -->
+                    <div class="confirm-details-box">
+                      <button type="button" 
+                        class="btn-confirm-details ${intake.verifiedByAgent ? 'is-confirmed' : ''}" 
+                        id="confirmDetailsBtn" 
+                        onclick="confirmCustomerDetails()"
+                        ${(!fd.first_name || !fd.last_name || !/^\d{5}$/.test(fd.zip) || !fd.agent_name || !fd.agent_id) ? 'disabled' : ''}>
+                        ${intake.verifiedByAgent ? '✓ Customer Details Confirmed & Verified' : 'Confirm Customer Details'}
+                      </button>
+                      <div class="confirm-ack-text">
+                        ${intake.verifiedByAgent ? `
+                          <span style="color:#6ee7b7">✓ Verified by Agent <b>${esc(fd.agent_id)}</b> at ${new Date(intake.verifiedAt).toLocaleTimeString()}</span>
+                        ` : `
+                          I acknowledge that I am confirming information received directly from the caller during this interaction.
+                        `}
+                      </div>
+
+                      <!-- Hidden checkbox for backwards test compatibility -->
+                      <input type="checkbox" id="verifyCheck" style="display:none" ${intake.verifiedByAgent ? 'checked' : ''} />
+                    </div>
+
+                    <!-- CONSENT ATTESTATION BUTTON TILE -->
+                    <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06)">
+                      <button type="button" 
+                        class="btn-consent-attestation ${fd.consent_attested ? 'is-attested' : ''}" 
+                        id="consentBtn" 
+                        onclick="toggleConsentAttestation()"
+                        ${isCleared ? '' : 'disabled'}
+                        aria-pressed="${fd.consent_attested ? 'true' : 'false'}">
+                        <div class="consent-content">
+                          <span class="consent-title">
+                            Consent Attestation
+                            ${fd.consent_attested ? '<span class="badge" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);font-size:9.5px;padding:1px 6px">Confirmed</span>' : ''}
+                          </span>
+                          <span class="consent-desc">Customer provided affirmative verbal consent for Medicare plan review.</span>
+                        </div>
+                        <span class="consent-indicator" aria-hidden="true">${fd.consent_attested ? '✓' : '+'}</span>
+                      </button>
+
+                      <!-- Checkbox for backwards compatibility and direct form event binding -->
+                      <input type="checkbox" id="consentCheck" style="display:none" ${fd.consent_attested ? 'checked' : ''} />
+                    </div>
+                  </form>
+                </div>
               </div>
             </div>
           ` : ''}
@@ -937,7 +1093,109 @@ function isAddressInconsistent() {
   return addrSources.size > 1;
 }
 
+function pushSelectionHistory() {
+  if (!intake.selectionHistory) intake.selectionHistory = [];
+  intake.selectionHistory.push({
+    formData: { ...intake.formData },
+    fieldOrigins: { ...intake.fieldOrigins },
+    fieldProvenance: JSON.parse(JSON.stringify(intake.fieldProvenance || {})),
+    selectedCandidateId: intake.selectedCandidateId,
+    selectedAddressId: intake.selectedAddressId,
+    verifiedByAgent: intake.verifiedByAgent,
+    verifiedAt: intake.verifiedAt
+  });
+  if (intake.selectionHistory.length > 20) intake.selectionHistory.shift();
+}
+
+function undoSelection() {
+  if (!intake.selectionHistory || intake.selectionHistory.length === 0) {
+    toast('No previous selection to undo.');
+    return;
+  }
+  const prev = intake.selectionHistory.pop();
+  intake.formData = { ...prev.formData };
+  intake.fieldOrigins = { ...prev.fieldOrigins };
+  intake.fieldProvenance = { ...prev.fieldProvenance };
+  intake.selectedCandidateId = prev.selectedCandidateId;
+  intake.selectedAddressId = prev.selectedAddressId;
+  intake.verifiedByAgent = prev.verifiedByAgent;
+  intake.verifiedAt = prev.verifiedAt;
+
+  updateSubmitButtonState();
+  render();
+  toast('Reverted last field selection.');
+}
+
+function clearIndividualField(fieldName) {
+  pushSelectionHistory();
+  intake.formData[fieldName] = '';
+  delete intake.fieldOrigins[fieldName];
+  delete intake.fieldProvenance[fieldName];
+  delete intake.editedFields[fieldName];
+
+  invalidateVerification(`Cleared field "${fieldName.replace('_', ' ')}"`);
+  updateSubmitButtonState();
+  render();
+  highlightFieldUpdate(fieldName);
+  toast(`Cleared ${fieldName.replace('_', ' ')}.`);
+}
+
+function clearAllSelections() {
+  if (!confirm('Are you sure you want to clear all selected customer information?')) return;
+  pushSelectionHistory();
+
+  intake.selectedCandidateId = null;
+  intake.selectedAddressId = null;
+  invalidateVerification('Cleared all customer selections');
+
+  const preservedFields = ['agent_name', 'agent_id', 'campaign', 'transfer_line', 'call_reference'];
+  const resetData = {};
+  for (const f of preservedFields) resetData[f] = intake.formData[f] || '';
+  resetData.consent_attested = intake.formData.consent_attested || false;
+
+  intake.formData = {
+    first_name: '',
+    last_name: '',
+    age: '',
+    email: '',
+    address: '',
+    city: '',
+    state: '',
+    zip: '',
+    ...resetData
+  };
+  intake.fieldOrigins = {};
+  intake.fieldProvenance = {};
+  intake.editedFields = {};
+  intake.manualCorrections = {};
+
+  updateSubmitButtonState();
+  render();
+  toast('Cleared all customer details.');
+}
+
+function highlightFieldUpdate(fieldName) {
+  setTimeout(() => {
+    const el = $(`#f_${fieldName}`);
+    if (el) {
+      el.classList.add('highlight-update');
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      setTimeout(() => el.classList.remove('highlight-update'), 1200);
+    }
+  }, 50);
+}
+
+function invalidateVerification(reason = '') {
+  if (intake.verifiedByAgent) {
+    intake.verifiedByAgent = false;
+    intake.verifiedAt = null;
+    toast(`Verification reset: ${reason || 'Customer details modified.'}`);
+  }
+}
+
 function selectIndividualField(fieldName, value, candidateId, addressId = null) {
+  pushSelectionHistory();
+
   intake.formData[fieldName] = value;
   intake.fieldOrigins[fieldName] = addressId ? 'SELECTED' : 'RETRIEVED';
   intake.fieldProvenance[fieldName] = {
@@ -950,12 +1208,10 @@ function selectIndividualField(fieldName, value, candidateId, addressId = null) 
     timestamp: new Date().toISOString()
   };
 
-  // If selecting individual field, reset verifiedByAgent to require fresh confirmation
-  intake.verifiedByAgent = false;
-  intake.verifiedAt = null;
-
+  invalidateVerification(`Modified ${fieldName.replace('_', ' ')}`);
   updateSubmitButtonState();
   render();
+  highlightFieldUpdate(fieldName);
   toast(`Selected ${fieldName.replace('_', ' ')}: "${value}"`);
 }
 
@@ -963,9 +1219,9 @@ function selectAllFromRecord(candidateId) {
   const cand = intake.candidates.find(c => c.candidate_id === candidateId);
   if (!cand) return;
 
+  pushSelectionHistory();
   intake.selectedCandidateId = candidateId;
-  intake.verifiedByAgent = false;
-  intake.verifiedAt = null;
+  invalidateVerification(`Switched to Record ${candidateId}`);
 
   intake.formData.first_name = cand.first_name || '';
   intake.formData.last_name = cand.last_name || '';
@@ -990,12 +1246,31 @@ function selectAllFromRecord(candidateId) {
 
   if (Array.isArray(cand.addresses) && cand.addresses.length > 0) {
     const primary = cand.addresses.find(a => a.is_primary) || cand.addresses[0];
-    selectEntireAddress(candidateId, primary.address_id);
-  } else {
-    updateSubmitButtonState();
-    render();
+    const addr = primary;
+    intake.selectedAddressId = addr.address_id;
+    intake.formData.address = addr.street || '';
+    intake.formData.city = addr.city || '';
+    intake.formData.state = addr.state || '';
+    intake.formData.zip = addr.zip || '';
+
+    const addrFields = { address: addr.street, city: addr.city, state: addr.state, zip: addr.zip };
+    for (const [f, v] of Object.entries(addrFields)) {
+      intake.fieldOrigins[f] = 'SELECTED';
+      intake.fieldProvenance[f] = {
+        field: f,
+        value: String(v || ''),
+        original_value: String(v || ''),
+        source_candidate_id: candidateId,
+        source_address_id: addr.address_id,
+        selection_method: 'ALL_ADDRESS',
+        timestamp: new Date().toISOString()
+      };
+    }
   }
 
+  updateSubmitButtonState();
+  render();
+  highlightFieldUpdate('first_name');
   toast(`Populated all available fields from Record ${candidateId}`);
 }
 
@@ -1006,7 +1281,10 @@ function selectEntireAddress(candidateId, addressId) {
   const addr = (cand.addresses || []).find(a => a.address_id === addressId);
   if (!addr) return;
 
+  pushSelectionHistory();
   intake.selectedAddressId = addressId;
+  invalidateVerification(`Updated address`);
+
   intake.formData.address = addr.street || '';
   intake.formData.city = addr.city || '';
   intake.formData.state = addr.state || '';
@@ -1028,6 +1306,7 @@ function selectEntireAddress(candidateId, addressId) {
 
   updateSubmitButtonState();
   render();
+  highlightFieldUpdate('address');
   toast(`Selected complete address: ${addr.street}, ${addr.city}`);
 }
 
@@ -1039,9 +1318,53 @@ function selectCandidateAddress(candidateId, addressId) {
   selectEntireAddress(candidateId, addressId);
 }
 
-function toggleExpandAddresses(candidateId) {
-  intake.expandedAddresses[candidateId] = !intake.expandedAddresses[candidateId];
+function toggleExpandAddresses(candidateId, addressId = null) {
+  const key = addressId ? `${candidateId}_${addressId}` : candidateId;
+  intake.expandedAddresses[key] = intake.expandedAddresses[key] === false ? true : false;
   render();
+}
+
+function confirmCustomerDetails() {
+  const fd = intake.formData;
+  if (!fd.first_name || !fd.last_name) {
+    toast('Cannot confirm: First and last name are required.');
+    return;
+  }
+  if (!/^\d{5}$/.test(String(fd.zip || ''))) {
+    toast('Cannot confirm: Valid 5-digit ZIP code is required.');
+    return;
+  }
+  if (!fd.agent_name || !fd.agent_id) {
+    toast('Cannot confirm: Agent name and Agent ID are required.');
+    return;
+  }
+
+  intake.verifiedByAgent = true;
+  intake.verifiedAt = new Date().toISOString();
+  intake.lastConfirmedData = JSON.stringify({
+    first_name: fd.first_name,
+    last_name: fd.last_name,
+    age: fd.age,
+    address: fd.address,
+    city: fd.city,
+    state: fd.state,
+    zip: fd.zip
+  });
+
+  updateSubmitButtonState();
+  render();
+  toast(`✓ Customer details verified and confirmed by ${fd.agent_name} (${fd.agent_id})`);
+}
+
+function toggleConsentAttestation() {
+  intake.formData.consent_attested = !intake.formData.consent_attested;
+  updateSubmitButtonState();
+  render();
+  if (intake.formData.consent_attested) {
+    toast('✓ Affirmative customer consent attested.');
+  } else {
+    toast('Consent attestation removed.');
+  }
 }
 
 function markFieldUnavailable(field) {
@@ -1411,6 +1734,9 @@ function bindIntakeEvents() {
         intake.candidates = [];
         intake.selectedCandidateId = null;
         intake.selectedAddressId = null;
+        intake.expandedAddresses = {};
+        intake.selectionHistory = [];
+        intake.lastConfirmedData = null;
         intake.isPartial = false;
         intake.verifiedByAgent = false;
         intake.verifiedAt = null;
@@ -1455,6 +1781,27 @@ function bindIntakeEvents() {
               corrected: e.target.value
             };
           }
+
+          // Changing a critical identity or address field after verification invalidates that confirmation
+          const criticalFields = ['first_name', 'last_name', 'age', 'address', 'city', 'state', 'zip'];
+          if (criticalFields.includes(name) && intake.verifiedByAgent) {
+            intake.verifiedByAgent = false;
+            intake.verifiedAt = null;
+            const verifyCheckEl = $('#verifyCheck');
+            if (verifyCheckEl) verifyCheckEl.checked = false;
+            const confirmBtn = $('#confirmDetailsBtn');
+            if (confirmBtn) {
+              confirmBtn.classList.remove('is-confirmed');
+              confirmBtn.textContent = 'Confirm Customer Details';
+            }
+            const pillEl = $('.verification-status-pill');
+            if (pillEl) {
+              pillEl.className = 'verification-status-pill unverified';
+              pillEl.textContent = '◷ UNVERIFIED';
+            }
+            toast(`Verification invalidated: Field "${name.replace('_', ' ')}" was manually edited.`);
+          }
+
           updateSubmitButtonState();
         }
       });
@@ -1784,6 +2131,11 @@ window.selectCandidateAddress = selectCandidateAddress;
 window.selectAllFromRecord = selectAllFromRecord;
 window.selectEntireAddress = selectEntireAddress;
 window.selectIndividualField = selectIndividualField;
+window.clearIndividualField = clearIndividualField;
+window.clearAllSelections = clearAllSelections;
+window.undoSelection = undoSelection;
+window.confirmCustomerDetails = confirmCustomerDetails;
+window.toggleConsentAttestation = toggleConsentAttestation;
 window.toggleExpandAddresses = toggleExpandAddresses;
 window.markFieldUnavailable = markFieldUnavailable;
 window.resetIntake = resetIntake;

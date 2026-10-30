@@ -1591,9 +1591,10 @@ td strong {
 /* Two-column layout */
 .modern-lookup-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 55fr 45fr;
   gap: 20px;
   margin-top: 14px;
+  align-items: start;
 }
 
 @media(max-width: 1080px) {
@@ -1602,12 +1603,24 @@ td strong {
   }
 }
 
+/* Sticky Final Customer Panel */
+.final-customer-panel {
+  position: sticky;
+  top: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Candidate Card Workspace */
 .candidate-card-v2 {
   background: var(--bg-card-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 14px 16px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   transition: all 0.2s ease;
 }
 
@@ -1615,21 +1628,411 @@ td strong {
   border-color: var(--border-medium);
 }
 
-.candidate-fields-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-  margin-top: 8px;
-  font-size: 12px;
+.candidate-card-v2.candidate-active {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.1);
 }
 
-.address-box-v2 {
+.candidate-header-v2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.candidate-badge-tag {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(37, 99, 235, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(37, 99, 235, 0.4);
+  font-weight: 700;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* Field Selection Tile Buttons (Min 40-44px high) */
+.field-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.field-tile-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  user-select: none;
+}
+
+.field-tile-btn:hover {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.12);
+  transform: translateY(-1px);
+}
+
+.field-tile-btn:focus-visible {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+}
+
+.field-tile-btn.selected-val,
+.field-tile-btn.tile-selected {
+  background: rgba(37, 99, 235, 0.22);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px #3b82f6, 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.field-tile-btn .tile-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-right: 6px;
+}
+
+.field-tile-btn .tile-label {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+}
+
+.field-tile-btn .tile-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.field-tile-btn .tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.field-tile-btn:hover .tile-icon {
+  background: rgba(59, 130, 246, 0.3);
+  color: #93c5fd;
+}
+
+.field-tile-btn.selected-val .tile-icon,
+.field-tile-btn.tile-selected .tile-icon {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* Address Collapsible Box */
+.address-collapsible-card {
   background: var(--bg-card-subtle);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 8px 12px;
   margin-top: 8px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.address-collapsible-card.active-addr {
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.address-collapsible-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid transparent;
+}
+
+.address-collapsible-card.expanded .address-collapsible-header {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.address-collapsible-body {
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+/* Selection Toolbar */
+.selection-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-size: 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.btn-toolbar:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-white);
+  border-color: var(--border-medium);
+}
+
+.btn-toolbar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-toolbar.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* Final Customer Panel Form Groups */
+.form-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin: 14px 0 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 4px;
+}
+
+.input-field-wrap {
+  position: relative;
+}
+
+.input-field-wrap input {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.input-field-wrap input.highlight-update {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.4) !important;
+  background-color: rgba(37, 99, 235, 0.1) !important;
+}
+
+.field-action-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  line-height: 1;
+}
+
+.field-action-clear:hover {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Confirm Customer Details Action */
+.confirm-details-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.08), rgba(15, 23, 42, 0.5));
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  border-radius: var(--radius-sm);
+}
+
+.btn-confirm-details {
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #2563eb;
+  border: 1px solid #3b82f6;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3);
+}
+
+.btn-confirm-details:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #60a5fa;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+
+.btn-confirm-details:disabled {
+  opacity: 0.45;
+  background: #1e293b;
+  border-color: #334155;
+  color: #64748b;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-confirm-details.is-confirmed {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+.confirm-ack-text {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-top: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+  opacity: 0.01;
+}
+
+/* Consent Attestation Button Tile */
+.btn-consent-attestation {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.btn-consent-attestation:hover:not(:disabled) {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+  transform: translateY(-1px);
+}
+
+.btn-consent-attestation:focus-visible {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+}
+
+.btn-consent-attestation:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-consent-attestation.is-attested {
+  background: rgba(37, 99, 235, 0.16);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px #3b82f6, 0 2px 10px rgba(37, 99, 235, 0.2);
+}
+
+.btn-consent-attestation .consent-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.btn-consent-attestation .consent-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-consent-attestation .consent-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.btn-consent-attestation .consent-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-consent-attestation:hover:not(:disabled) .consent-indicator {
+  border-color: #3b82f6;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.btn-consent-attestation.is-attested .consent-indicator {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.5);
 }
 
 /* Candidate Matches Area */
@@ -1927,14 +2330,20 @@ footer {
 }
 
 @media(max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+  }
   .shell {
     display: block;
+    max-width: 100vw;
+    overflow-x: hidden;
   }
   .sidebar {
     position: static;
     width: 100%;
     height: auto;
     padding: 12px;
+    box-sizing: border-box;
   }
   .brand {
     padding: 0 0 10px;
@@ -1946,6 +2355,7 @@ footer {
     display: flex;
     flex-direction: row;
     overflow-x: auto;
+    max-width: 100%;
   }
   nav button, .nav-portal-link {
     flex: 0 0 auto;
@@ -1954,14 +2364,48 @@ footer {
     font-size: 11px;
     padding: 6px 10px;
   }
+  .main {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  .topbar {
+    padding: 0 12px;
+    box-sizing: border-box;
+    max-width: 100vw;
+  }
+  .topbar-left {
+    max-width: 70%;
+  }
+  .top-search-wrap {
+    display: none;
+  }
   .content {
-    padding: 16px 12px;
+    padding: 14px 10px;
+    box-sizing: border-box;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  .modern-lookup-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .final-customer-panel {
+    position: static;
   }
   .metrics, .service-list, .screening-grid, .destination-preview-grid, .results-grid {
     grid-template-columns: 1fr;
   }
   .grid-form {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+  }
+  .grid-form .field {
+    grid-column: span 1 !important;
+  }
+  .field-tiles-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .address-collapsible-body {
+    grid-template-columns: 1fr 1fr;
   }
   .highlight-panel {
     flex-direction: column;
