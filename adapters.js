@@ -16,10 +16,20 @@ function toCanonicalLead(input, screening) {
     screening_id: screening.id,
     phone: screening.phone,
     phone_masked: screening.phone_masked,
+    candidate_id: input.candidate_id || null,
+    address_id: input.address_id || null,
+    verification: {
+      verified_by_agent: Boolean(input.verified_by_agent),
+      verified_at: input.verified_at || new Date().toISOString(),
+      agent_identity: String(input.agent_name || '').trim(),
+      manual_corrections: input.manual_corrections || {},
+      field_origins: input.field_origins || {}
+    },
     customer: {
       first_name: String(input.first_name || '').trim(),
       last_name: String(input.last_name || '').trim(),
       full_name: `${String(input.first_name || '').trim()} ${String(input.last_name || '').trim()}`.trim(),
+      age: input.age !== undefined && input.age !== '' ? Number(input.age) : null,
       email: String(input.email || '').trim(),
       address: String(input.address || '').trim(),
       city: String(input.city || '').trim(),
@@ -174,7 +184,7 @@ function mapToPortalDelta(canonical) {
         dnc_flags: canonical.compliance.flags,
         attestation_confirmed: canonical.compliance.consent_attested
       },
-      archived_at: canonical.metadata.created_at
+      archived_at: (canonical.metadata && canonical.metadata.created_at) || (canonical.meta && canonical.meta.created_at) || new Date().toISOString()
     }
   };
 }
