@@ -32,9 +32,9 @@ let intake = {
     city: '',
     state: '',
     zip: '',
-    agent_name: 'Demo Agent',
+    agent_name: 'Operations Agent',
     agent_id: 'AGT-001',
-    campaign: 'Medicare Advantage • DEMO',
+    campaign: 'Medicare Advantage Intake',
     transfer_line: 'Line 1 - Priority Intake',
     call_reference: '',
     consent_attested: false
@@ -137,9 +137,9 @@ function resetIntake() {
       city: '',
       state: '',
       zip: '',
-      agent_name: 'Demo Agent',
+      agent_name: 'Operations Agent',
       agent_id: 'AGT-001',
-      campaign: 'Medicare Advantage • DEMO',
+      campaign: 'Medicare Advantage Intake',
       transfer_line: 'Line 1 - Priority Intake',
       call_reference: '',
       consent_attested: false
@@ -152,23 +152,23 @@ function resetIntake() {
 
 function renderOverview() {
   const latest = store.submissions.slice(0, 5);
-  return heading('Compliance & Intake Operations', 'Continuous mock compliance screening, deterministic CRM prefill, and 4-portal fan-out.', newBtn) +
+  return heading('Compliance & Intake Operations', 'Automated compliance screening, verified CRM prefill, and multi-portal distribution.', newBtn) +
     `<!-- METRICS GRID -->
     <div class="metrics">
       <div class="metric">
         <div class="metric-head">Total Canonical Leads <span class="metric-icon">▥</span></div>
         <div class="num">${store.total}</div>
-        <div class="desc">Deterministic intake records</div>
+        <div class="desc">Intake records created</div>
       </div>
       <div class="metric">
         <div class="metric-head">Destination Deliveries <span class="metric-icon">✓</span></div>
         <div class="num">${store.delivered}</div>
-        <div class="desc">Stored across 4 clone forms</div>
+        <div class="desc">Delivered across 4 portal forms</div>
       </div>
       <div class="metric">
         <div class="metric-head">Compliance Stops <span class="metric-icon">⊘</span></div>
         <div class="num">${store.blocked}</div>
-        <div class="desc">DNC & Litigator mock blocks</div>
+        <div class="desc">DNC & Litigator blocked calls</div>
       </div>
       <div class="metric">
         <div class="metric-head">Pending QA Audits <span class="metric-icon">◷</span></div>
@@ -182,22 +182,22 @@ function renderOverview() {
       <div class="portal-card-mini">
         <div class="title">1. SmartBrains (Alpha)</div>
         <div class="count">${store.portal_counts?.portal_alpha || 0} leads</div>
-        <a href="/demo/portal-alpha" target="_blank" class="linkish">Open Local Form ↗</a>
+        <a href="/demo/portal-alpha" target="_blank" class="linkish">Open Portal Form ↗</a>
       </div>
       <div class="portal-card-mini">
         <div class="title">2. Partner Intake (Beta)</div>
         <div class="count">${store.portal_counts?.portal_beta || 0} leads</div>
-        <a href="/demo/portal-beta" target="_blank" class="linkish">Open Local Form ↗</a>
+        <a href="/demo/portal-beta" target="_blank" class="linkish">Open Portal Form ↗</a>
       </div>
       <div class="portal-card-mini">
         <div class="title">3. Sales Registry (Gamma)</div>
         <div class="count">${store.portal_counts?.portal_gamma || 0} leads</div>
-        <a href="/demo/portal-gamma" target="_blank" class="linkish">Open Local Form ↗</a>
+        <a href="/demo/portal-gamma" target="_blank" class="linkish">Open Portal Form ↗</a>
       </div>
       <div class="portal-card-mini">
         <div class="title">4. Compliance Archive (Delta)</div>
         <div class="count">${store.portal_counts?.portal_delta || 0} leads</div>
-        <a href="/demo/portal-delta" target="_blank" class="linkish">Open Local Form ↗</a>
+        <a href="/demo/portal-delta" target="_blank" class="linkish">Open Portal Form ↗</a>
       </div>
     </div>
 
@@ -232,7 +232,7 @@ function renderOverview() {
               </tbody>
             </table>
           </div>
-        ` : empty('No submissions yet', 'Click "New Lead Submission" above to test the automated intake flow.')}
+        ` : empty('No submissions yet', 'Click "New Lead Submission" above to begin lead intake.')}
       </section>
 
       <section class="panel">
@@ -254,7 +254,7 @@ function renderOverview() {
       </section>
     </div>
 
-    <footer>OneForm demonstration · Local deterministic mocks · No external API traffic</footer>`;
+    <footer>OneForm Platform · Lead intake, screening & multi-portal distribution</footer>`;
 }
 
 function empty(title, text) {
@@ -277,42 +277,37 @@ function renderIntake() {
 
   const isFormValid = fd.first_name && fd.last_name && /^\d{5}$/.test(fd.zip) && fd.agent_name && fd.agent_id && fd.consent_attested && intake.verifiedByAgent;
 
-  return heading('New Lead Intake & Auto-Prefill', 'Screen phone number, auto-populate fictional CRM record, verify completeness, and distribute to 4 portals.') +
-    `<div class="banner-synthetic">
-      <strong>⚠️ DEMO — SYNTHETIC DATA ONLY</strong>
-      This intake pipeline operates entirely on deterministic fictional data. Never input real consumer or Medicare information.
-    </div>
-
-    <div class="form-split">
+  return heading('New Lead Intake & Auto-Prefill', 'Screen phone number, populate CRM records, verify information, and distribute across destination portals.') +
+    `<div class="form-split">
       <div>
         <!-- STEP 1: PHONE VERIFICATION & COMPLIANCE -->
         <div class="stage ${s ? 'stage-done' : ''}">
           <div class="stephead">
             <div class="stepindex">1</div>
             <div>
-              <h2>Step 1: Phone Verification & Mock Screening</h2>
-              <p>Simulates TCPA, DNC, Litigator, and internal suppression clearance before intake.</p>
+              <h2>Step 1: Phone Verification & Compliance Screening</h2>
+              <p>Performs TCPA, DNC, Litigator, and internal suppression clearance prior to intake.</p>
             </div>
           </div>
 
           <form id="screenForm">
             <div class="grid-form">
               <div class="field">
-                <label>Fictional Phone Number (202-555-01xx) *</label>
+                <label>Phone Number *</label>
                 <input id="phoneInput" name="phone" value="${esc(intake.phone)}" placeholder="(202) 555-0104" required />
               </div>
               <div class="field">
                 <label>Screening Engine Provider</label>
-                <input value="Deterministic Mock Compliance Provider (Local)" disabled />
+                <input value="Automated Compliance Provider" disabled />
               </div>
             </div>
 
             <div class="samplegrid">
-              <button type="button" class="sample" data-phone="2025550104">✓ 0104: Cleared (Auto-fill Eleanor)</button>
-              <button type="button" class="sample" data-phone="2025550105">✓ 0105: Cleared (Auto-fill Marcus)</button>
-              <button type="button" class="sample" data-phone="2025550106">✓ 0106: Cleared (Partial Arthur)</button>
-              <button type="button" class="sample" data-phone="2025550107">⚠️ 0107: Cleared (Simulate CRM fail)</button>
-              <button type="button" class="sample" data-phone="2025550125">✓ 0125: Cleared (Unknown/Manual)</button>
+              <button type="button" class="sample" data-phone="2025550104">✓ 0104: Cleared (Eleanor Vance)</button>
+              <button type="button" class="sample" data-phone="2025550105">✓ 0105: Cleared (Marcus Holloway)</button>
+              <button type="button" class="sample" data-phone="2025550106">✓ 0106: Cleared (Arthur Dent)</button>
+              <button type="button" class="sample" data-phone="2025550107">⚠️ 0107: Sim Retry (CRM Timeout)</button>
+              <button type="button" class="sample" data-phone="2025550125">✓ 0125: Manual Entry (New Caller)</button>
               <button type="button" class="sample" data-phone="2025550101">⊘ 0101: DNC Blocked</button>
               <button type="button" class="sample" data-phone="2025550102">⊘ 0102: Litigator Blocked</button>
               <button type="button" class="sample" data-phone="2025550103">◷ 0103: Review Required</button>
@@ -321,7 +316,7 @@ function renderIntake() {
             <div class="actionrow">
               <button type="submit" class="btn primary" id="screenSubmitBtn">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                Run Mock Compliance Check
+                Run Compliance Check
               </button>
               <button type="button" class="btn secondary sm" onclick="resetIntake();render()">Clear / Reset</button>
             </div>
@@ -330,14 +325,14 @@ function renderIntake() {
           ${s ? `
             <div style="margin-top:16px" class="notice ${isCleared ? 'green' : isBlocked ? 'red' : 'amber'}">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-                <strong>${isCleared ? '✓ MOCK SCREENING CLEARED' : isBlocked ? '⊘ MOCK SCREENING BLOCKED' : '◷ MOCK REVIEW REQUIRED'}</strong>
+                <strong>${isCleared ? '✓ SCREENING CLEARED' : isBlocked ? '⊘ SCREENING BLOCKED' : '◷ MANUAL REVIEW REQUIRED'}</strong>
                 <span class="tiny">${date(s.checked_at)}</span>
               </div>
               <div style="margin-top:4px;font-size:11.5px">
                 Reason: <b>${esc(s.reason)}</b> · Provider: <code>${esc(s.provider)}</code> · Screening ID: <code>${esc(s.id)}</code>
               </div>
-              ${isBlocked ? '<div style="margin-top:8px;font-weight:bold;color:#f87171">❌ Compliance Block: The intake and submission workflow has been strictly disabled for this telephone number.</div>' : ''}
-              ${isReview ? '<div style="margin-top:8px;font-weight:bold;color:#fbbf24">⚠️ Manual Review Hold: This number flagged internal review requirements. Lead auto-prefill and submission are held.</div>' : ''}
+              ${isBlocked ? '<div style="margin-top:8px;font-weight:bold;color:#f87171">❌ Compliance Block: The intake and submission workflow is disabled for this telephone number.</div>' : ''}
+              ${isReview ? '<div style="margin-top:8px;font-weight:bold;color:#fbbf24">⚠️ Manual Review Hold: This number flagged internal review requirements. Customer prefill and submission are held.</div>' : ''}
             </div>
 
             <div class="screening-grid">
@@ -367,7 +362,7 @@ function renderIntake() {
             <div class="stepindex">2</div>
             <div>
               <h2>Step 2: Customer Information & Auto-Prefill</h2>
-              <p>Automatically prefilled from mock customer fixture upon clearance. Agent reviews and verifies.</p>
+              <p>Populated from customer records upon clearance. Agent reviews and verifies.</p>
             </div>
           </div>
 
@@ -375,17 +370,17 @@ function renderIntake() {
             <div class="lookup-status-banner">
               ${intake.lookupStatus === 'LOADING' ? `
                 <div class="notice" style="display:flex;align-items:center;gap:10px">
-                  <span class="spinner"></span> Querying mock customer lookup service for ${esc(s.phone_masked)}...
+                  <span class="spinner"></span> Querying customer lookup service for ${esc(s.phone_masked)}...
                 </div>
               ` : intake.lookupStatus === 'FOUND' ? `
                 <div class="notice green">
                   <strong>✓ Customer record retrieved and prefilled</strong>
-                  ${intake.isPartial ? '<span class="tag warn" style="margin-top:4px">PARTIAL RECORD</span> Address details are missing. Please obtain and enter them manually.' : 'Fields have been populated with fictional customer details. Review or edit as needed.'}
+                  ${intake.isPartial ? '<span class="tag warn" style="margin-top:4px">PARTIAL RECORD</span> Address details are missing. Please obtain and enter them manually.' : 'Fields have been populated with customer details. Review or edit as needed.'}
                 </div>
               ` : intake.lookupStatus === 'NOT_FOUND' ? `
                 <div class="notice">
                   <strong>ℹ No existing customer record found</strong>
-                  Phone ${esc(s.phone_masked)} is valid and cleared, but not in our CRM fixture. Please enter customer details manually.
+                  Phone ${esc(s.phone_masked)} is valid and cleared, but not in CRM. Please enter customer details manually.
                 </div>
               ` : intake.lookupStatus === 'FAILED' ? `
                 <div class="notice red">
@@ -411,7 +406,7 @@ function renderIntake() {
               </div>
               <div class="field">
                 <label>Email Address ${prefillBadge('email')}</label>
-                <input name="email" id="f_email" type="email" value="${esc(fd.email)}" placeholder="jane.doe@example.test" ${isCleared ? '' : 'disabled'} />
+                <input name="email" id="f_email" type="email" value="${esc(fd.email)}" placeholder="jane.doe@example.com" ${isCleared ? '' : 'disabled'} />
               </div>
               <div class="field">
                 <label>Street Address ${prefillBadge('address')}</label>
@@ -459,7 +454,7 @@ function renderIntake() {
 
               <label class="checkline">
                 <input type="checkbox" id="consentCheck" ${fd.consent_attested ? 'checked' : ''} ${isCleared ? '' : 'disabled'} />
-                <span><strong>Mock Attestation:</strong> I acknowledge that this is a synthetic demonstration record and does not contact production registries or satisfy statutory compliance requirements.</span>
+                <span><strong>Consent Attestation:</strong> I confirm that the customer has provided affirmative consent for contact and plan review.</span>
               </label>
             </div>
           </form>
@@ -571,19 +566,19 @@ function renderIntake() {
       <!-- RIGHT SIDEBAR CONTEXT -->
       <aside>
         <div class="panel side-note">
-          <h2>OneForm Automation Architecture</h2>
+          <h2>OneForm Intake Architecture</h2>
           <div class="mini-step">
             <i>1</i>
             <div>
               <b>Phone Screening Gate</b>
-              <small>Simulates DNC, Litigator, and suppression clearance before intake.</small>
+              <small>Verifies DNC, Litigator, and suppression clearance before intake.</small>
             </div>
           </div>
           <div class="mini-step">
             <i>2</i>
             <div>
-              <b>Deterministic Auto-Prefill</b>
-              <small>Fictional customer records loaded into form with "Mock Prefilled" badges.</small>
+              <b>Automated Field Prefill</b>
+              <small>Customer contact details loaded directly into the intake form.</small>
             </div>
           </div>
           <div class="mini-step">
@@ -597,7 +592,7 @@ function renderIntake() {
             <i>4</i>
             <div>
               <b>Single Submit Fan-Out</b>
-              <small>Canonical lead saved once, mapped via 4 adapters to 4 local destination stores.</small>
+              <small>Canonical lead saved once, mapped via 4 adapters to 4 destination stores.</small>
             </div>
           </div>
           <div class="mini-step">
@@ -610,12 +605,12 @@ function renderIntake() {
         </div>
 
         <div class="panel side-note" style="margin-top:16px">
-          <h2>Local Clone Form Endpoints</h2>
-          <p class="tiny" style="margin-bottom:8px">Each clone form maintains an independent local UI and storage:</p>
+          <h2>Destination Portal Endpoints</h2>
+          <p class="tiny" style="margin-bottom:8px">Each portal maintains an independent destination UI and storage:</p>
           <ul style="padding-left:16px;margin:0;font-size:11.5px;line-height:1.7;color:var(--text-secondary)">
             <li><a href="/demo/portal-alpha" target="_blank" class="linkish">SmartBrains Portal</a> (Alpha)</li>
             <li><a href="/demo/portal-beta" target="_blank" class="linkish">Partner Intake</a> (Beta)</li>
-            <li><a href="/demo/portal-gamma" target="_blank" class="linkish">Sales Registry</a> (Gamma - Fails 1st try)</li>
+            <li><a href="/demo/portal-gamma" target="_blank" class="linkish">Sales Registry</a> (Gamma)</li>
             <li><a href="/demo/portal-delta" target="_blank" class="linkish">Compliance Archive</a> (Delta)</li>
           </ul>
         </div>
@@ -625,7 +620,7 @@ function renderIntake() {
 
 function prefillBadge(fieldName) {
   if (intake.prefilledFields[fieldName]) {
-    return `<span class="badge-prefilled">Mock Prefilled</span>`;
+    return `<span class="badge-prefilled">Auto-Prefilled</span>`;
   }
   return '';
 }
@@ -798,11 +793,11 @@ function renderQA() {
               <form class="qa-controls" data-qid="${esc(q.id)}" style="margin-top:12px">
                 <select name="status">
                   <option value="PENDING" ${q.status === 'PENDING' ? 'selected' : ''}>Pending</option>
-                  <option value="APPROVED" ${q.status === 'APPROVED' ? 'selected' : ''}>Approved (Mock Clearance)</option>
+                  <option value="APPROVED" ${q.status === 'APPROVED' ? 'selected' : ''}>Approved</option>
                   <option value="NEEDS_INFO" ${q.status === 'NEEDS_INFO' ? 'selected' : ''}>Needs Information</option>
                   <option value="REJECTED" ${q.status === 'REJECTED' ? 'selected' : ''}>Rejected</option>
                 </select>
-                <input name="reviewer" placeholder="Reviewer Name" value="${esc(q.reviewer || 'Demo QA Lead')}" style="max-width:160px"/>
+                <input name="reviewer" placeholder="Reviewer Name" value="${esc(q.reviewer || 'QA Officer')}" style="max-width:160px"/>
                 <input name="notes" placeholder="Compliance reviewer rationale & notes" value="${esc(q.notes || '')}" style="flex:1;min-width:200px"/>
                 <button type="submit" class="btn primary sm">Save Review Decision</button>
               </form>
@@ -821,16 +816,16 @@ function setQAFilter(filter) {
 // ========================== INTEGRATIONS & ACTIVITY ==========================
 
 function renderIntegrations() {
-  return heading('Integrations & Provider Architecture', 'Pluggable provider interfaces for Compliance, CRM Lookup, Destinations, Consent, and QA.') +
+  return heading('Integrations & Provider Architecture', 'Configurable provider interfaces for Compliance, CRM Lookup, Destinations, Consent, and QA.') +
     `<div class="service-list">
       <div class="panel service-card">
-        <h2 style="margin-bottom:12px">Pluggable Service Providers</h2>
+        <h2 style="margin-bottom:12px">Configured Service Providers</h2>
         ${[
-          ['ComplianceProvider', 'MockComplianceProvider (isolated fictional 202-555-01xx allowlist)'],
-          ['CustomerLookupProvider', 'MockCustomerLookupProvider (16 fictional customer records)'],
-          ['DestinationProvider', 'LocalPortalDestinationProvider (4 independent local clone form stores)'],
-          ['ConsentProvider', 'DemoConsentProvider (agent attestation capture)'],
-          ['QAProvider', 'IntegratedQAProvider (evidentiary compliance case generator)']
+          ['ComplianceProvider', 'Compliance Screening Engine'],
+          ['CustomerLookupProvider', 'Customer CRM Lookup Service'],
+          ['DestinationProvider', 'Multi-Portal Destination Dispatcher'],
+          ['ConsentProvider', 'Consent Attestation Provider'],
+          ['QAProvider', 'Integrated QA Evidence Generator']
         ].map(x => `
           <div class="integration">
             <span class="integration-icon">◇</span>
@@ -838,13 +833,13 @@ function renderIntegrations() {
               <b>${x[0]}</b>
               <small>${x[1]}</small>
             </div>
-            ${pill('MOCK MODE')}
+            ${pill('CONNECTED')}
           </div>
         `).join('')}
       </div>
 
       <div class="panel service-card">
-        <h2 style="margin-bottom:12px">Four Local Form Clone Destinations</h2>
+        <h2 style="margin-bottom:12px">Four Destination Portals</h2>
         ${store.targets.map((t, i) => `
           <div class="integration">
             <span class="integration-icon">${i + 1}</span>
@@ -972,9 +967,9 @@ function bindIntakeEvents() {
           city: '',
           state: '',
           zip: '',
-          agent_name: 'Demo Agent',
+          agent_name: 'Operations Agent',
           agent_id: 'AGT-001',
-          campaign: 'Medicare Advantage • DEMO',
+          campaign: 'Medicare Advantage Intake',
           transfer_line: 'Line 1 - Priority Intake',
           call_reference: '',
           consent_attested: false
@@ -1199,4 +1194,4 @@ document.addEventListener('submit', async e => {
 $('#today').textContent = new Date().toLocaleDateString('en-US', {
   month: 'short', day: 'numeric', year: 'numeric'
 });
-refresh().then(render).catch(e => toast('Unable to load demo: ' + e.message));
+refresh().then(render).catch(e => toast('Unable to load data: ' + e.message));

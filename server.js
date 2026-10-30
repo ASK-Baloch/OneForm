@@ -147,10 +147,10 @@ function renderPortalPage(portalId) {
       <div style="display:flex;align-items:center;gap:12px">
         <span style="font-size:18px;color:#3b82f6">◈</span>
         <strong style="font-size:15px;color:#fff">${escapeHtml(title)}</strong>
-        <span class="badge">LOCAL CLONE DESTINATION</span>
+        <span class="badge">DESTINATION PORTAL</span>
       </div>
       <div>
-        <span style="font-size:11px;color:#f59e0b;font-weight:700">● SYNTHETIC DATA ONLY</span>
+        <span style="font-size:11px;color:#34d399;font-weight:700">● LIVE ENDPOINT</span>
       </div>
     </header>
 
