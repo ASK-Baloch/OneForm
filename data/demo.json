@@ -2,6 +2,118 @@
   "version": 1,
   "screenings": [
     {
+      "id": "b4f8b48d-3f14-45e8-806c-c02b578dd4b2",
+      "phone": "2025550104",
+      "phone_masked": "(***) ***-0104",
+      "result": "CLEARED",
+      "flags": {
+        "dnc": "NO_MATCH",
+        "litigator": "NO_MATCH",
+        "suppression": "NO_MATCH",
+        "consent": "DEMO_NOT_VERIFIED"
+      },
+      "reason": "MOCK_SCREENING_ONLY",
+      "provider": "MOCK — NOT A REAL DNC CHECK",
+      "checked_at": "2026-10-30T20:02:54.831Z",
+      "expires_at": "2026-10-30T20:17:54.831Z"
+    },
+    {
+      "id": "2e4e559d-3a93-4f08-8e9f-643f74bfd4f0",
+      "phone": "2025550104",
+      "phone_masked": "(***) ***-0104",
+      "result": "CLEARED",
+      "flags": {
+        "dnc": "NO_MATCH",
+        "litigator": "NO_MATCH",
+        "suppression": "NO_MATCH",
+        "consent": "DEMO_NOT_VERIFIED"
+      },
+      "reason": "MOCK_SCREENING_ONLY",
+      "provider": "MOCK — NOT A REAL DNC CHECK",
+      "checked_at": "2026-10-30T19:12:53.332Z",
+      "expires_at": "2026-10-30T19:27:53.332Z"
+    },
+    {
+      "id": "045e25a7-00ce-4675-a770-619303468b57",
+      "phone": "2025550104",
+      "phone_masked": "(***) ***-0104",
+      "result": "CLEARED",
+      "flags": {
+        "dnc": "NO_MATCH",
+        "litigator": "NO_MATCH",
+        "suppression": "NO_MATCH",
+        "consent": "DEMO_NOT_VERIFIED"
+      },
+      "reason": "MOCK_SCREENING_ONLY",
+      "provider": "MOCK — NOT A REAL DNC CHECK",
+      "checked_at": "2026-10-30T19:10:15.344Z",
+      "expires_at": "2026-10-30T19:25:15.344Z"
+    },
+    {
+      "id": "571153b9-7bb4-489e-8fa9-4ac73986faec",
+      "phone": "2025550104",
+      "phone_masked": "(***) ***-0104",
+      "result": "CLEARED",
+      "flags": {
+        "dnc": "NO_MATCH",
+        "litigator": "NO_MATCH",
+        "suppression": "NO_MATCH",
+        "consent": "DEMO_NOT_VERIFIED"
+      },
+      "reason": "MOCK_SCREENING_ONLY",
+      "provider": "MOCK — NOT A REAL DNC CHECK",
+      "checked_at": "2026-10-30T17:05:09.088Z",
+      "expires_at": "2026-10-30T17:20:09.088Z"
+    },
+    {
+      "id": "4110ddac-8f0d-4110-9815-7597f74391c5",
+      "phone": "2025550104",
+      "phone_masked": "(***) ***-0104",
+      "result": "CLEARED",
+      "flags": {
+        "dnc": "NO_MATCH",
+        "litigator": "NO_MATCH",
+        "suppression": "NO_MATCH",
+        "consent": "DEMO_NOT_VERIFIED"
+      },
+      "reason": "MOCK_SCREENING_ONLY",
+      "provider": "MOCK — NOT A REAL DNC CHECK",
+      "checked_at": "2026-10-30T16:59:29.842Z",
+      "expires_at": "2026-10-30T17:14:29.842Z"
+    },
+    {
+      "id": "0e12a04c-c543-4081-8db3-44d3f685129f",
+      "phone": "2025550104",
+      "phone_masked": "(***) ***-0104",
+      "result": "CLEARED",
+      "flags": {
+        "dnc": "NO_MATCH",
+        "litigator": "NO_MATCH",
+        "suppression": "NO_MATCH",
+        "consent": "DEMO_NOT_VERIFIED"
+      },
+      "reason": "MOCK_SCREENING_ONLY",
+      "provider": "MOCK — NOT A REAL DNC CHECK",
+      "checked_at": "2026-10-30T16:10:35.154Z",
+      "expires_at": "2026-10-30T16:25:35.154Z"
+    },
+    {
+      "id": "d3396775-e812-4251-b56d-a7436024e8a8",
+      "phone": "2025550104",
+      "phone_masked": "(***) ***-0104",
+      "result": "CLEARED",
+      "flags": {
+        "dnc": "NO_MATCH",
+        "litigator": "NO_MATCH",
+        "suppression": "NO_MATCH",
+        "consent": "DEMO_NOT_VERIFIED"
+      },
+      "reason": "MOCK_SCREENING_ONLY",
+      "provider": "MOCK — NOT A REAL DNC CHECK",
+      "checked_at": "2026-10-30T15:32:22.784Z",
+      "expires_at": "2026-10-30T15:47:22.784Z"
+    },
+    {
       "id": "c6d0bed3-2249-411b-909f-93d7743d9e81",
       "phone": "2025550104",
       "phone_masked": "(***) ***-0104",
@@ -131,6 +243,918 @@
     }
   ],
   "submissions": [
+    {
+      "id": "OF-MVVEHHW4-75FC",
+      "idempotency_key": "9078713b-5989-4b9c-882b-1a21a675ef58",
+      "screening_id": "b4f8b48d-3f14-45e8-806c-c02b578dd4b2",
+      "phone_masked": "(***) ***-0104",
+      "candidate_id": "CND-0104-A",
+      "address_id": "ADDR-0104-A1",
+      "verified_by_agent": true,
+      "verified_at": "2026-10-30T20:03:04.940Z",
+      "manual_corrections": {},
+      "field_origins": {
+        "first_name": "RETRIEVED",
+        "last_name": "RETRIEVED",
+        "age": "RETRIEVED",
+        "email": "RETRIEVED",
+        "address": "SELECTED",
+        "city": "SELECTED",
+        "state": "SELECTED",
+        "zip": "SELECTED"
+      },
+      "field_selections": [
+        {
+          "field": "first_name",
+          "value": "Eleanor",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "Eleanor",
+          "verified_by_agent": true
+        },
+        {
+          "field": "last_name",
+          "value": "Vance",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "Vance",
+          "verified_by_agent": true
+        },
+        {
+          "field": "age",
+          "value": "68",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "68",
+          "verified_by_agent": true
+        },
+        {
+          "field": "email",
+          "value": "eleanor.vance@fictional-demo.test",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "eleanor.vance@fictional-demo.test",
+          "verified_by_agent": true
+        },
+        {
+          "field": "address",
+          "value": "420 Mockingbird Lane",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "420 Mockingbird Lane",
+          "verified_by_agent": true
+        },
+        {
+          "field": "city",
+          "value": "Washington",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "Washington",
+          "verified_by_agent": true
+        },
+        {
+          "field": "state",
+          "value": "DC",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "DC",
+          "verified_by_agent": true
+        },
+        {
+          "field": "zip",
+          "value": "20001",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "20001",
+          "verified_by_agent": true
+        }
+      ],
+      "is_mixed_source": false,
+      "first_name": "Eleanor",
+      "last_name": "Vance",
+      "age": 68,
+      "email": "eleanor.vance@fictional-demo.test",
+      "address": "420 Mockingbird Lane",
+      "city": "Washington",
+      "state": "DC",
+      "zip": "20001",
+      "agent_name": "Operations Agent",
+      "agent_id": "AGT-001",
+      "campaign": "Medicare Advantage Intake",
+      "transfer_line": "Line 1 - Priority Intake",
+      "call_reference": "",
+      "consent_attested": true,
+      "created_at": "2026-10-30T20:04:04.955Z",
+      "environment": "DEMO ONLY",
+      "deliveries": [
+        {
+          "target_id": "portal_alpha",
+          "target_name": "SmartBrains Portal",
+          "target_route": "/demo/portal-alpha",
+          "status": "DELIVERED",
+          "attempts": 2,
+          "receipt": "RCPT-ALPHA-4-75FC-34BED4",
+          "error": null,
+          "updated_at": "2026-10-30T20:06:39.527Z",
+          "delivered_at": "2026-10-30T20:07:07.967Z"
+        },
+        {
+          "target_id": "portal_beta",
+          "target_name": "Partner Intake",
+          "target_route": "/demo/portal-beta",
+          "status": "FAILED",
+          "attempts": 1,
+          "receipt": null,
+          "error": "page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3000/demo/portal-alpha\", waiting until \"load\"\u001b[22m\n",
+          "updated_at": "2026-10-30T20:04:31.030Z"
+        },
+        {
+          "target_id": "portal_gamma",
+          "target_name": "Sales Registry",
+          "target_route": "/demo/portal-gamma",
+          "status": "FAILED",
+          "attempts": 1,
+          "receipt": null,
+          "error": "Simulated connection timeout to Sales Registry (attempt 1)",
+          "updated_at": "2026-10-30T20:04:46.139Z"
+        },
+        {
+          "target_id": "portal_delta",
+          "target_name": "Compliance Archive",
+          "target_route": "/demo/portal-delta",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-DELTA-4-75FC-25A5A5",
+          "error": null,
+          "updated_at": "2026-10-30T20:04:46.141Z",
+          "delivered_at": "2026-10-30T20:04:56.384Z"
+        }
+      ],
+      "canonical": {
+        "canonical_version": "1.0",
+        "lead_id": "OF-MVVEHHW4-75FC",
+        "screening_id": "b4f8b48d-3f14-45e8-806c-c02b578dd4b2",
+        "phone": "2025550104",
+        "phone_masked": "(***) ***-0104",
+        "candidate_id": "CND-0104-A",
+        "address_id": "ADDR-0104-A1",
+        "verification": {
+          "verified_by_agent": true,
+          "verified_at": "2026-10-30T20:03:04.940Z",
+          "agent_identity": "Operations Agent",
+          "manual_corrections": {},
+          "field_origins": {
+            "first_name": "RETRIEVED",
+            "last_name": "RETRIEVED",
+            "age": "RETRIEVED",
+            "email": "RETRIEVED",
+            "address": "SELECTED",
+            "city": "SELECTED",
+            "state": "SELECTED",
+            "zip": "SELECTED"
+          }
+        },
+        "customer": {
+          "first_name": "Eleanor",
+          "last_name": "Vance",
+          "full_name": "Eleanor Vance",
+          "age": 68,
+          "email": "eleanor.vance@fictional-demo.test",
+          "address": "420 Mockingbird Lane",
+          "city": "Washington",
+          "state": "DC",
+          "zip": "20001"
+        },
+        "agent": {
+          "agent_name": "Operations Agent",
+          "agent_id": "AGT-001"
+        },
+        "campaign": {
+          "name": "Medicare Advantage Intake",
+          "call_reference": "",
+          "transfer_line": "Line 1 - Priority Intake"
+        },
+        "compliance": {
+          "screening_id": "b4f8b48d-3f14-45e8-806c-c02b578dd4b2",
+          "screening_result": "CLEARED",
+          "provider": "MOCK — NOT A REAL DNC CHECK",
+          "flags": {
+            "dnc": "NO_MATCH",
+            "litigator": "NO_MATCH",
+            "suppression": "NO_MATCH",
+            "consent": "DEMO_NOT_VERIFIED"
+          },
+          "checked_at": "2026-10-30T20:02:54.831Z",
+          "consent_attested": true
+        },
+        "metadata": {
+          "environment": "DEMO ONLY",
+          "created_at": "2026-10-30T20:04:04.956Z"
+        }
+      }
+    },
+    {
+      "id": "OF-MVVCO7J0-A7EA",
+      "idempotency_key": "00f2c6c8-8bc2-4d46-a821-72c8fa84671e",
+      "screening_id": "2e4e559d-3a93-4f08-8e9f-643f74bfd4f0",
+      "phone_masked": "(***) ***-0104",
+      "candidate_id": "CND-0104-B",
+      "address_id": "ADDR-0104-B1",
+      "verified_by_agent": true,
+      "verified_at": "2026-10-30T19:13:15.384Z",
+      "manual_corrections": {},
+      "field_origins": {
+        "first_name": "RETRIEVED",
+        "last_name": "RETRIEVED",
+        "age": "RETRIEVED",
+        "email": "RETRIEVED",
+        "address": "SELECTED",
+        "city": "SELECTED",
+        "state": "SELECTED",
+        "zip": "SELECTED"
+      },
+      "field_selections": [
+        {
+          "field": "first_name",
+          "value": "Eleanor",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "Eleanor",
+          "verified_by_agent": true
+        },
+        {
+          "field": "last_name",
+          "value": "Vance-Smith",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "Vance-Smith",
+          "verified_by_agent": true
+        },
+        {
+          "field": "age",
+          "value": "72",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "72",
+          "verified_by_agent": true
+        },
+        {
+          "field": "email",
+          "value": "e.vancesmith@fictional-demo.test",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "e.vancesmith@fictional-demo.test",
+          "verified_by_agent": true
+        },
+        {
+          "field": "address",
+          "value": "88 Constitution Ave NW",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": "ADDR-0104-B1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "88 Constitution Ave NW",
+          "verified_by_agent": true
+        },
+        {
+          "field": "city",
+          "value": "Washington",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": "ADDR-0104-B1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "Washington",
+          "verified_by_agent": true
+        },
+        {
+          "field": "state",
+          "value": "DC",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": "ADDR-0104-B1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "DC",
+          "verified_by_agent": true
+        },
+        {
+          "field": "zip",
+          "value": "20004",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": "ADDR-0104-B1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "20004",
+          "verified_by_agent": true
+        }
+      ],
+      "is_mixed_source": false,
+      "first_name": "Eleanor",
+      "last_name": "Vance-Smith",
+      "age": 72,
+      "email": "e.vancesmith@fictional-demo.test",
+      "address": "88 Constitution Ave NW",
+      "city": "Washington",
+      "state": "DC",
+      "zip": "20004",
+      "agent_name": "Operations Agent",
+      "agent_id": "AGT-001",
+      "campaign": "Medicare Advantage Intake",
+      "transfer_line": "Line 1 - Priority Intake",
+      "call_reference": "",
+      "consent_attested": true,
+      "created_at": "2026-10-30T19:13:18.876Z",
+      "environment": "DEMO ONLY",
+      "deliveries": [
+        {
+          "target_id": "portal_alpha",
+          "target_name": "SmartBrains Portal",
+          "target_route": "/demo/portal-alpha",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-ALPHA-0-A7EA-E497BB",
+          "error": null,
+          "updated_at": "2026-10-30T19:13:48.939Z",
+          "delivered_at": "2026-10-30T19:13:48.972Z"
+        },
+        {
+          "target_id": "portal_beta",
+          "target_name": "Partner Intake",
+          "target_route": "/demo/portal-beta",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-BETA-0-A7EA-0F9D20",
+          "error": null,
+          "updated_at": "2026-10-30T19:13:49.669Z",
+          "delivered_at": "2026-10-30T19:13:49.697Z"
+        },
+        {
+          "target_id": "portal_gamma",
+          "target_name": "Sales Registry",
+          "target_route": "/demo/portal-gamma",
+          "status": "FAILED",
+          "attempts": 1,
+          "receipt": null,
+          "error": "Simulated connection timeout to Sales Registry (attempt 1)",
+          "updated_at": "2026-10-30T19:13:50.397Z"
+        },
+        {
+          "target_id": "portal_delta",
+          "target_name": "Compliance Archive",
+          "target_route": "/demo/portal-delta",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-DELTA-0-A7EA-C680A9",
+          "error": null,
+          "updated_at": "2026-10-30T19:13:50.398Z",
+          "delivered_at": "2026-10-30T19:13:50.424Z"
+        }
+      ],
+      "canonical": {
+        "canonical_version": "1.0",
+        "lead_id": "OF-MVVCO7J0-A7EA",
+        "screening_id": "2e4e559d-3a93-4f08-8e9f-643f74bfd4f0",
+        "phone": "2025550104",
+        "phone_masked": "(***) ***-0104",
+        "candidate_id": "CND-0104-B",
+        "address_id": "ADDR-0104-B1",
+        "verification": {
+          "verified_by_agent": true,
+          "verified_at": "2026-10-30T19:13:15.384Z",
+          "agent_identity": "Operations Agent",
+          "manual_corrections": {},
+          "field_origins": {
+            "first_name": "RETRIEVED",
+            "last_name": "RETRIEVED",
+            "age": "RETRIEVED",
+            "email": "RETRIEVED",
+            "address": "SELECTED",
+            "city": "SELECTED",
+            "state": "SELECTED",
+            "zip": "SELECTED"
+          }
+        },
+        "customer": {
+          "first_name": "Eleanor",
+          "last_name": "Vance-Smith",
+          "full_name": "Eleanor Vance-Smith",
+          "age": 72,
+          "email": "e.vancesmith@fictional-demo.test",
+          "address": "88 Constitution Ave NW",
+          "city": "Washington",
+          "state": "DC",
+          "zip": "20004"
+        },
+        "agent": {
+          "agent_name": "Operations Agent",
+          "agent_id": "AGT-001"
+        },
+        "campaign": {
+          "name": "Medicare Advantage Intake",
+          "call_reference": "",
+          "transfer_line": "Line 1 - Priority Intake"
+        },
+        "compliance": {
+          "screening_id": "2e4e559d-3a93-4f08-8e9f-643f74bfd4f0",
+          "screening_result": "CLEARED",
+          "provider": "MOCK — NOT A REAL DNC CHECK",
+          "flags": {
+            "dnc": "NO_MATCH",
+            "litigator": "NO_MATCH",
+            "suppression": "NO_MATCH",
+            "consent": "DEMO_NOT_VERIFIED"
+          },
+          "checked_at": "2026-10-30T19:12:53.332Z",
+          "consent_attested": true
+        },
+        "metadata": {
+          "environment": "DEMO ONLY",
+          "created_at": "2026-10-30T19:13:18.878Z"
+        }
+      }
+    },
+    {
+      "id": "OF-MVVCKXF5-6ABE",
+      "idempotency_key": "0a96f56f-3585-454d-974b-b0b51cd63f15",
+      "screening_id": "045e25a7-00ce-4675-a770-619303468b57",
+      "phone_masked": "(***) ***-0104",
+      "candidate_id": "CND-0104-A",
+      "address_id": "ADDR-0104-A1",
+      "verified_by_agent": true,
+      "verified_at": "2026-10-30T19:10:40.811Z",
+      "manual_corrections": {},
+      "field_origins": {
+        "first_name": "RETRIEVED",
+        "last_name": "RETRIEVED",
+        "age": "RETRIEVED",
+        "email": "RETRIEVED",
+        "address": "SELECTED",
+        "city": "SELECTED",
+        "state": "SELECTED",
+        "zip": "SELECTED"
+      },
+      "field_selections": [
+        {
+          "field": "first_name",
+          "value": "Eleanor",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "Eleanor",
+          "verified_by_agent": true
+        },
+        {
+          "field": "last_name",
+          "value": "Vance",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "Vance",
+          "verified_by_agent": true
+        },
+        {
+          "field": "age",
+          "value": "68",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "68",
+          "verified_by_agent": true
+        },
+        {
+          "field": "email",
+          "value": "eleanor.vance@fictional-demo.test",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "eleanor.vance@fictional-demo.test",
+          "verified_by_agent": true
+        },
+        {
+          "field": "address",
+          "value": "420 Mockingbird Lane",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "420 Mockingbird Lane",
+          "verified_by_agent": true
+        },
+        {
+          "field": "city",
+          "value": "Washington",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "Washington",
+          "verified_by_agent": true
+        },
+        {
+          "field": "state",
+          "value": "DC",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "DC",
+          "verified_by_agent": true
+        },
+        {
+          "field": "zip",
+          "value": "20001",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "20001",
+          "verified_by_agent": true
+        }
+      ],
+      "is_mixed_source": false,
+      "first_name": "Eleanor",
+      "last_name": "Vance",
+      "age": 68,
+      "email": "eleanor.vance@fictional-demo.test",
+      "address": "420 Mockingbird Lane",
+      "city": "Washington",
+      "state": "DC",
+      "zip": "20001",
+      "agent_name": "Operations Agent",
+      "agent_id": "AGT-001",
+      "campaign": "Medicare Advantage Intake",
+      "transfer_line": "Line 1 - Priority Intake",
+      "call_reference": "",
+      "consent_attested": true,
+      "created_at": "2026-10-30T19:10:45.810Z",
+      "environment": "DEMO ONLY",
+      "deliveries": [
+        {
+          "target_id": "portal_alpha",
+          "target_name": "SmartBrains Portal",
+          "target_route": "/demo/portal-alpha",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-ALPHA-5-6ABE-A798B3",
+          "error": null,
+          "updated_at": "2026-10-30T19:10:54.591Z",
+          "delivered_at": "2026-10-30T19:10:54.610Z"
+        },
+        {
+          "target_id": "portal_beta",
+          "target_name": "Partner Intake",
+          "target_route": "/demo/portal-beta",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-BETA-5-6ABE-C3D5AC",
+          "error": null,
+          "updated_at": "2026-10-30T19:10:55.547Z",
+          "delivered_at": "2026-10-30T19:10:55.567Z"
+        },
+        {
+          "target_id": "portal_gamma",
+          "target_name": "Sales Registry",
+          "target_route": "/demo/portal-gamma",
+          "status": "DELIVERED",
+          "attempts": 2,
+          "receipt": "RCPT-GAMMA-5-6ABE-EE7F8E",
+          "error": null,
+          "updated_at": "2026-10-30T19:11:31.624Z",
+          "delivered_at": "2026-10-30T19:11:31.646Z"
+        },
+        {
+          "target_id": "portal_delta",
+          "target_name": "Compliance Archive",
+          "target_route": "/demo/portal-delta",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-DELTA-5-6ABE-8A445E",
+          "error": null,
+          "updated_at": "2026-10-30T19:10:56.286Z",
+          "delivered_at": "2026-10-30T19:10:56.312Z"
+        }
+      ],
+      "canonical": {
+        "canonical_version": "1.0",
+        "lead_id": "OF-MVVCKXF5-6ABE",
+        "screening_id": "045e25a7-00ce-4675-a770-619303468b57",
+        "phone": "2025550104",
+        "phone_masked": "(***) ***-0104",
+        "candidate_id": "CND-0104-A",
+        "address_id": "ADDR-0104-A1",
+        "verification": {
+          "verified_by_agent": true,
+          "verified_at": "2026-10-30T19:10:40.811Z",
+          "agent_identity": "Operations Agent",
+          "manual_corrections": {},
+          "field_origins": {
+            "first_name": "RETRIEVED",
+            "last_name": "RETRIEVED",
+            "age": "RETRIEVED",
+            "email": "RETRIEVED",
+            "address": "SELECTED",
+            "city": "SELECTED",
+            "state": "SELECTED",
+            "zip": "SELECTED"
+          }
+        },
+        "customer": {
+          "first_name": "Eleanor",
+          "last_name": "Vance",
+          "full_name": "Eleanor Vance",
+          "age": 68,
+          "email": "eleanor.vance@fictional-demo.test",
+          "address": "420 Mockingbird Lane",
+          "city": "Washington",
+          "state": "DC",
+          "zip": "20001"
+        },
+        "agent": {
+          "agent_name": "Operations Agent",
+          "agent_id": "AGT-001"
+        },
+        "campaign": {
+          "name": "Medicare Advantage Intake",
+          "call_reference": "",
+          "transfer_line": "Line 1 - Priority Intake"
+        },
+        "compliance": {
+          "screening_id": "045e25a7-00ce-4675-a770-619303468b57",
+          "screening_result": "CLEARED",
+          "provider": "MOCK — NOT A REAL DNC CHECK",
+          "flags": {
+            "dnc": "NO_MATCH",
+            "litigator": "NO_MATCH",
+            "suppression": "NO_MATCH",
+            "consent": "DEMO_NOT_VERIFIED"
+          },
+          "checked_at": "2026-10-30T19:10:15.344Z",
+          "consent_attested": true
+        },
+        "metadata": {
+          "environment": "DEMO ONLY",
+          "created_at": "2026-10-30T19:10:45.811Z"
+        }
+      }
+    },
+    {
+      "id": "OF-MVV83VSA-8384",
+      "idempotency_key": "36972a89-42da-47b7-a40d-45901beea5b2",
+      "screening_id": "571153b9-7bb4-489e-8fa9-4ac73986faec",
+      "phone_masked": "(***) ***-0104",
+      "candidate_id": "CND-0104-A",
+      "address_id": "ADDR-0104-A1",
+      "verified_by_agent": true,
+      "verified_at": "2026-10-30T17:05:25.448Z",
+      "manual_corrections": {},
+      "field_origins": {
+        "first_name": "RETRIEVED",
+        "last_name": "RETRIEVED",
+        "age": "RETRIEVED",
+        "email": "RETRIEVED",
+        "address": "SELECTED",
+        "city": "SELECTED",
+        "state": "SELECTED",
+        "zip": "SELECTED"
+      },
+      "first_name": "Eleanor",
+      "last_name": "Vance",
+      "age": 68,
+      "email": "eleanor.vance@fictional-demo.test",
+      "address": "420 Mockingbird Lane",
+      "city": "Washington",
+      "state": "DC",
+      "zip": "20001",
+      "agent_name": "Operations Agent",
+      "agent_id": "AGT-001",
+      "campaign": "Medicare Advantage Intake",
+      "transfer_line": "Line 1 - Priority Intake",
+      "call_reference": "",
+      "consent_attested": true,
+      "created_at": "2026-10-30T17:05:32.074Z",
+      "environment": "DEMO ONLY",
+      "deliveries": [
+        {
+          "target_id": "portal_alpha",
+          "target_name": "SmartBrains Portal",
+          "target_route": "/demo/portal-alpha",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-ALPHA-A-8384-E8385A",
+          "error": null,
+          "updated_at": "2026-10-30T17:05:32.592Z",
+          "delivered_at": "2026-10-30T17:05:32.621Z"
+        },
+        {
+          "target_id": "portal_beta",
+          "target_name": "Partner Intake",
+          "target_route": "/demo/portal-beta",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-BETA-A-8384-39B971",
+          "error": null,
+          "updated_at": "2026-10-30T17:05:32.621Z",
+          "delivered_at": "2026-10-30T17:05:32.652Z"
+        },
+        {
+          "target_id": "portal_gamma",
+          "target_name": "Sales Registry",
+          "target_route": "/demo/portal-gamma",
+          "status": "DELIVERED",
+          "attempts": 2,
+          "receipt": "RCPT-GAMMA-A-8384-85C8A3",
+          "error": null,
+          "updated_at": "2026-10-30T17:06:06.712Z",
+          "delivered_at": "2026-10-30T17:06:06.738Z"
+        },
+        {
+          "target_id": "portal_delta",
+          "target_name": "Compliance Archive",
+          "target_route": "/demo/portal-delta",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-DELTA-A-8384-61C573",
+          "error": null,
+          "updated_at": "2026-10-30T17:05:32.652Z",
+          "delivered_at": "2026-10-30T17:05:32.682Z"
+        }
+      ],
+      "canonical": {
+        "canonical_version": "1.0",
+        "lead_id": "OF-MVV83VSA-8384",
+        "screening_id": "571153b9-7bb4-489e-8fa9-4ac73986faec",
+        "phone": "2025550104",
+        "phone_masked": "(***) ***-0104",
+        "candidate_id": "CND-0104-A",
+        "address_id": "ADDR-0104-A1",
+        "verification": {
+          "verified_by_agent": true,
+          "verified_at": "2026-10-30T17:05:25.448Z",
+          "agent_identity": "Operations Agent",
+          "manual_corrections": {},
+          "field_origins": {
+            "first_name": "RETRIEVED",
+            "last_name": "RETRIEVED",
+            "age": "RETRIEVED",
+            "email": "RETRIEVED",
+            "address": "SELECTED",
+            "city": "SELECTED",
+            "state": "SELECTED",
+            "zip": "SELECTED"
+          }
+        },
+        "customer": {
+          "first_name": "Eleanor",
+          "last_name": "Vance",
+          "full_name": "Eleanor Vance",
+          "age": 68,
+          "email": "eleanor.vance@fictional-demo.test",
+          "address": "420 Mockingbird Lane",
+          "city": "Washington",
+          "state": "DC",
+          "zip": "20001"
+        },
+        "agent": {
+          "agent_name": "Operations Agent",
+          "agent_id": "AGT-001"
+        },
+        "campaign": {
+          "name": "Medicare Advantage Intake",
+          "call_reference": "",
+          "transfer_line": "Line 1 - Priority Intake"
+        },
+        "compliance": {
+          "screening_id": "571153b9-7bb4-489e-8fa9-4ac73986faec",
+          "screening_result": "CLEARED",
+          "provider": "MOCK — NOT A REAL DNC CHECK",
+          "flags": {
+            "dnc": "NO_MATCH",
+            "litigator": "NO_MATCH",
+            "suppression": "NO_MATCH",
+            "consent": "DEMO_NOT_VERIFIED"
+          },
+          "checked_at": "2026-10-30T17:05:09.088Z",
+          "consent_attested": true
+        },
+        "metadata": {
+          "environment": "DEMO ONLY",
+          "created_at": "2026-10-30T17:05:32.074Z"
+        }
+      }
+    },
+    {
+      "id": "OF-MVV4SAPR-A35E",
+      "idempotency_key": "37bef0fc-5fd6-49b2-b9b0-84a5c09667a5",
+      "screening_id": "d3396775-e812-4251-b56d-a7436024e8a8",
+      "phone_masked": "(***) ***-0104",
+      "first_name": "Eleanor",
+      "last_name": "Vance",
+      "email": "eleanor.vance@fictional-demo.test",
+      "address": "420 Mockingbird Lane",
+      "city": "Washington",
+      "state": "DC",
+      "zip": "20001",
+      "agent_name": "Demo Agent",
+      "agent_id": "AGT-001",
+      "campaign": "Medicare Advantage Demo",
+      "transfer_line": "Line 4 - East Intake",
+      "call_reference": "CALL-2026-0104",
+      "consent_attested": true,
+      "created_at": "2026-10-30T15:32:32.703Z",
+      "environment": "DEMO ONLY",
+      "deliveries": [
+        {
+          "target_id": "portal_alpha",
+          "target_name": "SmartBrains Portal",
+          "target_route": "/demo/portal-alpha",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-ALPHA-R-A35E-CE7553",
+          "error": null,
+          "updated_at": "2026-10-30T15:32:32.716Z",
+          "delivered_at": "2026-10-30T15:32:32.716Z"
+        },
+        {
+          "target_id": "portal_beta",
+          "target_name": "Partner Intake",
+          "target_route": "/demo/portal-beta",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-BETA-R-A35E-E01F46",
+          "error": null,
+          "updated_at": "2026-10-30T15:32:32.716Z",
+          "delivered_at": "2026-10-30T15:32:32.716Z"
+        },
+        {
+          "target_id": "portal_gamma",
+          "target_name": "Sales Registry",
+          "target_route": "/demo/portal-gamma",
+          "status": "DELIVERED",
+          "attempts": 2,
+          "receipt": "RCPT-GAMMA-R-A35E-7C4A16",
+          "error": null,
+          "updated_at": "2026-10-30T15:32:35.089Z",
+          "delivered_at": "2026-10-30T15:32:35.089Z"
+        },
+        {
+          "target_id": "portal_delta",
+          "target_name": "Compliance Archive",
+          "target_route": "/demo/portal-delta",
+          "status": "DELIVERED",
+          "attempts": 1,
+          "receipt": "RCPT-DELTA-R-A35E-21A290",
+          "error": null,
+          "updated_at": "2026-10-30T15:32:32.717Z",
+          "delivered_at": "2026-10-30T15:32:32.717Z"
+        }
+      ],
+      "canonical": {
+        "canonical_version": "1.0",
+        "lead_id": "OF-MVV4SAPR-A35E",
+        "screening_id": "d3396775-e812-4251-b56d-a7436024e8a8",
+        "phone": "2025550104",
+        "phone_masked": "(***) ***-0104",
+        "customer": {
+          "first_name": "Eleanor",
+          "last_name": "Vance",
+          "full_name": "Eleanor Vance",
+          "email": "eleanor.vance@fictional-demo.test",
+          "address": "420 Mockingbird Lane",
+          "city": "Washington",
+          "state": "DC",
+          "zip": "20001"
+        },
+        "agent": {
+          "agent_name": "Demo Agent",
+          "agent_id": "AGT-001"
+        },
+        "campaign": {
+          "name": "Medicare Advantage Demo",
+          "call_reference": "CALL-2026-0104",
+          "transfer_line": "Line 4 - East Intake"
+        },
+        "compliance": {
+          "screening_id": "d3396775-e812-4251-b56d-a7436024e8a8",
+          "screening_result": "CLEARED",
+          "provider": "MOCK — NOT A REAL DNC CHECK",
+          "flags": {
+            "dnc": "NO_MATCH",
+            "litigator": "NO_MATCH",
+            "suppression": "NO_MATCH",
+            "consent": "DEMO_NOT_VERIFIED"
+          },
+          "checked_at": "2026-10-30T15:32:22.784Z",
+          "consent_attested": true
+        },
+        "metadata": {
+          "environment": "DEMO ONLY",
+          "created_at": "2026-10-30T15:32:32.703Z"
+        }
+      }
+    },
     {
       "id": "OF-MVV4B320-51CC",
       "idempotency_key": "23a5cfa7-2495-460f-98c1-6b2bbd49cb04",
@@ -574,6 +1598,990 @@
   ],
   "qa": [
     {
+      "id": "QA-OF-MVVEHHW4-75FC",
+      "submission_id": "OF-MVVEHHW4-75FC",
+      "status": "PENDING",
+      "reviewer": "",
+      "notes": "",
+      "created_at": "2026-10-30T20:04:04.956Z",
+      "updated_at": "2026-10-30T20:07:08.719Z",
+      "candidate_id": "CND-0104-A",
+      "address_id": "ADDR-0104-A1",
+      "is_mixed_source": false,
+      "field_selections": [
+        {
+          "field": "first_name",
+          "value": "Eleanor",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "Eleanor",
+          "verified_by_agent": true
+        },
+        {
+          "field": "last_name",
+          "value": "Vance",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "Vance",
+          "verified_by_agent": true
+        },
+        {
+          "field": "age",
+          "value": "68",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "68",
+          "verified_by_agent": true
+        },
+        {
+          "field": "email",
+          "value": "eleanor.vance@fictional-demo.test",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "eleanor.vance@fictional-demo.test",
+          "verified_by_agent": true
+        },
+        {
+          "field": "address",
+          "value": "420 Mockingbird Lane",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "420 Mockingbird Lane",
+          "verified_by_agent": true
+        },
+        {
+          "field": "city",
+          "value": "Washington",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "Washington",
+          "verified_by_agent": true
+        },
+        {
+          "field": "state",
+          "value": "DC",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "DC",
+          "verified_by_agent": true
+        },
+        {
+          "field": "zip",
+          "value": "20001",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "20001",
+          "verified_by_agent": true
+        }
+      ],
+      "verification": {
+        "verified_by_agent": true,
+        "verified_at": "2026-10-30T20:03:04.940Z",
+        "agent_identity": "Operations Agent (AGT-001)",
+        "manual_corrections": {},
+        "field_origins": {
+          "first_name": "RETRIEVED",
+          "last_name": "RETRIEVED",
+          "age": "RETRIEVED",
+          "email": "RETRIEVED",
+          "address": "SELECTED",
+          "city": "SELECTED",
+          "state": "SELECTED",
+          "zip": "SELECTED"
+        },
+        "field_selections": [
+          {
+            "field": "first_name",
+            "value": "Eleanor",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": null,
+            "selection_method": "ALL",
+            "original_value": "Eleanor",
+            "verified_by_agent": true
+          },
+          {
+            "field": "last_name",
+            "value": "Vance",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": null,
+            "selection_method": "ALL",
+            "original_value": "Vance",
+            "verified_by_agent": true
+          },
+          {
+            "field": "age",
+            "value": "68",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": null,
+            "selection_method": "ALL",
+            "original_value": "68",
+            "verified_by_agent": true
+          },
+          {
+            "field": "email",
+            "value": "eleanor.vance@fictional-demo.test",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": null,
+            "selection_method": "ALL",
+            "original_value": "eleanor.vance@fictional-demo.test",
+            "verified_by_agent": true
+          },
+          {
+            "field": "address",
+            "value": "420 Mockingbird Lane",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": "ADDR-0104-A1",
+            "selection_method": "ALL_ADDRESS",
+            "original_value": "420 Mockingbird Lane",
+            "verified_by_agent": true
+          },
+          {
+            "field": "city",
+            "value": "Washington",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": "ADDR-0104-A1",
+            "selection_method": "ALL_ADDRESS",
+            "original_value": "Washington",
+            "verified_by_agent": true
+          },
+          {
+            "field": "state",
+            "value": "DC",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": "ADDR-0104-A1",
+            "selection_method": "ALL_ADDRESS",
+            "original_value": "DC",
+            "verified_by_agent": true
+          },
+          {
+            "field": "zip",
+            "value": "20001",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": "ADDR-0104-A1",
+            "selection_method": "ALL_ADDRESS",
+            "original_value": "20001",
+            "verified_by_agent": true
+          }
+        ],
+        "is_mixed_source": false
+      },
+      "audit_history": [
+        {
+          "action": "CREATED",
+          "by": "System",
+          "timestamp": "2026-10-30T20:04:04.956Z",
+          "details": "Lead intake submitted and QA case opened"
+        }
+      ],
+      "customer_summary": {
+        "name": "Eleanor Vance",
+        "age": 68,
+        "candidate_id": "CND-0104-A",
+        "address_id": "ADDR-0104-A1",
+        "phone_masked": "(***) ***-0104",
+        "email": "eleanor.vance@fictional-demo.test",
+        "address": "420 Mockingbird Lane",
+        "city": "Washington",
+        "state": "DC",
+        "zip": "20001"
+      },
+      "agent_summary": {
+        "agent_name": "Operations Agent",
+        "agent_id": "AGT-001",
+        "campaign": "Medicare Advantage Intake",
+        "call_reference": "",
+        "transfer_line": "Line 1 - Priority Intake"
+      },
+      "evidence": {
+        "screening_id": "b4f8b48d-3f14-45e8-806c-c02b578dd4b2",
+        "screened_at": "2026-10-30T20:02:54.831Z",
+        "provider": "MOCK — NOT A REAL DNC CHECK",
+        "result": "CLEARED",
+        "flags": {
+          "dnc": "NO_MATCH",
+          "litigator": "NO_MATCH",
+          "suppression": "NO_MATCH",
+          "consent": "DEMO_NOT_VERIFIED"
+        },
+        "reason": "MOCK_SCREENING_ONLY",
+        "consent": "Agent demo attestation only — NOT verified consent",
+        "consent_attested_at": "2026-10-30T20:04:04.956Z"
+      },
+      "delivery_evidence": [
+        {
+          "target_id": "portal_alpha",
+          "target_name": "SmartBrains Portal",
+          "target_route": "/demo/portal-alpha",
+          "status": "DELIVERED",
+          "receipt": "RCPT-ALPHA-4-75FC-34BED4",
+          "error": null,
+          "attempts": 2,
+          "updated_at": "2026-10-30T20:06:39.527Z"
+        },
+        {
+          "target_id": "portal_beta",
+          "target_name": "Partner Intake",
+          "target_route": "/demo/portal-beta",
+          "status": "FAILED",
+          "receipt": null,
+          "error": "page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3000/demo/portal-alpha\", waiting until \"load\"\u001b[22m\n",
+          "attempts": 1,
+          "updated_at": "2026-10-30T20:04:31.030Z"
+        },
+        {
+          "target_id": "portal_gamma",
+          "target_name": "Sales Registry",
+          "target_route": "/demo/portal-gamma",
+          "status": "FAILED",
+          "receipt": null,
+          "error": "Simulated connection timeout to Sales Registry (attempt 1)",
+          "attempts": 1,
+          "updated_at": "2026-10-30T20:04:46.139Z"
+        },
+        {
+          "target_id": "portal_delta",
+          "target_name": "Compliance Archive",
+          "target_route": "/demo/portal-delta",
+          "status": "DELIVERED",
+          "receipt": "RCPT-DELTA-4-75FC-25A5A5",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T20:04:46.141Z"
+        }
+      ]
+    },
+    {
+      "id": "QA-OF-MVVCO7J0-A7EA",
+      "submission_id": "OF-MVVCO7J0-A7EA",
+      "status": "PENDING",
+      "reviewer": "",
+      "notes": "",
+      "created_at": "2026-10-30T19:13:18.878Z",
+      "updated_at": "2026-10-30T19:13:51.121Z",
+      "candidate_id": "CND-0104-B",
+      "address_id": "ADDR-0104-B1",
+      "is_mixed_source": false,
+      "field_selections": [
+        {
+          "field": "first_name",
+          "value": "Eleanor",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "Eleanor",
+          "verified_by_agent": true
+        },
+        {
+          "field": "last_name",
+          "value": "Vance-Smith",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "Vance-Smith",
+          "verified_by_agent": true
+        },
+        {
+          "field": "age",
+          "value": "72",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "72",
+          "verified_by_agent": true
+        },
+        {
+          "field": "email",
+          "value": "e.vancesmith@fictional-demo.test",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "e.vancesmith@fictional-demo.test",
+          "verified_by_agent": true
+        },
+        {
+          "field": "address",
+          "value": "88 Constitution Ave NW",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": "ADDR-0104-B1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "88 Constitution Ave NW",
+          "verified_by_agent": true
+        },
+        {
+          "field": "city",
+          "value": "Washington",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": "ADDR-0104-B1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "Washington",
+          "verified_by_agent": true
+        },
+        {
+          "field": "state",
+          "value": "DC",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": "ADDR-0104-B1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "DC",
+          "verified_by_agent": true
+        },
+        {
+          "field": "zip",
+          "value": "20004",
+          "source_candidate_id": "CND-0104-B",
+          "source_address_id": "ADDR-0104-B1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "20004",
+          "verified_by_agent": true
+        }
+      ],
+      "verification": {
+        "verified_by_agent": true,
+        "verified_at": "2026-10-30T19:13:15.384Z",
+        "agent_identity": "Operations Agent (AGT-001)",
+        "manual_corrections": {},
+        "field_origins": {
+          "first_name": "RETRIEVED",
+          "last_name": "RETRIEVED",
+          "age": "RETRIEVED",
+          "email": "RETRIEVED",
+          "address": "SELECTED",
+          "city": "SELECTED",
+          "state": "SELECTED",
+          "zip": "SELECTED"
+        },
+        "field_selections": [
+          {
+            "field": "first_name",
+            "value": "Eleanor",
+            "source_candidate_id": "CND-0104-B",
+            "source_address_id": null,
+            "selection_method": "ALL",
+            "original_value": "Eleanor",
+            "verified_by_agent": true
+          },
+          {
+            "field": "last_name",
+            "value": "Vance-Smith",
+            "source_candidate_id": "CND-0104-B",
+            "source_address_id": null,
+            "selection_method": "ALL",
+            "original_value": "Vance-Smith",
+            "verified_by_agent": true
+          },
+          {
+            "field": "age",
+            "value": "72",
+            "source_candidate_id": "CND-0104-B",
+            "source_address_id": null,
+            "selection_method": "ALL",
+            "original_value": "72",
+            "verified_by_agent": true
+          },
+          {
+            "field": "email",
+            "value": "e.vancesmith@fictional-demo.test",
+            "source_candidate_id": "CND-0104-B",
+            "source_address_id": null,
+            "selection_method": "ALL",
+            "original_value": "e.vancesmith@fictional-demo.test",
+            "verified_by_agent": true
+          },
+          {
+            "field": "address",
+            "value": "88 Constitution Ave NW",
+            "source_candidate_id": "CND-0104-B",
+            "source_address_id": "ADDR-0104-B1",
+            "selection_method": "ALL_ADDRESS",
+            "original_value": "88 Constitution Ave NW",
+            "verified_by_agent": true
+          },
+          {
+            "field": "city",
+            "value": "Washington",
+            "source_candidate_id": "CND-0104-B",
+            "source_address_id": "ADDR-0104-B1",
+            "selection_method": "ALL_ADDRESS",
+            "original_value": "Washington",
+            "verified_by_agent": true
+          },
+          {
+            "field": "state",
+            "value": "DC",
+            "source_candidate_id": "CND-0104-B",
+            "source_address_id": "ADDR-0104-B1",
+            "selection_method": "ALL_ADDRESS",
+            "original_value": "DC",
+            "verified_by_agent": true
+          },
+          {
+            "field": "zip",
+            "value": "20004",
+            "source_candidate_id": "CND-0104-B",
+            "source_address_id": "ADDR-0104-B1",
+            "selection_method": "ALL_ADDRESS",
+            "original_value": "20004",
+            "verified_by_agent": true
+          }
+        ],
+        "is_mixed_source": false
+      },
+      "audit_history": [
+        {
+          "action": "CREATED",
+          "by": "System",
+          "timestamp": "2026-10-30T19:13:18.878Z",
+          "details": "Lead intake submitted and QA case opened"
+        }
+      ],
+      "customer_summary": {
+        "name": "Eleanor Vance-Smith",
+        "age": 72,
+        "candidate_id": "CND-0104-B",
+        "address_id": "ADDR-0104-B1",
+        "phone_masked": "(***) ***-0104",
+        "email": "e.vancesmith@fictional-demo.test",
+        "address": "88 Constitution Ave NW",
+        "city": "Washington",
+        "state": "DC",
+        "zip": "20004"
+      },
+      "agent_summary": {
+        "agent_name": "Operations Agent",
+        "agent_id": "AGT-001",
+        "campaign": "Medicare Advantage Intake",
+        "call_reference": "",
+        "transfer_line": "Line 1 - Priority Intake"
+      },
+      "evidence": {
+        "screening_id": "2e4e559d-3a93-4f08-8e9f-643f74bfd4f0",
+        "screened_at": "2026-10-30T19:12:53.332Z",
+        "provider": "MOCK — NOT A REAL DNC CHECK",
+        "result": "CLEARED",
+        "flags": {
+          "dnc": "NO_MATCH",
+          "litigator": "NO_MATCH",
+          "suppression": "NO_MATCH",
+          "consent": "DEMO_NOT_VERIFIED"
+        },
+        "reason": "MOCK_SCREENING_ONLY",
+        "consent": "Agent demo attestation only — NOT verified consent",
+        "consent_attested_at": "2026-10-30T19:13:18.878Z"
+      },
+      "delivery_evidence": [
+        {
+          "target_id": "portal_alpha",
+          "target_name": "SmartBrains Portal",
+          "target_route": "/demo/portal-alpha",
+          "status": "DELIVERED",
+          "receipt": "RCPT-ALPHA-0-A7EA-E497BB",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T19:13:48.939Z"
+        },
+        {
+          "target_id": "portal_beta",
+          "target_name": "Partner Intake",
+          "target_route": "/demo/portal-beta",
+          "status": "DELIVERED",
+          "receipt": "RCPT-BETA-0-A7EA-0F9D20",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T19:13:49.669Z"
+        },
+        {
+          "target_id": "portal_gamma",
+          "target_name": "Sales Registry",
+          "target_route": "/demo/portal-gamma",
+          "status": "FAILED",
+          "receipt": null,
+          "error": "Simulated connection timeout to Sales Registry (attempt 1)",
+          "attempts": 1,
+          "updated_at": "2026-10-30T19:13:50.397Z"
+        },
+        {
+          "target_id": "portal_delta",
+          "target_name": "Compliance Archive",
+          "target_route": "/demo/portal-delta",
+          "status": "DELIVERED",
+          "receipt": "RCPT-DELTA-0-A7EA-C680A9",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T19:13:50.398Z"
+        }
+      ]
+    },
+    {
+      "id": "QA-OF-MVVCKXF5-6ABE",
+      "submission_id": "OF-MVVCKXF5-6ABE",
+      "status": "PENDING",
+      "reviewer": "",
+      "notes": "",
+      "created_at": "2026-10-30T19:10:45.811Z",
+      "updated_at": "2026-10-30T19:11:32.434Z",
+      "candidate_id": "CND-0104-A",
+      "address_id": "ADDR-0104-A1",
+      "is_mixed_source": false,
+      "field_selections": [
+        {
+          "field": "first_name",
+          "value": "Eleanor",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "Eleanor",
+          "verified_by_agent": true
+        },
+        {
+          "field": "last_name",
+          "value": "Vance",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "Vance",
+          "verified_by_agent": true
+        },
+        {
+          "field": "age",
+          "value": "68",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "68",
+          "verified_by_agent": true
+        },
+        {
+          "field": "email",
+          "value": "eleanor.vance@fictional-demo.test",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": null,
+          "selection_method": "ALL",
+          "original_value": "eleanor.vance@fictional-demo.test",
+          "verified_by_agent": true
+        },
+        {
+          "field": "address",
+          "value": "420 Mockingbird Lane",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "420 Mockingbird Lane",
+          "verified_by_agent": true
+        },
+        {
+          "field": "city",
+          "value": "Washington",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "Washington",
+          "verified_by_agent": true
+        },
+        {
+          "field": "state",
+          "value": "DC",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "DC",
+          "verified_by_agent": true
+        },
+        {
+          "field": "zip",
+          "value": "20001",
+          "source_candidate_id": "CND-0104-A",
+          "source_address_id": "ADDR-0104-A1",
+          "selection_method": "ALL_ADDRESS",
+          "original_value": "20001",
+          "verified_by_agent": true
+        }
+      ],
+      "verification": {
+        "verified_by_agent": true,
+        "verified_at": "2026-10-30T19:10:40.811Z",
+        "agent_identity": "Operations Agent (AGT-001)",
+        "manual_corrections": {},
+        "field_origins": {
+          "first_name": "RETRIEVED",
+          "last_name": "RETRIEVED",
+          "age": "RETRIEVED",
+          "email": "RETRIEVED",
+          "address": "SELECTED",
+          "city": "SELECTED",
+          "state": "SELECTED",
+          "zip": "SELECTED"
+        },
+        "field_selections": [
+          {
+            "field": "first_name",
+            "value": "Eleanor",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": null,
+            "selection_method": "ALL",
+            "original_value": "Eleanor",
+            "verified_by_agent": true
+          },
+          {
+            "field": "last_name",
+            "value": "Vance",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": null,
+            "selection_method": "ALL",
+            "original_value": "Vance",
+            "verified_by_agent": true
+          },
+          {
+            "field": "age",
+            "value": "68",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": null,
+            "selection_method": "ALL",
+            "original_value": "68",
+            "verified_by_agent": true
+          },
+          {
+            "field": "email",
+            "value": "eleanor.vance@fictional-demo.test",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": null,
+            "selection_method": "ALL",
+            "original_value": "eleanor.vance@fictional-demo.test",
+            "verified_by_agent": true
+          },
+          {
+            "field": "address",
+            "value": "420 Mockingbird Lane",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": "ADDR-0104-A1",
+            "selection_method": "ALL_ADDRESS",
+            "original_value": "420 Mockingbird Lane",
+            "verified_by_agent": true
+          },
+          {
+            "field": "city",
+            "value": "Washington",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": "ADDR-0104-A1",
+            "selection_method": "ALL_ADDRESS",
+            "original_value": "Washington",
+            "verified_by_agent": true
+          },
+          {
+            "field": "state",
+            "value": "DC",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": "ADDR-0104-A1",
+            "selection_method": "ALL_ADDRESS",
+            "original_value": "DC",
+            "verified_by_agent": true
+          },
+          {
+            "field": "zip",
+            "value": "20001",
+            "source_candidate_id": "CND-0104-A",
+            "source_address_id": "ADDR-0104-A1",
+            "selection_method": "ALL_ADDRESS",
+            "original_value": "20001",
+            "verified_by_agent": true
+          }
+        ],
+        "is_mixed_source": false
+      },
+      "audit_history": [
+        {
+          "action": "CREATED",
+          "by": "System",
+          "timestamp": "2026-10-30T19:10:45.811Z",
+          "details": "Lead intake submitted and QA case opened"
+        }
+      ],
+      "customer_summary": {
+        "name": "Eleanor Vance",
+        "age": 68,
+        "candidate_id": "CND-0104-A",
+        "address_id": "ADDR-0104-A1",
+        "phone_masked": "(***) ***-0104",
+        "email": "eleanor.vance@fictional-demo.test",
+        "address": "420 Mockingbird Lane",
+        "city": "Washington",
+        "state": "DC",
+        "zip": "20001"
+      },
+      "agent_summary": {
+        "agent_name": "Operations Agent",
+        "agent_id": "AGT-001",
+        "campaign": "Medicare Advantage Intake",
+        "call_reference": "",
+        "transfer_line": "Line 1 - Priority Intake"
+      },
+      "evidence": {
+        "screening_id": "045e25a7-00ce-4675-a770-619303468b57",
+        "screened_at": "2026-10-30T19:10:15.344Z",
+        "provider": "MOCK — NOT A REAL DNC CHECK",
+        "result": "CLEARED",
+        "flags": {
+          "dnc": "NO_MATCH",
+          "litigator": "NO_MATCH",
+          "suppression": "NO_MATCH",
+          "consent": "DEMO_NOT_VERIFIED"
+        },
+        "reason": "MOCK_SCREENING_ONLY",
+        "consent": "Agent demo attestation only — NOT verified consent",
+        "consent_attested_at": "2026-10-30T19:10:45.811Z"
+      },
+      "delivery_evidence": [
+        {
+          "target_id": "portal_alpha",
+          "target_name": "SmartBrains Portal",
+          "target_route": "/demo/portal-alpha",
+          "status": "DELIVERED",
+          "receipt": "RCPT-ALPHA-5-6ABE-A798B3",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T19:10:54.591Z"
+        },
+        {
+          "target_id": "portal_beta",
+          "target_name": "Partner Intake",
+          "target_route": "/demo/portal-beta",
+          "status": "DELIVERED",
+          "receipt": "RCPT-BETA-5-6ABE-C3D5AC",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T19:10:55.547Z"
+        },
+        {
+          "target_id": "portal_gamma",
+          "target_name": "Sales Registry",
+          "target_route": "/demo/portal-gamma",
+          "status": "DELIVERED",
+          "receipt": "RCPT-GAMMA-5-6ABE-EE7F8E",
+          "error": null,
+          "attempts": 2,
+          "updated_at": "2026-10-30T19:11:31.624Z"
+        },
+        {
+          "target_id": "portal_delta",
+          "target_name": "Compliance Archive",
+          "target_route": "/demo/portal-delta",
+          "status": "DELIVERED",
+          "receipt": "RCPT-DELTA-5-6ABE-8A445E",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T19:10:56.286Z"
+        }
+      ]
+    },
+    {
+      "id": "QA-OF-MVV83VSA-8384",
+      "submission_id": "OF-MVV83VSA-8384",
+      "status": "PENDING",
+      "reviewer": "",
+      "notes": "",
+      "created_at": "2026-10-30T17:05:32.074Z",
+      "updated_at": "2026-10-30T17:06:06.738Z",
+      "candidate_id": "CND-0104-A",
+      "address_id": "ADDR-0104-A1",
+      "verification": {
+        "verified_by_agent": true,
+        "verified_at": "2026-10-30T17:05:25.448Z",
+        "agent_identity": "Operations Agent (AGT-001)",
+        "manual_corrections": {},
+        "field_origins": {
+          "first_name": "RETRIEVED",
+          "last_name": "RETRIEVED",
+          "age": "RETRIEVED",
+          "email": "RETRIEVED",
+          "address": "SELECTED",
+          "city": "SELECTED",
+          "state": "SELECTED",
+          "zip": "SELECTED"
+        }
+      },
+      "audit_history": [
+        {
+          "action": "CREATED",
+          "by": "System",
+          "timestamp": "2026-10-30T17:05:32.074Z",
+          "details": "Lead intake submitted and QA case opened"
+        }
+      ],
+      "customer_summary": {
+        "name": "Eleanor Vance",
+        "age": 68,
+        "candidate_id": "CND-0104-A",
+        "address_id": "ADDR-0104-A1",
+        "phone_masked": "(***) ***-0104",
+        "email": "eleanor.vance@fictional-demo.test",
+        "address": "420 Mockingbird Lane",
+        "city": "Washington",
+        "state": "DC",
+        "zip": "20001"
+      },
+      "agent_summary": {
+        "agent_name": "Operations Agent",
+        "agent_id": "AGT-001",
+        "campaign": "Medicare Advantage Intake",
+        "call_reference": "",
+        "transfer_line": "Line 1 - Priority Intake"
+      },
+      "evidence": {
+        "screening_id": "571153b9-7bb4-489e-8fa9-4ac73986faec",
+        "screened_at": "2026-10-30T17:05:09.088Z",
+        "provider": "MOCK — NOT A REAL DNC CHECK",
+        "result": "CLEARED",
+        "flags": {
+          "dnc": "NO_MATCH",
+          "litigator": "NO_MATCH",
+          "suppression": "NO_MATCH",
+          "consent": "DEMO_NOT_VERIFIED"
+        },
+        "reason": "MOCK_SCREENING_ONLY",
+        "consent": "Agent demo attestation only — NOT verified consent",
+        "consent_attested_at": "2026-10-30T17:05:32.075Z"
+      },
+      "delivery_evidence": [
+        {
+          "target_id": "portal_alpha",
+          "target_name": "SmartBrains Portal",
+          "target_route": "/demo/portal-alpha",
+          "status": "DELIVERED",
+          "receipt": "RCPT-ALPHA-A-8384-E8385A",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T17:05:32.592Z"
+        },
+        {
+          "target_id": "portal_beta",
+          "target_name": "Partner Intake",
+          "target_route": "/demo/portal-beta",
+          "status": "DELIVERED",
+          "receipt": "RCPT-BETA-A-8384-39B971",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T17:05:32.621Z"
+        },
+        {
+          "target_id": "portal_gamma",
+          "target_name": "Sales Registry",
+          "target_route": "/demo/portal-gamma",
+          "status": "DELIVERED",
+          "receipt": "RCPT-GAMMA-A-8384-85C8A3",
+          "error": null,
+          "attempts": 2,
+          "updated_at": "2026-10-30T17:06:06.712Z"
+        },
+        {
+          "target_id": "portal_delta",
+          "target_name": "Compliance Archive",
+          "target_route": "/demo/portal-delta",
+          "status": "DELIVERED",
+          "receipt": "RCPT-DELTA-A-8384-61C573",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T17:05:32.652Z"
+        }
+      ]
+    },
+    {
+      "id": "QA-OF-MVV4SAPR-A35E",
+      "submission_id": "OF-MVV4SAPR-A35E",
+      "status": "PENDING",
+      "reviewer": "",
+      "notes": "",
+      "created_at": "2026-10-30T15:32:32.703Z",
+      "updated_at": "2026-10-30T15:32:35.089Z",
+      "audit_history": [
+        {
+          "action": "CREATED",
+          "by": "System",
+          "timestamp": "2026-10-30T15:32:32.703Z",
+          "details": "Lead intake submitted and QA case opened"
+        }
+      ],
+      "customer_summary": {
+        "name": "Eleanor Vance",
+        "phone_masked": "(***) ***-0104",
+        "email": "eleanor.vance@fictional-demo.test",
+        "address": "420 Mockingbird Lane",
+        "city": "Washington",
+        "state": "DC",
+        "zip": "20001"
+      },
+      "agent_summary": {
+        "agent_name": "Demo Agent",
+        "agent_id": "AGT-001",
+        "campaign": "Medicare Advantage Demo",
+        "call_reference": "CALL-2026-0104",
+        "transfer_line": "Line 4 - East Intake"
+      },
+      "evidence": {
+        "screening_id": "d3396775-e812-4251-b56d-a7436024e8a8",
+        "screened_at": "2026-10-30T15:32:22.784Z",
+        "provider": "MOCK — NOT A REAL DNC CHECK",
+        "result": "CLEARED",
+        "flags": {
+          "dnc": "NO_MATCH",
+          "litigator": "NO_MATCH",
+          "suppression": "NO_MATCH",
+          "consent": "DEMO_NOT_VERIFIED"
+        },
+        "reason": "MOCK_SCREENING_ONLY",
+        "consent": "Agent demo attestation only — NOT verified consent",
+        "consent_attested_at": "2026-10-30T15:32:32.703Z"
+      },
+      "delivery_evidence": [
+        {
+          "target_id": "portal_alpha",
+          "target_name": "SmartBrains Portal",
+          "target_route": "/demo/portal-alpha",
+          "status": "DELIVERED",
+          "receipt": "RCPT-ALPHA-R-A35E-CE7553",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T15:32:32.716Z"
+        },
+        {
+          "target_id": "portal_beta",
+          "target_name": "Partner Intake",
+          "target_route": "/demo/portal-beta",
+          "status": "DELIVERED",
+          "receipt": "RCPT-BETA-R-A35E-E01F46",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T15:32:32.716Z"
+        },
+        {
+          "target_id": "portal_gamma",
+          "target_name": "Sales Registry",
+          "target_route": "/demo/portal-gamma",
+          "status": "DELIVERED",
+          "receipt": "RCPT-GAMMA-R-A35E-7C4A16",
+          "error": null,
+          "attempts": 2,
+          "updated_at": "2026-10-30T15:32:35.089Z"
+        },
+        {
+          "target_id": "portal_delta",
+          "target_name": "Compliance Archive",
+          "target_route": "/demo/portal-delta",
+          "status": "DELIVERED",
+          "receipt": "RCPT-DELTA-R-A35E-21A290",
+          "error": null,
+          "attempts": 1,
+          "updated_at": "2026-10-30T15:32:32.717Z"
+        }
+      ]
+    },
+    {
       "id": "QA-OF-MVV4B320-51CC",
       "submission_id": "OF-MVV4B320-51CC",
       "status": "PENDING",
@@ -944,6 +2952,307 @@
   ],
   "events": [
     {
+      "id": "955f4e94-3d2b-4e13-8f57-a31906c16ee6",
+      "kind": "delivery",
+      "message": "SmartBrains Portal: DELIVERED (RCPT-ALPHA-4-75FC-34BED4)",
+      "ref": "OF-MVVEHHW4-75FC",
+      "at": "2026-10-30T20:07:07.968Z"
+    },
+    {
+      "id": "cbd137f0-861b-4fa7-be18-21e4f223e429",
+      "kind": "delivery",
+      "message": "Compliance Archive: DELIVERED (RCPT-DELTA-4-75FC-25A5A5)",
+      "ref": "OF-MVVEHHW4-75FC",
+      "at": "2026-10-30T20:04:56.384Z"
+    },
+    {
+      "id": "c406a9b2-0c46-440f-9776-51907023a242",
+      "kind": "delivery",
+      "message": "Sales Registry: FAILED - Simulated connection timeout to Sales Registry (attempt 1)",
+      "ref": "OF-MVVEHHW4-75FC",
+      "at": "2026-10-30T20:04:46.141Z"
+    },
+    {
+      "id": "61699269-cb2a-4dc0-af66-b70a986f21d8",
+      "kind": "delivery",
+      "message": "Partner Intake: FAILED - page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3000/demo/portal-alpha\", waiting until \"load\"\u001b[22m\n",
+      "ref": "OF-MVVEHHW4-75FC",
+      "at": "2026-10-30T20:04:46.139Z"
+    },
+    {
+      "id": "a04479f8-77fb-469b-88b1-33653bf88e7b",
+      "kind": "delivery",
+      "message": "SmartBrains Portal: FAILED - page.goto: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3000/demo/portal-alpha\", waiting until \"load\"\u001b[22m\n",
+      "ref": "OF-MVVEHHW4-75FC",
+      "at": "2026-10-30T20:04:31.030Z"
+    },
+    {
+      "id": "ed6955f9-4883-4db3-b7a4-6348014d9dac",
+      "kind": "submission",
+      "message": "Demo lead accepted for mock fan-out: OF-MVVEHHW4-75FC",
+      "ref": "OF-MVVEHHW4-75FC",
+      "at": "2026-10-30T20:04:04.956Z"
+    },
+    {
+      "id": "13213322-d51d-4a02-8ee7-39e421b3b847",
+      "kind": "lookup",
+      "message": "Customer lookup: FOUND for (***) ***-0104",
+      "ref": "b4f8b48d-3f14-45e8-806c-c02b578dd4b2",
+      "at": "2026-10-30T20:02:54.878Z"
+    },
+    {
+      "id": "01f60613-9270-4ba7-9812-d95f8dd7cf01",
+      "kind": "screening",
+      "message": "Synthetic screening: CLEARED for (***) ***-0104",
+      "ref": "b4f8b48d-3f14-45e8-806c-c02b578dd4b2",
+      "at": "2026-10-30T20:02:54.831Z"
+    },
+    {
+      "id": "d4f699bf-eee0-4b33-bf21-d2d8f653f163",
+      "kind": "delivery",
+      "message": "Compliance Archive: DELIVERED (RCPT-DELTA-0-A7EA-C680A9)",
+      "ref": "OF-MVVCO7J0-A7EA",
+      "at": "2026-10-30T19:13:50.424Z"
+    },
+    {
+      "id": "c377b852-f58b-4bf5-be03-ac5b69d47390",
+      "kind": "delivery",
+      "message": "Sales Registry: FAILED - Simulated connection timeout to Sales Registry (attempt 1)",
+      "ref": "OF-MVVCO7J0-A7EA",
+      "at": "2026-10-30T19:13:50.398Z"
+    },
+    {
+      "id": "de90d14b-1e4c-4a8d-9e36-b07402ce3c6e",
+      "kind": "delivery",
+      "message": "Partner Intake: DELIVERED (RCPT-BETA-0-A7EA-0F9D20)",
+      "ref": "OF-MVVCO7J0-A7EA",
+      "at": "2026-10-30T19:13:49.697Z"
+    },
+    {
+      "id": "5fd3e40b-10ee-463d-8d4e-bb91be2bce31",
+      "kind": "delivery",
+      "message": "SmartBrains Portal: DELIVERED (RCPT-ALPHA-0-A7EA-E497BB)",
+      "ref": "OF-MVVCO7J0-A7EA",
+      "at": "2026-10-30T19:13:48.972Z"
+    },
+    {
+      "id": "790d40bf-afac-4eb8-a431-e8082753455b",
+      "kind": "submission",
+      "message": "Demo lead accepted for mock fan-out: OF-MVVCO7J0-A7EA",
+      "ref": "OF-MVVCO7J0-A7EA",
+      "at": "2026-10-30T19:13:18.878Z"
+    },
+    {
+      "id": "3b40174e-a376-4c14-b8ee-1152be01834a",
+      "kind": "lookup",
+      "message": "Customer lookup: FOUND for (***) ***-0104",
+      "ref": "2e4e559d-3a93-4f08-8e9f-643f74bfd4f0",
+      "at": "2026-10-30T19:12:53.369Z"
+    },
+    {
+      "id": "6ae5651f-f4c1-46c0-8af5-d7a9977f1ea4",
+      "kind": "screening",
+      "message": "Synthetic screening: CLEARED for (***) ***-0104",
+      "ref": "2e4e559d-3a93-4f08-8e9f-643f74bfd4f0",
+      "at": "2026-10-30T19:12:53.332Z"
+    },
+    {
+      "id": "f503e6ee-49c6-4429-9438-78cdf92e3b53",
+      "kind": "delivery",
+      "message": "Sales Registry: DELIVERED (RCPT-GAMMA-5-6ABE-EE7F8E)",
+      "ref": "OF-MVVCKXF5-6ABE",
+      "at": "2026-10-30T19:11:31.646Z"
+    },
+    {
+      "id": "54b914d1-324b-40b9-8358-07b096f2d641",
+      "kind": "delivery",
+      "message": "Compliance Archive: DELIVERED (RCPT-DELTA-5-6ABE-8A445E)",
+      "ref": "OF-MVVCKXF5-6ABE",
+      "at": "2026-10-30T19:10:56.312Z"
+    },
+    {
+      "id": "2e2da294-2e6a-4f8c-af95-21aa987db330",
+      "kind": "delivery",
+      "message": "Sales Registry: FAILED - Simulated connection timeout to Sales Registry (attempt 1)",
+      "ref": "OF-MVVCKXF5-6ABE",
+      "at": "2026-10-30T19:10:56.286Z"
+    },
+    {
+      "id": "c57da3fb-2f31-4ae9-8441-3c8da6a1c19b",
+      "kind": "delivery",
+      "message": "Partner Intake: DELIVERED (RCPT-BETA-5-6ABE-C3D5AC)",
+      "ref": "OF-MVVCKXF5-6ABE",
+      "at": "2026-10-30T19:10:55.567Z"
+    },
+    {
+      "id": "b0a138f6-4319-49f2-b7b0-d30a220dfd7c",
+      "kind": "delivery",
+      "message": "SmartBrains Portal: DELIVERED (RCPT-ALPHA-5-6ABE-A798B3)",
+      "ref": "OF-MVVCKXF5-6ABE",
+      "at": "2026-10-30T19:10:54.610Z"
+    },
+    {
+      "id": "781aab63-663e-4f1f-b792-2caabd5f570a",
+      "kind": "submission",
+      "message": "Demo lead accepted for mock fan-out: OF-MVVCKXF5-6ABE",
+      "ref": "OF-MVVCKXF5-6ABE",
+      "at": "2026-10-30T19:10:45.811Z"
+    },
+    {
+      "id": "48504740-29c3-4536-8174-f2f58e438e3a",
+      "kind": "lookup",
+      "message": "Customer lookup: FOUND for (***) ***-0104",
+      "ref": "045e25a7-00ce-4675-a770-619303468b57",
+      "at": "2026-10-30T19:10:15.380Z"
+    },
+    {
+      "id": "e1afc1c9-9130-45af-ac14-c82e9e6294cb",
+      "kind": "screening",
+      "message": "Synthetic screening: CLEARED for (***) ***-0104",
+      "ref": "045e25a7-00ce-4675-a770-619303468b57",
+      "at": "2026-10-30T19:10:15.344Z"
+    },
+    {
+      "id": "befeab81-57ed-4e54-92fe-1cd5e2efb9fd",
+      "kind": "delivery",
+      "message": "Sales Registry: DELIVERED (RCPT-GAMMA-A-8384-85C8A3)",
+      "ref": "OF-MVV83VSA-8384",
+      "at": "2026-10-30T17:06:06.738Z"
+    },
+    {
+      "id": "6908caaf-c4d9-4087-8023-ba6359f199be",
+      "kind": "delivery",
+      "message": "Compliance Archive: DELIVERED (RCPT-DELTA-A-8384-61C573)",
+      "ref": "OF-MVV83VSA-8384",
+      "at": "2026-10-30T17:05:32.682Z"
+    },
+    {
+      "id": "5db682eb-71f4-4b4a-8593-899202a347d4",
+      "kind": "delivery",
+      "message": "Sales Registry: FAILED - Simulated connection timeout to Sales Registry (attempt 1)",
+      "ref": "OF-MVV83VSA-8384",
+      "at": "2026-10-30T17:05:32.652Z"
+    },
+    {
+      "id": "2f1268c1-2e5b-4e9e-b769-cb61aa1a611e",
+      "kind": "delivery",
+      "message": "Partner Intake: DELIVERED (RCPT-BETA-A-8384-39B971)",
+      "ref": "OF-MVV83VSA-8384",
+      "at": "2026-10-30T17:05:32.652Z"
+    },
+    {
+      "id": "e8da5b51-5d68-462e-91cd-5fc3db2c4a16",
+      "kind": "delivery",
+      "message": "SmartBrains Portal: DELIVERED (RCPT-ALPHA-A-8384-E8385A)",
+      "ref": "OF-MVV83VSA-8384",
+      "at": "2026-10-30T17:05:32.621Z"
+    },
+    {
+      "id": "582dd65e-f4cf-4de0-9676-60f5c9de94b3",
+      "kind": "submission",
+      "message": "Demo lead accepted for mock fan-out: OF-MVV83VSA-8384",
+      "ref": "OF-MVV83VSA-8384",
+      "at": "2026-10-30T17:05:32.075Z"
+    },
+    {
+      "id": "e4a4165f-4bc1-4f69-836b-733908a463c4",
+      "kind": "lookup",
+      "message": "Customer lookup: FOUND for (***) ***-0104",
+      "ref": "571153b9-7bb4-489e-8fa9-4ac73986faec",
+      "at": "2026-10-30T17:05:09.109Z"
+    },
+    {
+      "id": "70836970-c47e-4322-a7cd-98378b5426d1",
+      "kind": "screening",
+      "message": "Synthetic screening: CLEARED for (***) ***-0104",
+      "ref": "571153b9-7bb4-489e-8fa9-4ac73986faec",
+      "at": "2026-10-30T17:05:09.088Z"
+    },
+    {
+      "id": "36e0e0fe-550b-490c-ae27-99d88327074b",
+      "kind": "lookup",
+      "message": "Customer lookup: FOUND for (***) ***-0104",
+      "ref": "4110ddac-8f0d-4110-9815-7597f74391c5",
+      "at": "2026-10-30T16:59:29.861Z"
+    },
+    {
+      "id": "1500c8fd-cb67-4367-b9ee-ff9526449dff",
+      "kind": "screening",
+      "message": "Synthetic screening: CLEARED for (***) ***-0104",
+      "ref": "4110ddac-8f0d-4110-9815-7597f74391c5",
+      "at": "2026-10-30T16:59:29.842Z"
+    },
+    {
+      "id": "25d4e09a-43aa-485f-bc70-15813201fa54",
+      "kind": "lookup",
+      "message": "Customer lookup: FOUND for (***) ***-0104",
+      "ref": "0e12a04c-c543-4081-8db3-44d3f685129f",
+      "at": "2026-10-30T16:10:35.194Z"
+    },
+    {
+      "id": "4fa0179e-0a37-4c3b-bfc9-ff4124583e52",
+      "kind": "screening",
+      "message": "Synthetic screening: CLEARED for (***) ***-0104",
+      "ref": "0e12a04c-c543-4081-8db3-44d3f685129f",
+      "at": "2026-10-30T16:10:35.154Z"
+    },
+    {
+      "id": "63fcb0ea-3750-409c-b633-821b88b6a02b",
+      "kind": "delivery",
+      "message": "Sales Registry: DELIVERED (RCPT-GAMMA-R-A35E-7C4A16)",
+      "ref": "OF-MVV4SAPR-A35E",
+      "at": "2026-10-30T15:32:35.089Z"
+    },
+    {
+      "id": "e8b5d859-8627-4565-b507-f3cdfb2bc6e1",
+      "kind": "delivery",
+      "message": "Compliance Archive: DELIVERED (RCPT-DELTA-R-A35E-21A290)",
+      "ref": "OF-MVV4SAPR-A35E",
+      "at": "2026-10-30T15:32:32.717Z"
+    },
+    {
+      "id": "b62edf7c-34e9-4261-b2fa-b3588ba9a6be",
+      "kind": "delivery",
+      "message": "Sales Registry: FAILED - Simulated connection timeout to Sales Registry (attempt 1)",
+      "ref": "OF-MVV4SAPR-A35E",
+      "at": "2026-10-30T15:32:32.717Z"
+    },
+    {
+      "id": "74120b78-3e4b-4e18-b4a7-de5507ffd968",
+      "kind": "delivery",
+      "message": "Partner Intake: DELIVERED (RCPT-BETA-R-A35E-E01F46)",
+      "ref": "OF-MVV4SAPR-A35E",
+      "at": "2026-10-30T15:32:32.716Z"
+    },
+    {
+      "id": "f618d3a4-3fc8-4d52-a22c-99c61ad228cc",
+      "kind": "delivery",
+      "message": "SmartBrains Portal: DELIVERED (RCPT-ALPHA-R-A35E-CE7553)",
+      "ref": "OF-MVV4SAPR-A35E",
+      "at": "2026-10-30T15:32:32.716Z"
+    },
+    {
+      "id": "76b922ea-e54f-4d2a-9179-737fe84a22f9",
+      "kind": "submission",
+      "message": "Demo lead accepted for mock fan-out: OF-MVV4SAPR-A35E",
+      "ref": "OF-MVV4SAPR-A35E",
+      "at": "2026-10-30T15:32:32.703Z"
+    },
+    {
+      "id": "ef188477-ddd0-4149-8a05-b762a80cfacd",
+      "kind": "lookup",
+      "message": "Customer lookup: FOUND for (***) ***-0104",
+      "ref": "d3396775-e812-4251-b56d-a7436024e8a8",
+      "at": "2026-10-30T15:32:22.800Z"
+    },
+    {
+      "id": "5bfeec1b-cfcc-489b-8e34-1c4b4bd287a3",
+      "kind": "screening",
+      "message": "Synthetic screening: CLEARED for (***) ***-0104",
+      "ref": "d3396775-e812-4251-b56d-a7436024e8a8",
+      "at": "2026-10-30T15:32:22.784Z"
+    },
+    {
       "id": "997cea11-76b1-4f5a-aa65-7ff653e4d24d",
       "kind": "delivery",
       "message": "Sales Registry: DELIVERED (RCPT-GAMMA-0-51CC-5776E0)",
@@ -1213,6 +3522,146 @@
   "portals": {
     "portal_alpha": [
       {
+        "record_id": "REC-c3a33324",
+        "lead_id": "OF-MVVEHHW4-75FC",
+        "receipt": "RCPT-ALPHA-4-75FC-34BED4",
+        "delivered_at": "2026-10-30T20:07:07.878Z",
+        "attempts": 2,
+        "data": {
+          "sb_lead_id": "OF-MVVEHHW4-75FC",
+          "applicant_first_name": "Eleanor",
+          "applicant_last_name": "Vance",
+          "applicant_phone_masked": "(***) ***-0104",
+          "applicant_email": "eleanor.vance@fictional-demo.test",
+          "residential_address": "420 Mockingbird Lane",
+          "residential_city": "Washington",
+          "residential_state": "DC",
+          "residential_zip": "20001",
+          "producer_name": "Operations Agent",
+          "producer_npr_id": "AGT-001",
+          "marketing_campaign": "Medicare Advantage Intake",
+          "telephony_session_ref": "",
+          "pre_screen_ref": "b4f8b48d-3f14-45e8-806c-c02b578dd4b2",
+          "compliance_status": "CLEARED"
+        }
+      },
+      {
+        "record_id": "REC-2f83d742",
+        "lead_id": "OF-DEMO-LEAD-01",
+        "receipt": "RCPT-ALPHA-EAD-01-AB2D68",
+        "delivered_at": "2026-10-30T19:31:38.173Z",
+        "attempts": 1,
+        "data": {
+          "sb_lead_id": "OF-DEMO-LEAD-01",
+          "applicant_first_name": "Thomas",
+          "applicant_last_name": "Frisby",
+          "applicant_phone_masked": "(202) 555-0144",
+          "residential_zip": "33573",
+          "producer_name": "Visible Demo Agent",
+          "producer_npr_id": "AGT-DEMO",
+          "marketing_campaign": "Medicare • VISIBLE DEMO",
+          "telephony_session_ref": "CALL-REF-DEMO",
+          "pre_screen_ref": "SCR-DEMO-01",
+          "compliance_status": "CLEARED"
+        }
+      },
+      {
+        "record_id": "REC-37546253",
+        "lead_id": "OF-MVVCO7J0-A7EA",
+        "receipt": "RCPT-ALPHA-0-A7EA-E497BB",
+        "delivered_at": "2026-10-30T19:13:48.972Z",
+        "attempts": 1,
+        "data": {
+          "sb_lead_id": "OF-MVVCO7J0-A7EA",
+          "applicant_first_name": "Eleanor",
+          "applicant_last_name": "Vance-Smith",
+          "applicant_phone_masked": "(***) ***-0104",
+          "applicant_email": "e.vancesmith@fictional-demo.test",
+          "residential_address": "88 Constitution Ave NW",
+          "residential_city": "Washington",
+          "residential_state": "DC",
+          "residential_zip": "20004",
+          "producer_name": "Operations Agent",
+          "producer_npr_id": "AGT-001",
+          "marketing_campaign": "Medicare Advantage Intake",
+          "telephony_session_ref": "",
+          "pre_screen_ref": "2e4e559d-3a93-4f08-8e9f-643f74bfd4f0",
+          "compliance_status": "CLEARED"
+        }
+      },
+      {
+        "record_id": "REC-063062c5",
+        "lead_id": "OF-MVVCKXF5-6ABE",
+        "receipt": "RCPT-ALPHA-5-6ABE-A798B3",
+        "delivered_at": "2026-10-30T19:10:54.610Z",
+        "attempts": 1,
+        "data": {
+          "sb_lead_id": "OF-MVVCKXF5-6ABE",
+          "applicant_first_name": "Eleanor",
+          "applicant_last_name": "Vance",
+          "applicant_phone_masked": "(***) ***-0104",
+          "applicant_email": "eleanor.vance@fictional-demo.test",
+          "residential_address": "420 Mockingbird Lane",
+          "residential_city": "Washington",
+          "residential_state": "DC",
+          "residential_zip": "20001",
+          "producer_name": "Operations Agent",
+          "producer_npr_id": "AGT-001",
+          "marketing_campaign": "Medicare Advantage Intake",
+          "telephony_session_ref": "",
+          "pre_screen_ref": "045e25a7-00ce-4675-a770-619303468b57",
+          "compliance_status": "CLEARED"
+        }
+      },
+      {
+        "record_id": "REC-87a3b286",
+        "lead_id": "OF-MVV83VSA-8384",
+        "receipt": "RCPT-ALPHA-A-8384-E8385A",
+        "delivered_at": "2026-10-30T17:05:32.621Z",
+        "attempts": 1,
+        "data": {
+          "sb_lead_id": "OF-MVV83VSA-8384",
+          "applicant_first_name": "Eleanor",
+          "applicant_last_name": "Vance",
+          "applicant_phone_masked": "(***) ***-0104",
+          "applicant_email": "eleanor.vance@fictional-demo.test",
+          "residential_address": "420 Mockingbird Lane",
+          "residential_city": "Washington",
+          "residential_state": "DC",
+          "residential_zip": "20001",
+          "producer_name": "Operations Agent",
+          "producer_npr_id": "AGT-001",
+          "marketing_campaign": "Medicare Advantage Intake",
+          "telephony_session_ref": "",
+          "pre_screen_ref": "571153b9-7bb4-489e-8fa9-4ac73986faec",
+          "compliance_status": "CLEARED"
+        }
+      },
+      {
+        "record_id": "REC-f13c6f88",
+        "lead_id": "OF-MVV4SAPR-A35E",
+        "receipt": "RCPT-ALPHA-R-A35E-CE7553",
+        "delivered_at": "2026-10-30T15:32:32.716Z",
+        "attempts": 1,
+        "data": {
+          "sb_lead_id": "OF-MVV4SAPR-A35E",
+          "applicant_first_name": "Eleanor",
+          "applicant_last_name": "Vance",
+          "applicant_phone_masked": "(***) ***-0104",
+          "applicant_email": "eleanor.vance@fictional-demo.test",
+          "residential_address": "420 Mockingbird Lane",
+          "residential_city": "Washington",
+          "residential_state": "DC",
+          "residential_zip": "20001",
+          "producer_name": "Demo Agent",
+          "producer_npr_id": "AGT-001",
+          "marketing_campaign": "Medicare Advantage Demo",
+          "telephony_session_ref": "CALL-2026-0104",
+          "pre_screen_ref": "d3396775-e812-4251-b56d-a7436024e8a8",
+          "compliance_status": "CLEARED"
+        }
+      },
+      {
         "record_id": "REC-f43a2ded",
         "lead_id": "OF-MVV4B320-51CC",
         "receipt": "RCPT-ALPHA-0-51CC-E175CA",
@@ -1310,6 +3759,147 @@
       }
     ],
     "portal_beta": [
+      {
+        "record_id": "REC-dbcdb90b",
+        "lead_id": "OF-DEMO-LEAD-01",
+        "receipt": "RCPT-BETA-EAD-01-1E5D7E",
+        "delivered_at": "2026-10-30T19:31:38.592Z",
+        "attempts": 1,
+        "data": {
+          "partnerTrackingId": "OF-DEMO-LEAD-01",
+          "consumer": {
+            "givenName": "Thomas",
+            "familyName": "Frisby",
+            "phoneMasked": "(202) 555-0144",
+            "postalLocation": {
+              "postalCode": "33573"
+            }
+          },
+          "brokerAffiliation": {
+            "representativeName": "Visible Demo Agent",
+            "representativeId": "AGT-DEMO"
+          },
+          "sourceCampaign": "Medicare • VISIBLE DEMO",
+          "inboundTransferLine": "Line 1 - Priority",
+          "screeningToken": "SCR-DEMO-01"
+        }
+      },
+      {
+        "record_id": "REC-6404046c",
+        "lead_id": "OF-MVVCO7J0-A7EA",
+        "receipt": "RCPT-BETA-0-A7EA-0F9D20",
+        "delivered_at": "2026-10-30T19:13:49.697Z",
+        "attempts": 1,
+        "data": {
+          "partnerTrackingId": "OF-MVVCO7J0-A7EA",
+          "consumer": {
+            "givenName": "Eleanor",
+            "familyName": "Vance-Smith",
+            "contactEmail": "e.vancesmith@fictional-demo.test",
+            "phoneMasked": "(***) ***-0104",
+            "postalLocation": {
+              "street": "88 Constitution Ave NW",
+              "city": "Washington",
+              "stateCode": "DC",
+              "postalCode": "20004"
+            }
+          },
+          "brokerAffiliation": {
+            "representativeName": "Operations Agent",
+            "representativeId": "AGT-001"
+          },
+          "sourceCampaign": "Medicare Advantage Intake",
+          "inboundTransferLine": "Line 1 - Priority Intake",
+          "screeningToken": "2e4e559d-3a93-4f08-8e9f-643f74bfd4f0"
+        }
+      },
+      {
+        "record_id": "REC-fbb56e21",
+        "lead_id": "OF-MVVCKXF5-6ABE",
+        "receipt": "RCPT-BETA-5-6ABE-C3D5AC",
+        "delivered_at": "2026-10-30T19:10:55.567Z",
+        "attempts": 1,
+        "data": {
+          "partnerTrackingId": "OF-MVVCKXF5-6ABE",
+          "consumer": {
+            "givenName": "Eleanor",
+            "familyName": "Vance",
+            "contactEmail": "eleanor.vance@fictional-demo.test",
+            "phoneMasked": "(***) ***-0104",
+            "postalLocation": {
+              "street": "420 Mockingbird Lane",
+              "city": "Washington",
+              "stateCode": "DC",
+              "postalCode": "20001"
+            }
+          },
+          "brokerAffiliation": {
+            "representativeName": "Operations Agent",
+            "representativeId": "AGT-001"
+          },
+          "sourceCampaign": "Medicare Advantage Intake",
+          "inboundTransferLine": "Line 1 - Priority Intake",
+          "screeningToken": "045e25a7-00ce-4675-a770-619303468b57"
+        }
+      },
+      {
+        "record_id": "REC-bf259ae5",
+        "lead_id": "OF-MVV83VSA-8384",
+        "receipt": "RCPT-BETA-A-8384-39B971",
+        "delivered_at": "2026-10-30T17:05:32.652Z",
+        "attempts": 1,
+        "data": {
+          "partnerTrackingId": "OF-MVV83VSA-8384",
+          "consumer": {
+            "givenName": "Eleanor",
+            "familyName": "Vance",
+            "contactEmail": "eleanor.vance@fictional-demo.test",
+            "phoneMasked": "(***) ***-0104",
+            "postalLocation": {
+              "street": "420 Mockingbird Lane",
+              "city": "Washington",
+              "stateCode": "DC",
+              "postalCode": "20001"
+            }
+          },
+          "brokerAffiliation": {
+            "representativeName": "Operations Agent",
+            "representativeId": "AGT-001"
+          },
+          "sourceCampaign": "Medicare Advantage Intake",
+          "inboundTransferLine": "Line 1 - Priority Intake",
+          "screeningToken": "571153b9-7bb4-489e-8fa9-4ac73986faec"
+        }
+      },
+      {
+        "record_id": "REC-6bd8f7a3",
+        "lead_id": "OF-MVV4SAPR-A35E",
+        "receipt": "RCPT-BETA-R-A35E-E01F46",
+        "delivered_at": "2026-10-30T15:32:32.716Z",
+        "attempts": 1,
+        "data": {
+          "partnerTrackingId": "OF-MVV4SAPR-A35E",
+          "consumer": {
+            "givenName": "Eleanor",
+            "familyName": "Vance",
+            "contactEmail": "eleanor.vance@fictional-demo.test",
+            "phoneMasked": "(***) ***-0104",
+            "postalLocation": {
+              "street": "420 Mockingbird Lane",
+              "city": "Washington",
+              "stateCode": "DC",
+              "postalCode": "20001"
+            }
+          },
+          "brokerAffiliation": {
+            "representativeName": "Demo Agent",
+            "representativeId": "AGT-001"
+          },
+          "sourceCampaign": "Medicare Advantage Demo",
+          "inboundTransferLine": "Line 4 - East Intake",
+          "screeningToken": "d3396775-e812-4251-b56d-a7436024e8a8"
+        }
+      },
       {
         "record_id": "REC-84890371",
         "lead_id": "OF-MVV4B320-51CC",
@@ -1429,6 +4019,97 @@
     ],
     "portal_gamma": [
       {
+        "record_id": "REC-9bfa208c",
+        "lead_id": "OF-DEMO-LEAD-01",
+        "receipt": "RCPT-GAMMA-EAD-01-77BB14",
+        "delivered_at": "2026-10-30T19:31:40.175Z",
+        "attempts": 2,
+        "data": {
+          "SALES_OPP_ID": "OF-DEMO-LEAD-01",
+          "PROSPECT_FIRST": "Thomas",
+          "PROSPECT_LAST": "Frisby",
+          "PROSPECT_PHONE": "(202) 555-0144",
+          "LOCATION_ZIP": "33573",
+          "ASSIGNED_REP_NAME": "Visible Demo Agent",
+          "ASSIGNED_REP_CODE": "AGT-DEMO",
+          "PROGRAM_NAME": "Medicare • VISIBLE DEMO",
+          "CALL_REF_ID": "CALL-REF-DEMO",
+          "MOCK_DNC_CLEARANCE": "VERIFIED_MOCK"
+        }
+      },
+      {
+        "record_id": "REC-582c4749",
+        "lead_id": "OF-MVVCKXF5-6ABE",
+        "receipt": "RCPT-GAMMA-5-6ABE-EE7F8E",
+        "delivered_at": "2026-10-30T19:11:31.646Z",
+        "attempts": 2,
+        "data": {
+          "SALES_OPP_ID": "OF-MVVCKXF5-6ABE",
+          "PROSPECT_FULL_NAME": "Eleanor Vance",
+          "PROSPECT_FIRST": "Eleanor",
+          "PROSPECT_LAST": "Vance",
+          "PROSPECT_PHONE": "(***) ***-0104",
+          "PROSPECT_EMAIL": "eleanor.vance@fictional-demo.test",
+          "LOCATION_STREET": "420 Mockingbird Lane",
+          "LOCATION_CITY": "Washington",
+          "LOCATION_STATE": "DC",
+          "LOCATION_ZIP": "20001",
+          "ASSIGNED_REP_NAME": "Operations Agent",
+          "ASSIGNED_REP_CODE": "AGT-001",
+          "PROGRAM_NAME": "Medicare Advantage Intake",
+          "CALL_REF_ID": "",
+          "MOCK_DNC_CLEARANCE": "VERIFIED_MOCK"
+        }
+      },
+      {
+        "record_id": "REC-aa79db93",
+        "lead_id": "OF-MVV83VSA-8384",
+        "receipt": "RCPT-GAMMA-A-8384-85C8A3",
+        "delivered_at": "2026-10-30T17:06:06.738Z",
+        "attempts": 2,
+        "data": {
+          "SALES_OPP_ID": "OF-MVV83VSA-8384",
+          "PROSPECT_FULL_NAME": "Eleanor Vance",
+          "PROSPECT_FIRST": "Eleanor",
+          "PROSPECT_LAST": "Vance",
+          "PROSPECT_PHONE": "(***) ***-0104",
+          "PROSPECT_EMAIL": "eleanor.vance@fictional-demo.test",
+          "LOCATION_STREET": "420 Mockingbird Lane",
+          "LOCATION_CITY": "Washington",
+          "LOCATION_STATE": "DC",
+          "LOCATION_ZIP": "20001",
+          "ASSIGNED_REP_NAME": "Operations Agent",
+          "ASSIGNED_REP_CODE": "AGT-001",
+          "PROGRAM_NAME": "Medicare Advantage Intake",
+          "CALL_REF_ID": "",
+          "MOCK_DNC_CLEARANCE": "VERIFIED_MOCK"
+        }
+      },
+      {
+        "record_id": "REC-e7178d53",
+        "lead_id": "OF-MVV4SAPR-A35E",
+        "receipt": "RCPT-GAMMA-R-A35E-7C4A16",
+        "delivered_at": "2026-10-30T15:32:35.089Z",
+        "attempts": 2,
+        "data": {
+          "SALES_OPP_ID": "OF-MVV4SAPR-A35E",
+          "PROSPECT_FULL_NAME": "Eleanor Vance",
+          "PROSPECT_FIRST": "Eleanor",
+          "PROSPECT_LAST": "Vance",
+          "PROSPECT_PHONE": "(***) ***-0104",
+          "PROSPECT_EMAIL": "eleanor.vance@fictional-demo.test",
+          "LOCATION_STREET": "420 Mockingbird Lane",
+          "LOCATION_CITY": "Washington",
+          "LOCATION_STATE": "DC",
+          "LOCATION_ZIP": "20001",
+          "ASSIGNED_REP_NAME": "Demo Agent",
+          "ASSIGNED_REP_CODE": "AGT-001",
+          "PROGRAM_NAME": "Medicare Advantage Demo",
+          "CALL_REF_ID": "CALL-2026-0104",
+          "MOCK_DNC_CLEARANCE": "VERIFIED_MOCK"
+        }
+      },
+      {
         "record_id": "REC-bfbf7768",
         "lead_id": "OF-MVV4B320-51CC",
         "receipt": "RCPT-GAMMA-0-51CC-5776E0",
@@ -1526,6 +4207,218 @@
       }
     ],
     "portal_delta": [
+      {
+        "record_id": "REC-59ca0c73",
+        "lead_id": "OF-MVVEHHW4-75FC",
+        "receipt": "RCPT-DELTA-4-75FC-25A5A5",
+        "delivered_at": "2026-10-30T20:04:56.279Z",
+        "attempts": 1,
+        "data": {
+          "archive_record_id": "ARC-OF-MVVEHHW4-75FC",
+          "original_lead_ref": "OF-MVVEHHW4-75FC",
+          "subject_identity": {
+            "first_name": "Eleanor",
+            "last_name": "Vance",
+            "masked_ani": "(***) ***-0104",
+            "email_hash_or_val": "eleanor.vance@fictional-demo.test",
+            "jurisdiction_zip": "20001",
+            "jurisdiction_state": "DC"
+          },
+          "intake_officer": {
+            "name": "Operations Agent",
+            "identifier": "AGT-001"
+          },
+          "evidentiary_audit": {
+            "dnc_screening_id": "b4f8b48d-3f14-45e8-806c-c02b578dd4b2",
+            "dnc_mock_result": "CLEARED",
+            "dnc_mock_provider": "MOCK — NOT A REAL DNC CHECK",
+            "dnc_checked_timestamp": "2026-10-30T20:02:54.831Z",
+            "dnc_flags": {
+              "dnc": "NO_MATCH",
+              "litigator": "NO_MATCH",
+              "suppression": "NO_MATCH",
+              "consent": "DEMO_NOT_VERIFIED"
+            },
+            "attestation_confirmed": true
+          },
+          "archived_at": "2026-10-30T20:04:04.956Z"
+        }
+      },
+      {
+        "record_id": "REC-795d4baa",
+        "lead_id": "OF-DEMO-LEAD-01",
+        "receipt": "RCPT-DELTA-EAD-01-0299C7",
+        "delivered_at": "2026-10-30T19:31:40.608Z",
+        "attempts": 1,
+        "data": {
+          "archive_record_id": "ARC-OF-DEMO-LEAD-01",
+          "original_lead_ref": "OF-DEMO-LEAD-01",
+          "subject_identity": {
+            "first_name": "Thomas",
+            "last_name": "Frisby",
+            "masked_ani": "(202) 555-0144",
+            "email_hash_or_val": "N/A",
+            "jurisdiction_zip": "33573"
+          },
+          "intake_officer": {
+            "name": "Visible Demo Agent",
+            "identifier": "AGT-DEMO"
+          },
+          "evidentiary_audit": {
+            "dnc_screening_id": "SCR-DEMO-01",
+            "dnc_mock_result": "CLEARED"
+          },
+          "archived_at": "2026-10-30T19:31:21.153Z"
+        }
+      },
+      {
+        "record_id": "REC-e6fc4c26",
+        "lead_id": "OF-MVVCO7J0-A7EA",
+        "receipt": "RCPT-DELTA-0-A7EA-C680A9",
+        "delivered_at": "2026-10-30T19:13:50.424Z",
+        "attempts": 1,
+        "data": {
+          "archive_record_id": "ARC-OF-MVVCO7J0-A7EA",
+          "original_lead_ref": "OF-MVVCO7J0-A7EA",
+          "subject_identity": {
+            "first_name": "Eleanor",
+            "last_name": "Vance-Smith",
+            "masked_ani": "(***) ***-0104",
+            "email_hash_or_val": "e.vancesmith@fictional-demo.test",
+            "jurisdiction_zip": "20004",
+            "jurisdiction_state": "DC"
+          },
+          "intake_officer": {
+            "name": "Operations Agent",
+            "identifier": "AGT-001"
+          },
+          "evidentiary_audit": {
+            "dnc_screening_id": "2e4e559d-3a93-4f08-8e9f-643f74bfd4f0",
+            "dnc_mock_result": "CLEARED",
+            "dnc_mock_provider": "MOCK — NOT A REAL DNC CHECK",
+            "dnc_checked_timestamp": "2026-10-30T19:12:53.332Z",
+            "dnc_flags": {
+              "dnc": "NO_MATCH",
+              "litigator": "NO_MATCH",
+              "suppression": "NO_MATCH",
+              "consent": "DEMO_NOT_VERIFIED"
+            },
+            "attestation_confirmed": true
+          },
+          "archived_at": "2026-10-30T19:13:18.878Z"
+        }
+      },
+      {
+        "record_id": "REC-e9b88ade",
+        "lead_id": "OF-MVVCKXF5-6ABE",
+        "receipt": "RCPT-DELTA-5-6ABE-8A445E",
+        "delivered_at": "2026-10-30T19:10:56.312Z",
+        "attempts": 1,
+        "data": {
+          "archive_record_id": "ARC-OF-MVVCKXF5-6ABE",
+          "original_lead_ref": "OF-MVVCKXF5-6ABE",
+          "subject_identity": {
+            "first_name": "Eleanor",
+            "last_name": "Vance",
+            "masked_ani": "(***) ***-0104",
+            "email_hash_or_val": "eleanor.vance@fictional-demo.test",
+            "jurisdiction_zip": "20001",
+            "jurisdiction_state": "DC"
+          },
+          "intake_officer": {
+            "name": "Operations Agent",
+            "identifier": "AGT-001"
+          },
+          "evidentiary_audit": {
+            "dnc_screening_id": "045e25a7-00ce-4675-a770-619303468b57",
+            "dnc_mock_result": "CLEARED",
+            "dnc_mock_provider": "MOCK — NOT A REAL DNC CHECK",
+            "dnc_checked_timestamp": "2026-10-30T19:10:15.344Z",
+            "dnc_flags": {
+              "dnc": "NO_MATCH",
+              "litigator": "NO_MATCH",
+              "suppression": "NO_MATCH",
+              "consent": "DEMO_NOT_VERIFIED"
+            },
+            "attestation_confirmed": true
+          },
+          "archived_at": "2026-10-30T19:10:45.811Z"
+        }
+      },
+      {
+        "record_id": "REC-0e3ab3f9",
+        "lead_id": "OF-MVV83VSA-8384",
+        "receipt": "RCPT-DELTA-A-8384-61C573",
+        "delivered_at": "2026-10-30T17:05:32.682Z",
+        "attempts": 1,
+        "data": {
+          "archive_record_id": "ARC-OF-MVV83VSA-8384",
+          "original_lead_ref": "OF-MVV83VSA-8384",
+          "subject_identity": {
+            "first_name": "Eleanor",
+            "last_name": "Vance",
+            "masked_ani": "(***) ***-0104",
+            "email_hash_or_val": "eleanor.vance@fictional-demo.test",
+            "jurisdiction_zip": "20001",
+            "jurisdiction_state": "DC"
+          },
+          "intake_officer": {
+            "name": "Operations Agent",
+            "identifier": "AGT-001"
+          },
+          "evidentiary_audit": {
+            "dnc_screening_id": "571153b9-7bb4-489e-8fa9-4ac73986faec",
+            "dnc_mock_result": "CLEARED",
+            "dnc_mock_provider": "MOCK — NOT A REAL DNC CHECK",
+            "dnc_checked_timestamp": "2026-10-30T17:05:09.088Z",
+            "dnc_flags": {
+              "dnc": "NO_MATCH",
+              "litigator": "NO_MATCH",
+              "suppression": "NO_MATCH",
+              "consent": "DEMO_NOT_VERIFIED"
+            },
+            "attestation_confirmed": true
+          },
+          "archived_at": "2026-10-30T17:05:32.074Z"
+        }
+      },
+      {
+        "record_id": "REC-05ee24ce",
+        "lead_id": "OF-MVV4SAPR-A35E",
+        "receipt": "RCPT-DELTA-R-A35E-21A290",
+        "delivered_at": "2026-10-30T15:32:32.717Z",
+        "attempts": 1,
+        "data": {
+          "archive_record_id": "ARC-OF-MVV4SAPR-A35E",
+          "original_lead_ref": "OF-MVV4SAPR-A35E",
+          "subject_identity": {
+            "first_name": "Eleanor",
+            "last_name": "Vance",
+            "masked_ani": "(***) ***-0104",
+            "email_hash_or_val": "eleanor.vance@fictional-demo.test",
+            "jurisdiction_zip": "20001",
+            "jurisdiction_state": "DC"
+          },
+          "intake_officer": {
+            "name": "Demo Agent",
+            "identifier": "AGT-001"
+          },
+          "evidentiary_audit": {
+            "dnc_screening_id": "d3396775-e812-4251-b56d-a7436024e8a8",
+            "dnc_mock_result": "CLEARED",
+            "dnc_mock_provider": "MOCK — NOT A REAL DNC CHECK",
+            "dnc_checked_timestamp": "2026-10-30T15:32:22.784Z",
+            "dnc_flags": {
+              "dnc": "NO_MATCH",
+              "litigator": "NO_MATCH",
+              "suppression": "NO_MATCH",
+              "consent": "DEMO_NOT_VERIFIED"
+            },
+            "attestation_confirmed": true
+          },
+          "archived_at": "2026-10-30T15:32:32.703Z"
+        }
+      },
       {
         "record_id": "REC-a1b77e86",
         "lead_id": "OF-MVV4B320-51CC",
