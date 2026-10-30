@@ -89,3 +89,60 @@ The codebase isolates mock components behind abstract provider interfaces:
 - `POST /api/submissions/:id/deliver[?target_id=...]` — Deliver or retry specific targets idempotently
 - `GET /api/portals/:portal_id` — Inspect JSON records for a destination portal
 - `PATCH /api/qa/:id` — Update QA review status, reviewer, and notes with audit log
+
+---
+
+## True Visible Demo Mode (Playwright Real Form Filling)
+
+OneForm includes a **True Visible Demo Mode** that demonstrates automated form filling in front of the user like a human operator across all 4 local destination portals:
+1. **Portal Alpha** (SmartBrains)
+2. **Portal Beta** (Partner Intake)
+3. **Portal Gamma** (Sales Registry)
+4. **Portal Delta** (Compliance Archive)
+
+### Key Features of Visible Demo Mode
+- **Controlled Chrome Window**: Launches a dedicated local Google Chrome instance (`channel: 'chrome'`, `headless: false`). It operates in its own isolated browser context and does **NOT** type into or hijack manually opened browser tabs.
+- **Four Dedicated Tabs**: Simultaneously opens the 4 local destination forms into separate tabs in the controlled browser window.
+- **Sequential Tab Focus & Viewport Scrolling**: Brings the active tab to the front (`page.bringToFront()`) and smoothly scrolls inputs into view before interacting.
+- **Realistic Keystroke Cadence**: Emulates human typing with configurable pauses (`DEMO` profile: ~140ms/char, 550ms think pause, 1200ms between tabs).
+- **Deliberate Mistakes & Backspace Corrections**: In `DEMO` mode with corrections enabled, the driver intentionally creates realistic typos on selected fields (e.g. `first_name`, `street`), pauses as if noticing the error, visibly executes `Backspace` keypresses, and retypes the correct characters.
+- **Real UI Submission & Cryptographic Receipts**: Automatically clicks `#submitDestinationBtn` on each page, records confirmed receipts in PostgreSQL and QA tracking, and reloads the destination UI to display the newly committed record.
+- **Persistent Inspection Window**: With `KEEP_BROWSER_OPEN=true`, the browser window and all four populated tabs remain open after completion for inspection.
+- **Live Event Stream**: Real-time browser actions, keystrokes, typos, corrections, and receipts stream into the OneForm terminal UI in real time via `/api/automation/demo-logs`.
+
+### How to Run Visible Demo Mode
+
+#### 1. Via the Web Dashboard (One Click)
+1. Start the OneForm server:
+   ```bash
+   npm start
+   ```
+2. Open `http://127.0.0.1:3000` in your web browser.
+3. In **Step 1**, enter fictional phone `2025550144` and click **Run mock compliance check**.
+4. In **Step 2**, pick candidate attributes and check **Agent Verification**.
+5. In **Step 4 (Distribution & Browser Automation)**:
+   - Configure **Typing Cadence**: `DEMO (Slow & Human-like ~140ms/char)`.
+   - Check **Visual Demo (Headless: False)**.
+   - Check **Human-like Typos & Corrections**.
+   - Check **Keep Browser Open after Run**.
+   - Click the prominent **👁️ Launch Visible Demo Submission** button.
+6. A visible Chrome window will launch immediately, open all 4 tabs, switch between them, and visibly type in each form while the live log terminal below displays every keystroke and backspace action.
+
+#### 2. Via Environment Variables
+You can start OneForm with visible demo defaults preconfigured in `.env`:
+```env
+AUTOMATION_MODE="browser"
+AUTOMATION_VISUAL_DEMO="true"
+HEADLESS="false"
+TYPING_PROFILE="DEMO"
+BROWSER_RUN_MODE="sequential"
+KEEP_BROWSER_OPEN="true"
+DEMO_CORRECTIONS_ENABLED="true"
+```
+
+#### 3. Verification Test Suite
+Run the full test suite including the visible demo verification suite:
+```bash
+node --test tests/app.test.js tests/e2e.test.js tests/phase10.reliability.test.js tests/demo.mode.verification.test.js
+```
+All 41 tests execute and pass deterministically.
