@@ -11,6 +11,7 @@ const {
   summary,
   TARGETS
 } = require('./lib');
+const { authenticateUser, requireAuth, USERS } = require('./auth');
 
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '127.0.0.1';
@@ -77,6 +78,76 @@ function renderPortalPage(portalId) {
   const portalData = getPortalRecords(portalId);
   const title = portalData.portal_name;
   const records = portalData.records;
+
+  // Destination UI Form Field Mapping specs for visible browser typing & real submission
+  const portalInputSpecs = {
+    portal_alpha: [
+      { name: 'applicant_first_name', label: 'Applicant First Name', placeholder: 'First Name' },
+      { name: 'applicant_last_name', label: 'Applicant Last Name', placeholder: 'Last Name' },
+      { name: 'applicant_phone_masked', label: 'Phone', placeholder: '(***) ***-****' },
+      { name: 'applicant_email', label: 'Email', placeholder: 'email@example.com' },
+      { name: 'residential_address', label: 'Street Address', placeholder: 'Address' },
+      { name: 'residential_city', label: 'City', placeholder: 'City' },
+      { name: 'residential_state', label: 'State', placeholder: 'State' },
+      { name: 'residential_zip', label: 'Residential ZIP', placeholder: '00000' }
+    ],
+    portal_beta: [
+      { name: 'givenName', label: 'Given Name', placeholder: 'First Name' },
+      { name: 'familyName', label: 'Family Name', placeholder: 'Last Name' },
+      { name: 'phoneMasked', label: 'Contact Phone', placeholder: '(***) ***-****' },
+      { name: 'contactEmail', label: 'Contact Email', placeholder: 'email@example.com' },
+      { name: 'street', label: 'Street', placeholder: 'Street' },
+      { name: 'city', label: 'City', placeholder: 'City' },
+      { name: 'stateCode', label: 'State Code', placeholder: 'State' },
+      { name: 'postalCode', label: 'Postal Code', placeholder: '00000' }
+    ],
+    portal_gamma: [
+      { name: 'PROSPECT_FIRST', label: 'Prospect First Name', placeholder: 'First Name' },
+      { name: 'PROSPECT_LAST', label: 'Prospect Last Name', placeholder: 'Last Name' },
+      { name: 'PROSPECT_PHONE', label: 'Prospect Phone', placeholder: '(***) ***-****' },
+      { name: 'PROSPECT_EMAIL', label: 'Prospect Email', placeholder: 'email@example.com' },
+      { name: 'LOCATION_STREET', label: 'Location Street', placeholder: 'Street' },
+      { name: 'LOCATION_CITY', label: 'Location City', placeholder: 'City' },
+      { name: 'LOCATION_STATE', label: 'Location State', placeholder: 'State' },
+      { name: 'LOCATION_ZIP', label: 'Location ZIP', placeholder: '00000' }
+    ],
+    portal_delta: [
+      { name: 'subject_first_name', label: 'Subject First Name', placeholder: 'First Name' },
+      { name: 'subject_last_name', label: 'Subject Last Name', placeholder: 'Last Name' },
+      { name: 'masked_ani', label: 'Masked ANI', placeholder: '(***) ***-****' },
+      { name: 'email_val', label: 'Email Record', placeholder: 'email@example.com' },
+      { name: 'jurisdiction_state', label: 'Jurisdiction State', placeholder: 'State' },
+      { name: 'jurisdiction_zip', label: 'Jurisdiction ZIP', placeholder: '00000' }
+    ]
+  };
+
+  const inputs = portalInputSpecs[portalId] || [];
+  const formHtml = `
+    <div style="background:#0d121c;border:1px solid #192231;border-radius:10px;padding:20px;margin-bottom:24px;box-shadow:0 4px 20px rgba(0,0,0,0.5)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #192231;padding-bottom:10px">
+        <h3 style="font-size:14px;color:#f8fafc;margin:0">Interactive Destination Form (Playwright Automation Target)</h3>
+        <span class="badge" style="background:rgba(16,185,129,0.15);color:#34d399;border-color:rgba(16,185,129,0.3)">READY FOR AUTOMATION</span>
+      </div>
+      <form id="destinationForm" action="#" method="POST" onsubmit="event.preventDefault(); window.__formSubmitted = true; const note = document.getElementById('submitStatus'); note.style.display='block'; return false;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px">
+          ${inputs.map(inp => `
+            <div>
+              <label style="display:block;font-size:11px;font-weight:600;color:#94a3b8;margin-bottom:4px">${escapeHtml(inp.label)}</label>
+              <input type="text" name="${escapeHtml(inp.name)}" id="${escapeHtml(inp.name)}" placeholder="${escapeHtml(inp.placeholder)}"
+                style="width:100%;box-sizing:border-box;background:#06090e;border:1px solid #192231;border-radius:6px;padding:8px 10px;color:#f8fafc;font-size:12px;outline:none" />
+            </div>
+          `).join('')}
+        </div>
+        <div style="margin-top:16px;display:flex;align-items:center;gap:12px">
+          <button type="submit" id="submitDestinationBtn" 
+            style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:8px 18px;font-size:12.5px;font-weight:600;cursor:pointer">
+            Submit Destination Form
+          </button>
+          <span id="submitStatus" style="display:none;font-size:12px;color:#34d399;font-weight:600">✓ Form successfully submitted to destination</span>
+        </div>
+      </form>
+    </div>
+  `;
 
   const recordsHtml = records.length ? records.map((rec, i) => {
     const fields = Object.entries(rec.data || {}).map(([k, v]) => {
@@ -176,6 +247,9 @@ function renderPortalPage(portalId) {
         </div>
       </div>
 
+      <!-- LIVE INTERACTIVE FORM -->
+      ${formHtml}
+
       <h2 style="font-size:15px;margin:0 0 14px 0;color:#e2e8f0">Delivered Lead Records</h2>
       ${recordsHtml}
     </div>
@@ -189,16 +263,166 @@ const server = http.createServer(async (req, res) => {
     const pathname = url.pathname;
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Referrer-Policy', 'no-referrer');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';");
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 
     // 1. Health & State API
     if (req.method === 'GET' && pathname === '/api/state') return send(res, 200, summary());
-    if (req.method === 'GET' && pathname === '/api/health') return send(res, 200, { ok: true, mode: 'DEMO', providers: 'MOCK', version: '2.0.0' });
+    if (req.method === 'GET' && pathname === '/api/health') {
+      const { postgresRepo } = require('./repository');
+      const pgOk = postgresRepo.isAvailable();
+      return send(res, 200, {
+        ok: true,
+        postgres: pgOk,
+        mode: process.env.ONEFORM_PROVIDER_MODE || 'DEMO',
+        automation_mode: process.env.AUTOMATION_MODE || 'mock',
+        typing_profile: process.env.TYPING_PROFILE || 'NORMAL',
+        headless: process.env.HEADLESS === 'true',
+        version: '10.0.0'
+      });
+    }
+
+    // Monitoring & Operational Controls API (Phase 10.9)
+    if (req.method === 'GET' && pathname === '/api/admin/metrics') {
+      requireAuth(req, 'config_write');
+      const { postgresRepo } = require('./repository');
+      const { getDeliveryQueue } = require('./worker');
+      const pgOk = postgresRepo.isAvailable();
+      let jobCounts = { waiting: 0, active: 0, completed: 0, failed: 0 };
+      try {
+        const queue = getDeliveryQueue();
+        if (queue) jobCounts = await queue.getJobCounts();
+      } catch (_) {}
+
+      return send(res, 200, {
+        status: 'HEALTHY',
+        database: {
+          type: 'PostgreSQL 16 (Dedicated oneform-postgres)',
+          connected: pgOk
+        },
+        queue: {
+          type: 'BullMQ 6 (Dedicated oneform-redis:6381)',
+          counts: jobCounts
+        },
+        workers: {
+          concurrency: 2,
+          browser_driver: 'Playwright (Chrome Channel)'
+        },
+        timestamp: new Date().toISOString()
+      });
+    }
+
+    // Auth & User API
+    if (req.method === 'POST' && pathname === '/api/auth/login') {
+      const body = await getBody(req);
+      const authResult = authenticateUser(body.username, body.password);
+      if (!authResult) {
+        return send(res, 401, { error: 'Invalid username or password' });
+      }
+      return send(res, 200, authResult);
+    }
+
+    if (req.method === 'GET' && pathname === '/api/auth/users') {
+      requireAuth(req, 'users_manage');
+      return send(res, 200, USERS.map(({ passwordHash, ...u }) => u));
+    }
+
+    // Automation Configuration & Demo Controls API
+    if (req.method === 'POST' && pathname === '/api/automation/config') {
+      requireAuth(req, 'config_write');
+      const body = await getBody(req);
+      if (body.automation_mode) process.env.AUTOMATION_MODE = body.automation_mode;
+      if (body.typing_profile) process.env.TYPING_PROFILE = body.typing_profile;
+      if (body.headless !== undefined) process.env.HEADLESS = String(body.headless);
+      if (body.visual_demo !== undefined) process.env.AUTOMATION_VISUAL_DEMO = String(body.visual_demo);
+      if (body.keep_browser_open !== undefined) process.env.KEEP_BROWSER_OPEN = String(body.keep_browser_open);
+      if (body.run_mode) process.env.BROWSER_RUN_MODE = body.run_mode;
+      if (body.corrections_enabled !== undefined) process.env.DEMO_CORRECTIONS_ENABLED = String(body.corrections_enabled);
+
+      return send(res, 200, {
+        automation_mode: process.env.AUTOMATION_MODE || 'browser',
+        typing_profile: process.env.TYPING_PROFILE || 'DEMO',
+        headless: process.env.HEADLESS === 'true',
+        visual_demo: process.env.AUTOMATION_VISUAL_DEMO === 'true',
+        keep_browser_open: process.env.KEEP_BROWSER_OPEN === 'true',
+        run_mode: process.env.BROWSER_RUN_MODE || 'sequential',
+        corrections_enabled: process.env.DEMO_CORRECTIONS_ENABLED !== 'false'
+      });
+    }
+
+    if (req.method === 'GET' && pathname === '/api/automation/config') {
+      return send(res, 200, {
+        automation_mode: process.env.AUTOMATION_MODE || 'browser',
+        typing_profile: process.env.TYPING_PROFILE || 'DEMO',
+        headless: process.env.HEADLESS === 'true',
+        visual_demo: process.env.AUTOMATION_VISUAL_DEMO === 'true',
+        keep_browser_open: process.env.KEEP_BROWSER_OPEN === 'true',
+        run_mode: process.env.BROWSER_RUN_MODE || 'sequential',
+        corrections_enabled: process.env.DEMO_CORRECTIONS_ENABLED !== 'false'
+      });
+    }
+
+    // Live Browser Automation Demo Logs Streaming API
+    if (req.method === 'GET' && pathname === '/api/automation/demo-logs') {
+      const { getDemoLogs } = require('./automation');
+      const since = url.searchParams.get('since');
+      return send(res, 200, { logs: getDemoLogs(since) });
+    }
+
+    // Direct Launch Visible Demo Submission API
+    if (req.method === 'POST' && pathname === '/api/automation/launch-demo') {
+      const { RealPlaywrightBrowserDriver, logDemo, clearDemoLogs } = require('./automation');
+      clearDemoLogs();
+
+      // Configure visible demonstration settings
+      process.env.AUTOMATION_MODE = 'browser';
+      process.env.AUTOMATION_VISUAL_DEMO = 'true';
+      process.env.HEADLESS = 'false';
+      process.env.TYPING_PROFILE = 'DEMO';
+      process.env.KEEP_BROWSER_OPEN = 'true';
+
+      const body = await getBody(req);
+      const submissionId = body.submission_id;
+      const db = summary();
+      const submission = db.submissions.find(s => s.id === submissionId) || db.submissions[0];
+
+      if (!submission) {
+        return send(res, 400, { error: 'No verified submission available to demonstrate. Please submit or screen a lead first.' });
+      }
+
+      const driver = new RealPlaywrightBrowserDriver({
+        baseUrl: `http://127.0.0.1:${PORT}`,
+        headless: false,
+        visualDemo: true,
+        profile: 'DEMO',
+        keepBrowserOpen: true
+      });
+
+      // Execute demonstration in background and return immediate session response
+      logDemo({ message: `Session initiated for verified lead ${submission.id}` });
+      driver.runFullVisibleDemo(submission.canonical, db).catch(err => {
+        logDemo({ message: `Visible Demo execution error: ${err.message}`, level: 'error' });
+      });
+
+      return send(res, 200, {
+        started: true,
+        lead_id: submission.id,
+        session_id: `DEMO-SESSION-${Date.now().toString(36).toUpperCase()}`,
+        status: 'RUNNING',
+        message: 'Visible Chrome browser launched on host display.'
+      });
+    }
 
     // 2. Compliance Screening API
-    if (req.method === 'POST' && pathname === '/api/screenings') return send(res, 201, createScreening(await getBody(req)));
+    if (req.method === 'POST' && pathname === '/api/screenings') {
+      requireAuth(req, 'screen');
+      return send(res, 201, createScreening(await getBody(req)));
+    }
 
-    // 3. Customer Lookup API (Phase 1)
+    // 3. Customer Lookup API (Phase 1 & Part A)
     if (req.method === 'GET' && pathname === '/api/customers/lookup') {
+      requireAuth(req, 'lookup');
       const phone = url.searchParams.get('phone');
       const screeningId = url.searchParams.get('screening_id');
       const result = await lookupCustomer(phone, screeningId);
@@ -206,11 +430,34 @@ const server = http.createServer(async (req, res) => {
     }
 
     // 4. Submissions API
-    if (req.method === 'POST' && pathname === '/api/submissions') return send(res, 201, await createSubmission(await getBody(req)));
+    if (req.method === 'POST' && pathname === '/api/submissions') {
+      const user = requireAuth(req, 'submit');
+      const body = await getBody(req);
+      if (!body.team_id && user.team_id) body.team_id = user.team_id;
+      return send(res, 201, await createSubmission(body));
+    }
+
+    // Submissions Get API with Team Authorization
+    const subGet = pathname.match(/^\/api\/submissions\/([^/]+)$/);
+    if (req.method === 'GET' && subGet) {
+      const user = requireAuth(req, 'submissions_read');
+      const submissionId = decodeURIComponent(subGet[1]);
+      const db = summary();
+      const s = db.submissions.find(item => item.id === submissionId);
+      if (!s) return send(res, 404, { error: 'Submission not found' });
+
+      // Object-level Team Authorization Enforcement
+      if (user.role === 'AGENT' && s.team_id && user.team_id && s.team_id !== user.team_id) {
+        return send(res, 403, { error: 'Forbidden: You do not have permission to view submissions from another team' });
+      }
+
+      return send(res, 200, s);
+    }
 
     // 5. Deliveries / Retries API
     const deliver = pathname.match(/^\/api\/submissions\/([^/]+)\/deliver$/);
     if (req.method === 'POST' && deliver) {
+      requireAuth(req, 'deliver');
       const targetParam = url.searchParams.get('target_id');
       const submissionId = decodeURIComponent(deliver[1]);
       return send(res, 200, await processDeliveries(submissionId, targetParam));
@@ -218,7 +465,10 @@ const server = http.createServer(async (req, res) => {
 
     // 6. QA Review API
     const qa = pathname.match(/^\/api\/qa\/([^/]+)$/);
-    if (req.method === 'PATCH' && qa) return send(res, 200, reviewQA(decodeURIComponent(qa[1]), await getBody(req)));
+    if (req.method === 'PATCH' && qa) {
+      requireAuth(req, 'qa_write');
+      return send(res, 200, reviewQA(decodeURIComponent(qa[1]), await getBody(req)));
+    }
 
     // 7. Portal Data APIs (JSON)
     const portalApi = pathname.match(/^\/api\/portals\/(portal_[a-z]+)$/);
