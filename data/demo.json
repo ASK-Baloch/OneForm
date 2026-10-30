@@ -2,6 +2,22 @@
   "version": 1,
   "screenings": [
     {
+      "id": "71cf2ff0-b02c-4ea1-91ff-a0b8c7bbdf25",
+      "phone": "2025550104",
+      "phone_masked": "(***) ***-0104",
+      "result": "CLEARED",
+      "flags": {
+        "dnc": "NO_MATCH",
+        "litigator": "NO_MATCH",
+        "suppression": "NO_MATCH",
+        "consent": "DEMO_NOT_VERIFIED"
+      },
+      "reason": "MOCK_SCREENING_ONLY",
+      "provider": "MOCK — NOT A REAL DNC CHECK",
+      "checked_at": "2026-10-30T15:10:36.761Z",
+      "expires_at": "2026-10-30T15:25:36.761Z"
+    },
+    {
       "id": "4099be99-c82f-400b-ad8c-276d2c753020",
       "phone": "2025550104",
       "phone_masked": "(***) ***-0104",
@@ -711,6 +727,20 @@
     }
   ],
   "events": [
+    {
+      "id": "29ecd305-3808-482d-a937-e4318d220238",
+      "kind": "lookup",
+      "message": "Customer lookup: FOUND for (***) ***-0104",
+      "ref": "71cf2ff0-b02c-4ea1-91ff-a0b8c7bbdf25",
+      "at": "2026-10-30T15:10:36.785Z"
+    },
+    {
+      "id": "fe67846e-ec2c-4347-b8b8-bca1a969ee3e",
+      "kind": "screening",
+      "message": "Synthetic screening: CLEARED for (***) ***-0104",
+      "ref": "71cf2ff0-b02c-4ea1-91ff-a0b8c7bbdf25",
+      "at": "2026-10-30T15:10:36.761Z"
+    },
     {
       "id": "cc76d1d2-1b97-47cf-96ba-6c2ee76f10e3",
       "kind": "qa",
