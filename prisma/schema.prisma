@@ -1,0 +1,215 @@
+// Database & Schema for OneForm PostgreSQL & SQLite Architecture
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  MASTER_ADMIN
+  ADMIN
+  SUPERVISOR
+  AGENT
+  QA_REVIEWER
+}
+
+enum LeadStatus {
+  DRAFT
+  VERIFIED
+  SUBMITTED
+  DELIVERED
+  FAILED
+}
+
+enum DeliveryStatus {
+  QUEUED
+  OPENING
+  FILLING
+  VALIDATING
+  SUBMITTING
+  DELIVERED
+  FAILED
+  RETRYING
+  REVIEW_REQUIRED
+}
+
+enum QAStatus {
+  PENDING
+  APPROVED
+  NEEDS_INFO
+  REJECTED
+}
+
+model User {
+  id            String       @id @default(uuid())
+  username      String       @unique
+  email         String       @unique
+  passwordHash  String
+  role          Role         @default(AGENT)
+  agentId       String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  submissions   Submission[]
+  qaReviews     QAReview[]
+  auditEvents   AuditEvent[]
+}
+
+model Campaign {
+  id          String       @id @default(uuid())
+  code        String       @unique
+  name        String
+  description String?
+  submissions Submission[]
+}
+
+model ComplianceCheck {
+  id          String      @id @default(uuid())
+  phone       String
+  phoneMasked String
+  result      String      // CLEARED | BLOCKED | REVIEW_REQUIRED
+  provider    String
+  reason      String
+  flags       String      // JSON stringified flags
+  checkedAt   DateTime    @default(now())
+  expiresAt   DateTime
+  submission  Submission?
+}
+
+model Submission {
+  id                 String              @id @default(uuid())
+  idempotencyKey     String              @unique
+  screeningId        String              @unique
+  screening          ComplianceCheck     @relation(fields: [screeningId], references: [id])
+  userId             String?
+  user               User?               @relation(fields: [userId], references: [id])
+  campaignId         String?
+  campaign           Campaign?           @relation(fields: [campaignId], references: [id])
+  candidateId        String?
+  addressId          String?
+  firstName          String
+  lastName           String
+  age                Int?
+  email              String?
+  address            String?
+  city               String?
+  state              String?
+  zip                String
+  agentName          String
+  agentId            String
+  transferLine       String?
+  callReference      String?
+  verifiedByAgent    Boolean             @default(false)
+  verifiedAt         DateTime?
+  consentAttested    Boolean             @default(false)
+  isMixedSource      Boolean             @default(false)
+  canonicalData      String              // JSON stringified canonical lead
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  fieldSelections    FieldSelection[]
+  verificationEvents VerificationEvent[]
+  deliveryJobs       DeliveryJob[]
+  qaCase             QACase?
+}
+
+model FieldSelection {
+  id                String     @id @default(uuid())
+  submissionId      String
+  submission        Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  field             String
+  originalValue     String?
+  selectedValue     String?
+  sourceCandidateId String?
+  sourceAddressId   String?
+  selectionMethod   String     // CLICK | ALL | MANUAL | UNAVAILABLE
+  isManuallyEdited  Boolean    @default(false)
+  createdAt         DateTime   @default(now())
+}
+
+model VerificationEvent {
+  id           String     @id @default(uuid())
+  submissionId String
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  action       String     // VERIFIED | UNVERIFIED | CANDIDATE_SWITCHED | FIELD_EDITED
+  agentId      String
+  details      String?
+  timestamp    DateTime   @default(now())
+}
+
+model Destination {
+  id           String        @id
+  name         String
+  route        String
+  type         String        // local_clone | api
+  status       String        // active | inactive
+  deliveryJobs DeliveryJob[]
+}
+
+model DeliveryJob {
+  id             String           @id @default(uuid())
+  submissionId   String
+  submission     Submission       @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  destinationId  String
+  destination    Destination      @relation(fields: [destinationId], references: [id])
+  status         DeliveryStatus   @default(QUEUED)
+  attempts       Int              @default(0)
+  maxAttempts    Int              @default(3)
+  receipt        String?
+  lastError      String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  deliveryAttempts DeliveryAttempt[]
+}
+
+model DeliveryAttempt {
+  id            String      @id @default(uuid())
+  deliveryJobId String
+  deliveryJob   DeliveryJob @relation(fields: [deliveryJobId], references: [id], onDelete: Cascade)
+  attemptNumber Int
+  status        String      // SUCCESS | FAILED
+  receipt       String?
+  error         String?
+  requestData   String?     // Mapped payload JSON
+  responseData  String?     // Destination response JSON
+  timestamp     DateTime    @default(now())
+}
+
+model QACase {
+  id               String       @id @default(uuid())
+  submissionId     String       @unique
+  submission       Submission   @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  status           QAStatus     @default(PENDING)
+  reviewer         String?
+  notes            String?
+  auditEvidence    String       // JSON stringified evidence
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  reviews          QAReview[]
+}
+
+model QAReview {
+  id             String   @id @default(uuid())
+  qaCaseId       String
+  qaCase         QACase   @relation(fields: [qaCaseId], references: [id], onDelete: Cascade)
+  reviewerId     String?
+  reviewer       User?    @relation(fields: [reviewerId], references: [id])
+  reviewerName   String
+  previousStatus String
+  newStatus      String
+  notes          String?
+  createdAt      DateTime @default(now())
+}
+
+model AuditEvent {
+  id        String   @id @default(uuid())
+  kind      String   // screening | lookup | submission | delivery | qa | auth
+  message   String
+  ref       String?
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  data      String?  // JSON context
+  createdAt DateTime @default(now())
+}
+
