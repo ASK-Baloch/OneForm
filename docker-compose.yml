@@ -1,0 +1,110 @@
+name: oneform-stack
+
+services:
+  oneform-api:
+    build: .
+    container_name: oneform-api
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0
+      - NODE_ENV=production
+      - ONEFORM_PROVIDER_MODE=MOCK
+      - AUTOMATION_MODE=mock
+      - DATABASE_URL=postgresql://oneform_user:oneform_secure_pass_2026@oneform-postgres:5432/oneform_production
+      - REDIS_URL=redis://oneform-redis:6379
+      - ONEFORM_JWT_SECRET=oneform-phase10-production-secret-key-32chars-min!
+    depends_on:
+      oneform-postgres:
+        condition: service_healthy
+      oneform-redis:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
+    networks:
+      - oneform_network
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  oneform-postgres:
+    image: postgres:16-alpine
+    container_name: oneform-postgres
+    environment:
+      - POSTGRES_USER=oneform_user
+      - POSTGRES_PASSWORD=oneform_secure_pass_2026
+      - POSTGRES_DB=oneform_production
+    ports:
+      - "5434:5432"
+    volumes:
+      - oneform_postgres_data:/var/lib/postgresql/data
+    networks:
+      - oneform_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oneform_user -d oneform_production"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  oneform-redis:
+    image: redis:7-alpine
+    container_name: oneform-redis
+    ports:
+      - "6381:6379"
+    volumes:
+      - oneform_redis_data:/data
+    networks:
+      - oneform_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  oneform-worker:
+    build: .
+    container_name: oneform-worker
+    command: ["node", "worker.js"]
+    environment:
+      - NODE_ENV=production
+      - REDIS_URL=redis://oneform-redis:6379
+      - DATABASE_URL=postgresql://oneform_user:oneform_secure_pass_2026@oneform-postgres:5432/oneform_production
+      - AUTOMATION_MODE=mock
+    depends_on:
+      oneform-postgres:
+        condition: service_healthy
+      oneform-redis:
+        condition: service_healthy
+    networks:
+      - oneform_network
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  oneform_postgres_data:
+  oneform_redis_data:
+
+networks:
+  oneform_network:
+    name: oneform_isolated_network
+    driver: bridge
