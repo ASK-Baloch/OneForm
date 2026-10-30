@@ -16,8 +16,15 @@ test.describe('OneForm End-to-End Visual & Portal Automation', () => {
     await page.fill('#phoneInput', '2025550104');
     await page.click('#screenSubmitBtn');
 
-    // 4. Verify clearance and prefilling
+    // 4. Verify clearance and candidate cards
     await expect(page.locator('.notice.green')).toBeVisible();
+    await expect(page.locator('.candidate-card-v2')).toHaveCount(2);
+
+    // Click individual values from candidate records
+    await page.click('button.val-btn:has-text("Eleanor") >> nth=0');
+    await page.click('button.val-btn:has-text("Vance") >> nth=0');
+    await page.click('button.val-btn:has-text("20001") >> nth=0');
+
     await expect(page.locator('#f_first_name')).toHaveValue('Eleanor');
     await expect(page.locator('#f_last_name')).toHaveValue('Vance');
     await expect(page.locator('#f_zip')).toHaveValue('20001');
@@ -31,8 +38,8 @@ test.describe('OneForm End-to-End Visual & Portal Automation', () => {
     await expect(submitBtn).toBeEnabled();
     await submitBtn.click();
 
-    // 7. Verify step 4 distribution results
-    await expect(page.locator('#step4Results')).toBeVisible();
+    // 7. Verify step 5 distribution results
+    await expect(page.locator('#step5Results')).toBeVisible();
     await expect(page.locator('.result-tile')).toHaveCount(4);
 
     // 8. Verify destination clone forms
