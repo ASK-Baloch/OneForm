@@ -153,7 +153,7 @@ function resetIntake() {
 function renderOverview() {
   const latest = store.submissions.slice(0, 5);
   return heading('Compliance & Intake Operations', 'Continuous mock compliance screening, deterministic CRM prefill, and 4-portal fan-out.', newBtn) +
-    <!-- METRICS GRID -->
+    `<!-- METRICS GRID -->
     <div class="metrics">
       <div class="metric">
         <div class="metric-head">Total Canonical Leads <span class="metric-icon">▥</span></div>
