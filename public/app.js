@@ -898,7 +898,7 @@ function renderIntake() {
             <button type="button" class="btn action-cta" id="submitOnceBtn" ${isFormValid ? '' : 'disabled'}>
               🚀 Submit Once to Four Portals
             </button>
-            <button type="button" class="btn secondary" id="launchVisibleDemoBtn" style="background:#1e293b;border:1px solid #3b82f6;color:#60a5fa" onclick="launchVisibleDemoSubmission()">
+            <button type="button" class="btn secondary" id="launchVisibleDemoBtn" style="border:1px solid var(--primary);color:var(--primary)" onclick="launchVisibleDemoSubmission()">
               👁️ Launch Visible Demo Submission (Watch Live Chrome Typing)
             </button>
             ${!isFormValid && isCleared ? `
@@ -909,36 +909,36 @@ function renderIntake() {
           </div>
 
           <!-- BROWSER AUTOMATION DEMO CONTROLS & LIVE LOG STREAM -->
-          <div class="stage" style="margin-top:20px;background:#090d14;border:1px solid #1e293b;border-radius:8px;padding:16px">
+          <div class="stage automation-controls-stage" style="margin-top:20px;padding:16px">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
               <div style="display:flex;align-items:center;gap:8px">
-                <span style="font-size:16px;color:#3b82f6">◈</span>
-                <strong style="color:#fff;font-size:13px">Browser Automation Demo Controls</strong>
-                <span class="badge" style="background:rgba(37,99,235,0.2);color:#93c5fd;font-size:10px;padding:2px 6px">LOCAL WORKER</span>
+                <span style="font-size:16px;color:var(--primary)">◈</span>
+                <strong style="color:var(--text-white);font-size:13px">Browser Automation Demo Controls</strong>
+                <span class="badge" style="background:var(--status-blue-bg);color:var(--status-blue-text);border:1px solid var(--status-blue-border);font-size:10px;padding:2px 6px">LOCAL WORKER</span>
               </div>
               <div>
                 <button type="button" class="btn sm secondary" onclick="refreshDemoLogs()">↻ Refresh Logs</button>
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:10px;font-size:11.5px;color:#94a3b8;margin-bottom:14px">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));gap:10px;font-size:11.5px;color:var(--text-secondary);margin-bottom:14px">
               <div>
-                <label style="display:block;margin-bottom:4px">Automation Mode</label>
-                <select id="cfg_mode" class="tiny" style="width:100%;background:#0f172a;color:#fff;border:1px solid #334155;padding:4px;border-radius:4px" onchange="updateAutomationConfig()">
+                <label style="display:block;margin-bottom:4px;font-weight:600">Automation Mode</label>
+                <select id="cfg_mode" class="tiny" style="width:100%;background-color:var(--bg-input);color:var(--input-text);border:1px solid var(--input-border);padding:6px;border-radius:4px" onchange="updateAutomationConfig()">
                   <option value="browser" selected>Browser (Playwright)</option>
                   <option value="mock">Mock Fast</option>
                 </select>
               </div>
               <div>
-                <label style="display:block;margin-bottom:4px">Visual Demo</label>
-                <select id="cfg_visual" class="tiny" style="width:100%;background:#0f172a;color:#fff;border:1px solid #334155;padding:4px;border-radius:4px" onchange="updateAutomationConfig()">
+                <label style="display:block;margin-bottom:4px;font-weight:600">Visual Demo</label>
+                <select id="cfg_visual" class="tiny" style="width:100%;background-color:var(--bg-input);color:var(--input-text);border:1px solid var(--input-border);padding:6px;border-radius:4px" onchange="updateAutomationConfig()">
                   <option value="true" selected>On (Visible Chrome)</option>
                   <option value="false">Off (Headless)</option>
                 </select>
               </div>
               <div>
-                <label style="display:block;margin-bottom:4px">Typing Cadence</label>
-                <select id="cfg_profile" class="tiny" style="width:100%;background:#0f172a;color:#fff;border:1px solid #334155;padding:4px;border-radius:4px" onchange="updateAutomationConfig()">
+                <label style="display:block;margin-bottom:4px;font-weight:600">Typing Cadence</label>
+                <select id="cfg_profile" class="tiny" style="width:100%;background-color:var(--bg-input);color:var(--input-text);border:1px solid var(--input-border);padding:6px;border-radius:4px" onchange="updateAutomationConfig()">
                   <option value="DEMO" selected>DEMO (Human-like ~140ms)</option>
                   <option value="SLOW">SLOW (65ms)</option>
                   <option value="NORMAL">NORMAL (25ms)</option>
@@ -946,15 +946,15 @@ function renderIntake() {
                 </select>
               </div>
               <div>
-                <label style="display:block;margin-bottom:4px">Human Corrections</label>
-                <select id="cfg_corrections" class="tiny" style="width:100%;background:#0f172a;color:#fff;border:1px solid #334155;padding:4px;border-radius:4px" onchange="updateAutomationConfig()">
+                <label style="display:block;margin-bottom:4px;font-weight:600">Human Corrections</label>
+                <select id="cfg_corrections" class="tiny" style="width:100%;background-color:var(--bg-input);color:var(--input-text);border:1px solid var(--input-border);padding:6px;border-radius:4px" onchange="updateAutomationConfig()">
                   <option value="true" selected>Enabled (Backspace typos)</option>
                   <option value="false">Disabled</option>
                 </select>
               </div>
               <div>
-                <label style="display:block;margin-bottom:4px">Keep Browser Open</label>
-                <select id="cfg_keep_open" class="tiny" style="width:100%;background:#0f172a;color:#fff;border:1px solid #334155;padding:4px;border-radius:4px" onchange="updateAutomationConfig()">
+                <label style="display:block;margin-bottom:4px;font-weight:600">Keep Browser Open</label>
+                <select id="cfg_keep_open" class="tiny" style="width:100%;background-color:var(--bg-input);color:var(--input-text);border:1px solid var(--input-border);padding:6px;border-radius:4px" onchange="updateAutomationConfig()">
                   <option value="true" selected>Yes (Inspect tabs after)</option>
                   <option value="false">No (Auto close)</option>
                 </select>
@@ -962,8 +962,8 @@ function renderIntake() {
             </div>
 
             <!-- LIVE STREAM CONSOLE -->
-            <div style="background:#020617;border:1px solid #1e293b;border-radius:6px;padding:10px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px;color:#38bdf8;max-height:160px;overflow-y:auto" id="demoLogStream">
-              <div style="color:#64748b">// Playwright Live Automation Stream ready. Click "Launch Visible Demo Submission" to observe.</div>
+            <div class="demo-log-console" id="demoLogStream">
+              <div style="color:var(--text-muted)">// Playwright Live Automation Stream ready. Click "Launch Visible Demo Submission" to observe.</div>
             </div>
           </div>
         </div>

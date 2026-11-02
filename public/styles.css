@@ -320,9 +320,9 @@ nav button svg, .nav-portal-link svg {
 }
 
 nav button:hover, .nav-portal-link:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-card-elevated);
   color: var(--text-white);
-  border-color: rgba(255, 255, 255, 0.03);
+  border-color: var(--border-subtle);
 }
 
 nav button:hover svg, .nav-portal-link:hover svg {
@@ -330,11 +330,11 @@ nav button:hover svg, .nav-portal-link:hover svg {
 }
 
 nav button.active {
-  background: linear-gradient(90deg, rgba(37, 99, 235, 0.18), rgba(37, 99, 235, 0.05));
+  background: var(--status-blue-bg);
   color: var(--text-white);
   font-weight: 600;
-  border: 1px solid rgba(37, 99, 235, 0.35);
-  box-shadow: 0 0 12px rgba(37, 99, 235, 0.15);
+  border: 1px solid var(--status-blue-border);
+  box-shadow: var(--shadow-glow);
 }
 
 nav button.active svg {
@@ -346,9 +346,9 @@ nav em {
   margin-left: auto;
   border-radius: var(--radius-full);
   padding: 1px 7px;
-  background: rgba(37, 99, 235, 0.25);
-  color: #93c5fd;
-  border: 1px solid rgba(37, 99, 235, 0.4);
+  background: var(--status-blue-bg);
+  color: var(--status-blue-text);
+  border: 1px solid var(--status-blue-border);
   font-size: 10.5px;
   font-weight: 700;
 }
@@ -489,10 +489,6 @@ nav em {
   color: var(--text-placeholder);
 }
 
-.top-search-input::placeholder {
-  color: var(--text-muted);
-}
-
 .top-shortcut {
   position: absolute;
   right: 8px;
@@ -567,12 +563,12 @@ nav em {
 .date-badge {
   font-size: 11px;
   color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  padding: 3px 8px;
+  padding: 4px 9px;
   border-radius: var(--radius-sm);
+  font-weight: 500;
 }
-
 
 /* Theme Switcher Button */
 .theme-toggle-btn {
@@ -634,7 +630,7 @@ nav em {
 }
 
 .topbar-icon-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-card-elevated);
   color: var(--text-white);
   border-color: var(--border-medium);
 }
@@ -719,15 +715,15 @@ nav em {
 }
 
 .btn.secondary {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-card);
   color: var(--text-primary);
-  border-color: var(--border-medium);
+  border-color: var(--border-subtle);
 }
 
 .btn.secondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--bg-card-elevated);
   color: var(--text-white);
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: var(--border-medium);
 }
 
 .btn:disabled {
@@ -1096,7 +1092,7 @@ table {
 th {
   text-align: left;
   padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--table-head-bg);
   color: var(--text-muted);
   font-weight: 700;
   font-size: 9.5px;
@@ -1107,7 +1103,7 @@ th {
 
 td {
   padding: 12px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border-subtle);
   color: var(--text-secondary);
 }
 
@@ -1116,7 +1112,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--table-row-hover);
 }
 
 td strong {
@@ -1350,7 +1346,7 @@ input:-webkit-autofill:active {
 .sample {
   font-size: 10.5px;
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-card);
   border-radius: var(--radius-sm);
   padding: 4px 8px;
   color: var(--text-secondary);
@@ -1359,9 +1355,9 @@ input:-webkit-autofill:active {
 }
 
 .sample:hover {
-  border-color: rgba(37, 99, 235, 0.4);
-  background: rgba(37, 99, 235, 0.1);
-  color: var(--text-white);
+  border-color: var(--primary);
+  background: var(--status-blue-bg);
+  color: var(--primary);
 }
 
 .screening-grid {
@@ -1372,7 +1368,7 @@ input:-webkit-autofill:active {
 }
 
 .screening-tile {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-card-subtle);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 8px 10px;
@@ -1402,7 +1398,7 @@ input:-webkit-autofill:active {
 
 .dest-preview-card {
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--bg-card-subtle);
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   display: flex;
@@ -1414,7 +1410,7 @@ input:-webkit-autofill:active {
   width: 24px;
   height: 24px;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-card-elevated);
   border: 1px solid var(--border-subtle);
   display: grid;
   place-items: center;
@@ -1440,6 +1436,32 @@ input:-webkit-autofill:active {
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   margin-top: 12px;
+}
+
+/* Browser Automation Demo Stage & Live Console */
+.automation-controls-stage {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.demo-log-console {
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: var(--accent-cyan);
+  max-height: 160px;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
+[data-theme="light"] .demo-log-console {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0369a1;
 }
 
 .result-tile {
@@ -1531,7 +1553,7 @@ input:-webkit-autofill:active {
 }
 
 .filter-btn {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   padding: 6px 12px;
   border-radius: var(--radius-sm);
@@ -1539,23 +1561,25 @@ input:-webkit-autofill:active {
   font-weight: 600;
   color: var(--text-secondary);
   transition: all 0.15s ease;
+  cursor: pointer;
 }
 
 .filter-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-card-elevated);
+  border-color: var(--border-medium);
   color: var(--text-white);
 }
 
 .filter-btn.active {
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(37, 99, 235, 0.1));
-  color: #bfdbfe;
-  border-color: rgba(37, 99, 235, 0.45);
-  box-shadow: 0 0 12px rgba(37, 99, 235, 0.2);
+  background: var(--status-blue-bg);
+  color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-glow);
 }
 
 .qa-detail {
   padding: 16px 18px;
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--bg-card-subtle);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   margin-bottom: 14px;
@@ -1592,19 +1616,19 @@ input:-webkit-autofill:active {
 
 .qa-controls select {
   padding: 6px 9px;
-  background: var(--bg-input);
-  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-input);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-sm);
-  color: var(--text-white);
+  color: var(--input-text);
   font-size: 11px;
 }
 
 .qa-controls input {
   padding: 6px 9px;
-  background: var(--bg-input);
-  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-input);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-sm);
-  color: var(--text-white);
+  color: var(--input-text);
   font-size: 11px;
 }
 
@@ -1864,22 +1888,22 @@ input:-webkit-autofill:active {
 }
 
 .field-tile-btn:hover {
-  border-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.12);
+  border-color: var(--primary);
+  background: var(--status-blue-bg);
   transform: translateY(-1px);
 }
 
 .field-tile-btn:focus-visible {
   outline: none;
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px var(--primary-glow);
 }
 
 .field-tile-btn.selected-val,
 .field-tile-btn.tile-selected {
-  background: rgba(37, 99, 235, 0.22);
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 1px #3b82f6, 0 2px 8px rgba(37, 99, 235, 0.25);
+  background: var(--status-blue-bg);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary), var(--shadow-glow);
 }
 
 .field-tile-btn .tile-info {
@@ -1917,20 +1941,20 @@ input:-webkit-autofill:active {
   border-radius: 50%;
   font-size: 12px;
   font-weight: bold;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--border-subtle);
   color: var(--text-muted);
   flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
 .field-tile-btn:hover .tile-icon {
-  background: rgba(59, 130, 246, 0.3);
-  color: #93c5fd;
+  background: var(--primary-glow);
+  color: var(--primary);
 }
 
 .field-tile-btn.selected-val .tile-icon,
 .field-tile-btn.tile-selected .tile-icon {
-  background: #2563eb;
+  background: var(--primary);
   color: #ffffff;
 }
 
@@ -2061,8 +2085,8 @@ input:-webkit-autofill:active {
 .confirm-details-box {
   margin-top: 16px;
   padding: 12px 14px;
-  background: linear-gradient(180deg, rgba(37, 99, 235, 0.08), rgba(15, 23, 42, 0.5));
-  border: 1px solid rgba(37, 99, 235, 0.3);
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
 }
 
@@ -2072,8 +2096,8 @@ input:-webkit-autofill:active {
   font-size: 13px;
   font-weight: 700;
   color: #ffffff;
-  background: #2563eb;
-  border: 1px solid #3b82f6;
+  background: var(--primary);
+  border: 1px solid var(--primary-hover);
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -2085,24 +2109,24 @@ input:-webkit-autofill:active {
 }
 
 .btn-confirm-details:hover:not(:disabled) {
-  background: #1d4ed8;
-  border-color: #60a5fa;
+  background: var(--primary-hover);
+  border-color: var(--primary);
   box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
 }
 
 .btn-confirm-details:disabled {
   opacity: 0.45;
-  background: #1e293b;
-  border-color: #334155;
-  color: #64748b;
+  background: var(--bg-card-elevated);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
   cursor: not-allowed;
   box-shadow: none;
 }
 
 .btn-confirm-details.is-confirmed {
-  background: rgba(16, 185, 129, 0.2);
-  border-color: #10b981;
-  color: #6ee7b7;
+  background: var(--status-good-bg);
+  border-color: var(--status-good-border);
+  color: var(--status-good-text);
 }
 
 .confirm-ack-text {
@@ -2125,34 +2149,36 @@ input:-webkit-autofill:active {
   opacity: 0.01;
 }
 
-/* Consent Attestation Button Tile */
+/* Consent Attestation Confirmation Button Tile */
 .btn-consent-attestation {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
   color: var(--text-primary);
   text-align: left;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .btn-consent-attestation:hover:not(:disabled) {
-  border-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.08);
+  border-color: var(--border-focus);
+  background: var(--bg-card-elevated);
   transform: translateY(-1px);
+  box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.12);
 }
 
 .btn-consent-attestation:focus-visible {
   outline: none;
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--primary-glow);
 }
 
 .btn-consent-attestation:disabled {
@@ -2471,16 +2497,27 @@ input:-webkit-autofill:active {
   bottom: 24px;
   right: 24px;
   z-index: 999;
-  background: #111827;
-  border: 1px solid rgba(37, 99, 235, 0.4);
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
   color: var(--text-white);
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-elevated);
   font-size: 12px;
+  font-weight: 500;
   display: none;
-  max-width: 420px;
-  animation: slideIn 0.2s ease-out;
+  max-width: 440px;
+  line-height: 1.4;
+  animation: slideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border-left: 4px solid var(--primary);
+}
+
+[data-theme="light"] #toast {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+  border-left-color: var(--primary);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
 }
 
 @keyframes slideIn {
