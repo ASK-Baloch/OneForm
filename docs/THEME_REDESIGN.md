@@ -53,3 +53,4 @@ Both Dark (default enterprise) and Light themes are driven by semantic CSS varia
 ## 6. Verification & Test Suite
 - Automated regression test suite: `tests/theme.test.js` tests theme toggling, persistence, and input computed colors.
 - Full unit & E2E suite: All 35 core tests and additional theme test suites pass with zero regressions.
+
