@@ -573,6 +573,53 @@ nav em {
   border-radius: var(--radius-sm);
 }
 
+
+/* Theme Switcher Button */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--bg-card-elevated);
+  border-color: var(--border-medium);
+  color: var(--text-white);
+}
+
+.theme-icon-sun, .theme-icon-moon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:root[data-theme="dark"] .theme-icon-sun {
+  display: inline-flex;
+  color: #fbbf24;
+}
+
+:root[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-icon-moon {
+  display: inline-flex;
+  color: #475569;
+}
+
+:root[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+
 .topbar-icon-btn {
   background: transparent;
   border: 1px solid var(--border-subtle);

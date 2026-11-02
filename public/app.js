@@ -2125,7 +2125,34 @@ async function launchVisibleDemoSubmission() {
   }
 }
 
+// Theme Management
+function initTheme() {
+  const saved = localStorage.getItem('oneform_theme') || 'dark';
+  applyTheme(saved);
+}
+
+function applyTheme(theme) {
+  const root = document.documentElement;
+  const isLight = theme === 'light';
+  root.setAttribute('data-theme', theme);
+  localStorage.setItem('oneform_theme', theme);
+  const label = $('#themeLabel');
+  if (label) {
+    // Label shows target state to switch to: in Light mode, offer "Dark Mode"; in Dark mode, offer "Light Mode"
+    label.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+  }
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = current === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+}
+
 // Window helper bindings for inline onclick attributes
+window.initTheme = initTheme;
+window.applyTheme = applyTheme;
+window.toggleTheme = toggleTheme;
 window.selectCandidate = selectCandidate;
 window.selectCandidateAddress = selectCandidateAddress;
 window.selectAllFromRecord = selectAllFromRecord;
@@ -2148,6 +2175,7 @@ window.updateAutomationConfig = updateAutomationConfig;
 window.launchVisibleDemoSubmission = launchVisibleDemoSubmission;
 
 // Init
+initTheme();
 $('#today').textContent = new Date().toLocaleDateString('en-US', {
   month: 'short', day: 'numeric', year: 'numeric'
 });
