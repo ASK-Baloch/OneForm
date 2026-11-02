@@ -470,18 +470,23 @@ nav em {
 .top-search-input {
   width: 100%;
   background: var(--bg-input);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-sm);
   padding: 6px 10px 6px 32px;
   font-size: 12px;
-  color: var(--text-white);
+  color: var(--input-text);
   outline: none;
   transition: all 0.15s ease;
 }
 
 .top-search-input:focus {
-  border-color: var(--primary);
+  border-color: var(--border-focus);
+  background-color: var(--bg-input-focus);
   box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+.top-search-input::placeholder {
+  color: var(--text-placeholder);
 }
 
 .top-search-input::placeholder {
@@ -1010,17 +1015,24 @@ nav em {
 
 .table-search-input {
   background: var(--bg-input);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-sm);
   padding: 5px 10px;
   font-size: 11.5px;
-  color: var(--text-white);
+  color: var(--input-text);
   outline: none;
   width: 240px;
+  transition: all 0.15s ease;
 }
 
 .table-search-input:focus {
-  border-color: var(--primary);
+  border-color: var(--border-focus);
+  background-color: var(--bg-input-focus);
+  box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+.table-search-input::placeholder {
+  color: var(--text-placeholder);
 }
 
 .table-wrap {
@@ -1190,6 +1202,51 @@ td strong {
   gap: 14px;
 }
 
+/* Universal Form Controls - Light & Dark Mode High Contrast */
+input, select, textarea {
+  color: var(--input-text);
+  background-color: var(--bg-input);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  caret-color: var(--primary);
+  font: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+input::placeholder, select::placeholder, textarea::placeholder {
+  color: var(--text-placeholder);
+  opacity: 0.85;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--border-focus);
+  background-color: var(--bg-input-focus);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+input:disabled, select:disabled, textarea:disabled {
+  background-color: var(--bg-input-disabled);
+  color: var(--input-text-disabled);
+  border-color: var(--border-subtle);
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+select option {
+  background-color: var(--bg-card);
+  color: var(--text-white);
+}
+
+/* Chrome autofill fix for dark and light modes */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--input-text) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 .field {
   display: flex;
   flex-direction: column;
@@ -1206,12 +1263,12 @@ td strong {
 
 .field input, .field select, .field textarea {
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--input-border);
   padding: 8px 11px;
   width: 100%;
   outline: 0;
-  background: var(--bg-input);
-  color: var(--text-white);
+  background-color: var(--bg-input);
+  color: var(--input-text);
   font-size: 12px;
   transition: all 0.15s ease;
 }
@@ -1219,17 +1276,17 @@ td strong {
 .field input:focus, .field select:focus, .field textarea:focus {
   border-color: var(--border-focus);
   box-shadow: 0 0 0 2px var(--primary-glow);
-  background: var(--bg-card-elevated);
+  background-color: var(--bg-input-focus);
 }
 
 .field input:disabled {
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--text-muted);
-  border-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--bg-input-disabled);
+  color: var(--input-text-disabled);
+  border-color: var(--border-subtle);
 }
 
 .field input::placeholder {
-  color: var(--text-muted);
+  color: var(--text-placeholder);
 }
 
 .field.full {
