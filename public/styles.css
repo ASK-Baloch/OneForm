@@ -2159,62 +2159,122 @@ input:-webkit-autofill:active {
   opacity: 0.45;
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 .btn-consent-attestation.is-attested {
-  background: rgba(37, 99, 235, 0.16);
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 1px #3b82f6, 0 2px 10px rgba(37, 99, 235, 0.2);
+  background: var(--status-good-bg);
+  border-color: var(--status-good-border);
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.15), 0 0 0 1px var(--status-good-border);
+}
+
+.btn-consent-attestation .consent-left-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+}
+
+.btn-consent-attestation .consent-indicator-pill {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-medium);
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+  margin-top: 1px;
+}
+
+.btn-consent-attestation:hover:not(:disabled) .consent-indicator-pill {
+  border-color: var(--border-focus);
+  color: var(--primary);
+  background: var(--status-blue-bg);
+}
+
+.btn-consent-attestation.is-attested .consent-indicator-pill {
+  background: #10b981;
+  border-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
 }
 
 .btn-consent-attestation .consent-content {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
+  flex: 1;
+}
+
+.btn-consent-attestation .consent-header-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .btn-consent-attestation .consent-title {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--text-white);
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  letter-spacing: -0.1px;
+}
+
+.btn-consent-attestation .consent-status-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  transition: all 0.15s ease;
+}
+
+.btn-consent-attestation .badge-pending {
+  background: var(--status-warn-bg);
+  color: var(--status-warn-text);
+  border: 1px solid var(--status-warn-border);
+}
+
+.btn-consent-attestation .badge-confirmed {
+  background: var(--status-good-bg);
+  color: var(--status-good-text);
+  border: 1px solid var(--status-good-border);
 }
 
 .btn-consent-attestation .consent-desc {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--text-secondary);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
-.btn-consent-attestation .consent-indicator {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
+.btn-consent-attestation .consent-action-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 11px;
   border-radius: 6px;
-  font-size: 13px;
-  font-weight: bold;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-muted);
-  flex-shrink: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  color: var(--text-secondary);
+  white-space: nowrap;
   transition: all 0.15s ease;
-  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.btn-consent-attestation:hover:not(:disabled) .consent-indicator {
-  border-color: #3b82f6;
-  color: #93c5fd;
-  background: rgba(59, 130, 246, 0.2);
-}
-
-.btn-consent-attestation.is-attested .consent-indicator {
-  background: #2563eb;
-  border-color: #3b82f6;
+.btn-consent-attestation:hover:not(:disabled) .consent-action-tag {
+  background: var(--primary);
+  border-color: var(--primary);
   color: #ffffff;
-  box-shadow: 0 0 8px rgba(37, 99, 235, 0.5);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.btn-consent-attestation.is-attested .consent-action-tag {
+  background: var(--status-good-bg);
+  border-color: var(--status-good-border);
+  color: var(--status-good-text);
 }
 
 /* Candidate Matches Area */

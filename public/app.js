@@ -782,21 +782,37 @@ function renderIntake() {
                     </div>
 
                     <!-- CONSENT ATTESTATION BUTTON TILE -->
-                    <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06)">
+                    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle)">
                       <button type="button" 
                         class="btn-consent-attestation ${fd.consent_attested ? 'is-attested' : ''}" 
                         id="consentBtn" 
                         onclick="toggleConsentAttestation()"
                         ${isCleared ? '' : 'disabled'}
                         aria-pressed="${fd.consent_attested ? 'true' : 'false'}">
-                        <div class="consent-content">
-                          <span class="consent-title">
-                            Consent Attestation
-                            ${fd.consent_attested ? '<span class="badge" style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);font-size:9.5px;padding:1px 6px">Confirmed</span>' : ''}
-                          </span>
-                          <span class="consent-desc">Customer provided affirmative verbal consent for Medicare plan review.</span>
+                        
+                        <div class="consent-left-wrap">
+                          <div class="consent-indicator-pill" aria-hidden="true">
+                            ${fd.consent_attested ? `
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            ` : `
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                            `}
+                          </div>
+                          
+                          <div class="consent-content">
+                            <div class="consent-header-row">
+                              <span class="consent-title">Consent Attestation</span>
+                              <span class="consent-status-badge ${fd.consent_attested ? 'badge-confirmed' : 'badge-pending'}">
+                                ${fd.consent_attested ? '✓ Confirmed' : 'Action Required'}
+                              </span>
+                            </div>
+                            <span class="consent-desc">Customer provided affirmative verbal consent for Medicare plan review.</span>
+                          </div>
                         </div>
-                        <span class="consent-indicator" aria-hidden="true">${fd.consent_attested ? '✓' : '+'}</span>
+
+                        <div class="consent-action-tag">
+                          ${fd.consent_attested ? 'Verified' : 'Click to Confirm'}
+                        </div>
                       </button>
 
                       <!-- Checkbox for backwards compatibility and direct form event binding -->
